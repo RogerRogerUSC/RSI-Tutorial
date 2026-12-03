@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Recursive Self-Improvement (RSI)</title>
+  <title>Recursive Self-Improvement (RSI) 研究版图</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400;1,700&family=Noto+Sans+SC:wght@400;500;700&display=swap" />
@@ -15,7 +15,7 @@
   </div>
 
   <header class="mobile-topbar">
-    <div style="font-weight:700;font-size:0.98rem;letter-spacing:0.04em">RSI</div>
+    <div style="font-weight:700;font-size:0.98rem;letter-spacing:0.05em">RSI</div>
     <div class="mobile-actions">
       <div class="lang-switch" role="group" aria-label="Language switch">
         <button type="button" class="lang-btn active" data-lang-switch="zh" aria-pressed="true">中</button>
@@ -43,39 +43,33 @@
       <nav>
         <ul class="nav-list">
           <li>
-            <a class="nav-link active" href="#mod-1" data-mod="mod-1">
+            <a class="nav-link active" href="#sec-0" data-sec="sec-0">
+              <span class="nav-num">00</span>
+              <span data-i18n="nav0">核心定义与三维度</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="#sec-1" data-sec="sec-1">
               <span class="nav-num">01</span>
-              <span data-i18n="nav1">迭代优化 vs. 递归自改进</span>
+              <span data-i18n="nav1">1. 改进对象 (What)</span>
             </a>
           </li>
           <li>
-            <a class="nav-link" href="#mod-2" data-mod="mod-2">
+            <a class="nav-link" href="#sec-2" data-sec="sec-2">
               <span class="nav-num">02</span>
-              <span data-i18n="nav2">全景分类与闭环图谱</span>
+              <span data-i18n="nav2">2. 解决方案 (How)</span>
             </a>
           </li>
           <li>
-            <a class="nav-link" href="#mod-3" data-mod="mod-3">
+            <a class="nav-link" href="#sec-3" data-sec="sec-3">
               <span class="nav-num">03</span>
-              <span data-i18n="nav3">验证瓶颈与 Goodhart 漂移</span>
+              <span data-i18n="nav3">3. 递归程度 (Level)</span>
             </a>
           </li>
           <li>
-            <a class="nav-link" href="#mod-4" data-mod="mod-4">
+            <a class="nav-link" href="#sec-4" data-sec="sec-4">
               <span class="nav-num">04</span>
-              <span data-i18n="nav4">从 Gödel Machine 到 DGM</span>
-            </a>
-          </li>
-          <li>
-            <a class="nav-link" href="#mod-5" data-mod="mod-5">
-              <span class="nav-num">05</span>
-              <span data-i18n="nav5">模型坍塌与数据回环</span>
-            </a>
-          </li>
-          <li>
-            <a class="nav-link" href="#mod-6" data-mod="mod-6">
-              <span class="nav-num">06</span>
-              <span data-i18n="nav6">研究方向与相关工作</span>
+              <span data-i18n="nav4">4. 科学问题与文献库</span>
             </a>
           </li>
         </ul>
@@ -86,707 +80,331 @@
           <button type="button" class="lang-btn active" data-lang-switch="zh" aria-pressed="true">中</button>
           <button type="button" class="lang-btn" data-lang-switch="en" aria-pressed="false">EN</button>
         </div>
-        <button type="button" class="theme-square-btn" id="theme-toggle" data-theme-toggle aria-label="Toggle theme"></button>
+        <div class="sidebar-icon-group">
+          <a
+            class="theme-square-btn"
+            id="feedback-link"
+            href="https://github.com/RogerRogerUSC/RSI-Tutorial/issues/new?template=feedback.yml"
+            target="_blank"
+            rel="noopener noreferrer"
+            title="反馈与提问"
+            aria-label="反馈与提问"
+          >
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+              <path d="M12 7v6" />
+              <path d="M9 10h6" />
+            </svg>
+          </a>
+          <button type="button" class="theme-square-btn" id="theme-toggle" data-theme-toggle aria-label="Toggle theme"></button>
+        </div>
       </div>
     </aside>
 
-    <!-- Main Content -->
+    <!-- Main Editorial Content -->
     <main class="main-content">
-      <section class="hero">
-        <h1 data-i18n="heroTitle">Recursive Self-Improvement (RSI)</h1>
+      <!-- =================================================================== -->
+      <!-- SECTION 00: Overview, Tri-Level Distinction & Three Axes -->
+      <!-- =================================================================== -->
+      <section class="hero" id="sec-0">
+        <h1 data-i18n="heroTitle">Recursive Self-Improvement (RSI) 研究版图</h1>
         <p class="hero-lead" data-i18n="heroLead">
-          Recursive Self-Improvement (RSI) 研究人工智能系统如何修改自身的策略、算法或源代码，使「产生下一次改进的能力」随系统自身同步增强。
+          Recursive Self-Improvement（递归自我改进）的核心研究问题是：如何让 AI 系统利用自身能力改进自身，并让改进后的系统具备更强的后续自我改进能力。
         </p>
+
+        <h3 class="sub-heading" data-i18n="s0TriHeading">三层概念辨析</h3>
+        <div class="concept-grid cols-3">
+          <div class="concept-card">
+            <h3><span class="dot muted"></span><span data-i18n="s0c1Title">Self-Refinement</span></h3>
+            <p data-i18n="s0c1Body">改进当前任务的输出。优化仅停留在单次推理上下文内，不产生跨任务的持久能力提升。</p>
+          </div>
+          <div class="concept-card">
+            <h3><span class="dot primary"></span><span data-i18n="s0c2Title">Self-Improvement</span></h3>
+            <p data-i18n="s0c2Body">改进系统解决未来任务的能力。系统本身在变强，但负责产生改进的算法或机制保持固定。</p>
+          </div>
+          <div class="concept-card">
+            <h3><span class="dot amber"></span><span data-i18n="s0c3Title">Recursive Self-Improvement</span></h3>
+            <p data-i18n="s0c3Body">改进系统解决任务的能力，同时进一步改进系统自身的改进能力，形成跨代递归放大。</p>
+          </div>
+        </div>
+
+        <div class="editorial-note" data-i18n-html="s0Caveat">
+          <strong>研究现状说明：</strong>目前许多被归入 RSI 的工作实际上仍属于迭代式 Self-Improvement，尚未充分证明「改进能力本身」也在持续提升。
+        </div>
+
+        <h3 class="sub-heading" data-i18n="s0AxesHeading">三个正交分类维度</h3>
+        <p class="sub-lead" data-i18n="s0AxesNote">相比单纯按论文或算法名称归类，从以下三个正交维度切入更适合建立长期研究框架。</p>
+
+        <div class="table-wrap">
+          <table class="editorial-table">
+            <thead>
+              <tr>
+                <th data-i18n="thAxis">分类维度</th>
+                <th data-i18n="thCoreQ">核心问题</th>
+                <th data-i18n="thScope">本页对应章节</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong data-i18n="ax1Name">Improvement Target</strong></td>
+                <td data-i18n="ax1Q">系统在改进什么？</td>
+                <td><a class="inline-jump" href="#sec-1" data-i18n="ax1Scope">第 1 节：7 大研究对象 + 跨组件 Co-Evolution</a></td>
+              </tr>
+              <tr>
+                <td><strong data-i18n="ax2Name">Improvement Mechanism</strong></td>
+                <td data-i18n="ax2Q">系统通过什么方法改进自己？</td>
+                <td><a class="inline-jump" href="#sec-2" data-i18n="ax2Scope">第 2 节：7 类技术路线 + 优化理论统一视角</a></td>
+              </tr>
+              <tr>
+                <td><strong data-i18n="ax3Name">Recursiveness</strong></td>
+                <td data-i18n="ax3Q">系统的自我改进能力是否也在进化？</td>
+                <td><a class="inline-jump" href="#sec-3" data-i18n="ax3Scope">第 3 节：L0 至 L4 五级递归标尺</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </section>
 
       <!-- =================================================================== -->
-      <!-- MODULE 01 -->
+      <!-- SECTION 01: What to Improve? (7 Targets + Interactive System Map) -->
       <!-- =================================================================== -->
-      <section class="module" id="mod-1">
-        <div class="module-header">
-          <span class="module-tag">MODULE 01</span>
-          <h2 data-i18n="m1Title">迭代优化 vs. 递归自我改进 (Iteration vs. Recursion)</h2>
+      <section class="module" id="sec-1">
+        <div class="module-header-row">
+          <div class="module-header">
+            <span class="module-tag" data-i18n="s1Tag">SECTION 01 · IMPROVEMENT TARGET</span>
+            <h2 data-i18n="s1Title">按研究对象分类：What to Improve?</h2>
+          </div>
+          <div class="mode-switch" role="group" aria-label="View mode">
+            <button type="button" class="mode-btn active" data-target-view="interactive" data-i18n="s1ModeInteractive">交互架构视图</button>
+            <button type="button" class="mode-btn" data-target-view="all" data-i18n="s1ModeAll">展开全部 7 项</button>
+          </div>
         </div>
-        <p class="module-intro" data-i18n="m1Intro">
-          文献中经常把 Self-Refine、Self-Training 和真正的 Recursive Self-Improvement (RSI) 混为一谈。快速进入这一领域的第一把手术刀，是区分「改进器固定」的迭代循环与「改进器自身随之演化」的递归闭环。
+
+        <p class="module-intro" data-i18n="s1Intro">
+          这是理解 RSI 版图最核心的维度。整个领域可以划分为七个主要研究对象：1.1 至 1.6 聚焦系统内部的具体组件，1.7 跃升至改进算子本身（与递归维度 L3 呼应），而 Co-Evolution 贯穿跨组件的联合演化。
         </p>
 
-        <div class="concept-grid">
-          <div class="concept-card">
-            <h3><span class="dot amber"></span><span data-i18n="m1c1Title">迭代优化 (Iterative Improvement)</span></h3>
-            <p data-i18n-html="m1c1Body">
-              使用固定的改进机制 <em>I</em><sub>0</sub> 反复优化目标系统 <em>S</em><sub>t</sub>。例如用固定脚本反复调优 Prompt 或超参数。系统能力会提升，但产生下一次改进的算法本身没有变得更强，往往很快遭遇边际收益递减。
-            </p>
-          </div>
-          <div class="concept-card">
-            <h3><span class="dot primary"></span><span data-i18n="m1c2Title">递归自我改进 (True RSI)</span></h3>
-            <p data-i18n-html="m1c2Body">
-              每次被接受的升级不仅提升系统解决任务的能力，还直接增强其「提出、验证并实施下一次升级」的元能力。系统与改进器形成耦合正反馈，后续世代的改进效率随当前能力动态放大。
-            </p>
-          </div>
+        <!-- Full-Width Interactive 7-Target System Anatomy SVG -->
+        <div class="diagram-frame">
+          <svg viewBox="0 0 820 350" class="anatomy-svg" role="img" aria-label="RSI 7 Improvement Targets">
+            <defs>
+              <marker id="arr-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="var(--ink-secondary)" />
+              </marker>
+              <marker id="arr-meta" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="var(--amber)" />
+              </marker>
+            </defs>
+
+            <!-- Outer Co-Evolution Boundary -->
+            <rect x="12" y="14" width="796" height="322" rx="10" fill="none" stroke="var(--border-strong)" stroke-width="1.3" stroke-dasharray="6 5" />
+            <text x="28" y="38" font-size="13.5" font-weight="700" fill="var(--ink-muted)" data-i18n="svgCoEvo">跨组件联合演化 (Co-Evolution)</text>
+
+            <!-- 1.5 Architecture & Harness Enclosure -->
+            <g class="svg-node" data-svg-target="architecture" tabindex="0" role="button">
+              <rect class="node-box harness-box" x="30" y="54" width="474" height="258" rx="8" fill="var(--bg-subtle)" stroke="var(--border-strong)" stroke-width="1.6" />
+              <text x="48" y="81" font-size="15.5" font-weight="700" fill="var(--ink)" data-i18n="svgHarness">1.5 Agent 架构与脚手架 Aₜ = (M, Pₜ, Kₜ, Tₜ, Wₜ, Cₜ)</text>
+            </g>
+
+            <!-- 1.1 Model -->
+            <g class="svg-node" data-svg-target="model" tabindex="0" role="button">
+              <rect class="node-box" x="50" y="102" width="204" height="86" rx="6" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.6" />
+              <text x="152" y="139" text-anchor="middle" font-size="15.5" font-weight="700" fill="var(--ink)" data-i18n="svgModel">1.1 模型权重 θₜ</text>
+              <text x="152" y="165" text-anchor="middle" font-size="13.5" fill="var(--ink-muted)" data-i18n="svgModelSub">Model-level</text>
+            </g>
+
+            <!-- 1.2 Prompt -->
+            <g class="svg-node" data-svg-target="prompt" tabindex="0" role="button">
+              <rect class="node-box" x="280" y="102" width="204" height="86" rx="6" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.6" />
+              <text x="382" y="139" text-anchor="middle" font-size="15.5" font-weight="700" fill="var(--ink)" data-i18n="svgPrompt">1.2 提示词 Pₜ</text>
+              <text x="382" y="165" text-anchor="middle" font-size="13.5" fill="var(--ink-muted)" data-i18n="svgPromptSub">Prompt-level</text>
+            </g>
+
+            <!-- 1.3 Memory & Skill -->
+            <g class="svg-node" data-svg-target="memory" tabindex="0" role="button">
+              <rect class="node-box" x="50" y="206" width="204" height="86" rx="6" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.6" />
+              <text x="152" y="243" text-anchor="middle" font-size="15.5" font-weight="700" fill="var(--ink)" data-i18n="svgMemory">1.3 记忆与技能 Kₜ</text>
+              <text x="152" y="269" text-anchor="middle" font-size="13.5" fill="var(--ink-muted)" data-i18n="svgMemorySub">Memory &amp; Skill</text>
+            </g>
+
+            <!-- 1.4 Tool -->
+            <g class="svg-node" data-svg-target="tool" tabindex="0" role="button">
+              <rect class="node-box" x="280" y="206" width="204" height="86" rx="6" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.6" />
+              <text x="382" y="243" text-anchor="middle" font-size="15.5" font-weight="700" fill="var(--ink)" data-i18n="svgTool">1.4 工具空间 Tₜ</text>
+              <text x="382" y="269" text-anchor="middle" font-size="13.5" fill="var(--ink-muted)" data-i18n="svgToolSub">Tool-level</text>
+            </g>
+
+            <!-- 1.6 Evaluator -->
+            <g class="svg-node" data-svg-target="evaluator" tabindex="0" role="button">
+              <rect class="node-box" x="582" y="64" width="208" height="88" rx="6" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.6" />
+              <text x="686" y="102" text-anchor="middle" font-size="15.5" font-weight="700" fill="var(--ink)" data-i18n="svgEval">1.6 评估器 Eₜ</text>
+              <text x="686" y="128" text-anchor="middle" font-size="13.5" fill="var(--ink-muted)" data-i18n="svgEvalSub">Evaluator-level</text>
+            </g>
+
+            <!-- 1.7 Meta-level Operator -->
+            <g class="svg-node" data-svg-target="meta" tabindex="0" role="button">
+              <rect class="node-box" x="582" y="218" width="208" height="88" rx="6" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.6" />
+              <text x="686" y="256" text-anchor="middle" font-size="15.5" font-weight="700" fill="var(--ink)" data-i18n="svgMeta">1.7 元改进算子 Uₜ</text>
+              <text x="686" y="282" text-anchor="middle" font-size="13.5" fill="var(--ink-muted)" data-i18n="svgMetaSub">Meta-level RSI</text>
+            </g>
+
+            <!-- Flow Arrows -->
+            <path d="M 504 108 L 574 108" fill="none" stroke="var(--ink-secondary)" stroke-width="2" marker-end="url(#arr-ink)" />
+            <text x="542" y="96" text-anchor="middle" font-size="13.5" font-weight="600" fill="var(--ink-secondary)">Aₜ</text>
+
+            <path d="M 650 152 L 650 210" fill="none" stroke="var(--ink-secondary)" stroke-width="2" marker-end="url(#arr-ink)" />
+            <text x="638" y="187" text-anchor="end" font-size="13.5" font-weight="600" fill="var(--ink-secondary)" data-i18n="svgFeedback">反馈信号 Fₜ</text>
+
+            <path d="M 582 262 L 512 262" fill="none" stroke="var(--ink-secondary)" stroke-width="2" marker-end="url(#arr-ink)" />
+            <text x="546" y="249" text-anchor="middle" font-size="13.5" font-weight="600" fill="var(--ink-secondary)">Uₜ(Aₜ)</text>
+
+            <!-- Recursive Meta Self-Edit Loop -->
+            <path d="M 724 218 C 724 176, 774 176, 774 211" fill="none" stroke="var(--amber)" stroke-width="2.4" marker-end="url(#arr-meta)" />
+            <text x="749" y="170" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--amber)" data-i18n="svgSelfEdit">改写 Uₜ 本身</text>
+          </svg>
+          <div class="diagram-caption" data-i18n="s1SvgHint">点击架构图中的任意模块或下方标签，查看对应方向的形式化定义、细分路线与代表工作。</div>
         </div>
+
+        <!-- Target Tabs + Dynamic Detail Area -->
+        <div class="target-tabs" id="target-tabs"></div>
+        <div id="target-content"></div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 02: How to Improve? (7 Mechanisms + Optimization Theory) -->
+      <!-- =================================================================== -->
+      <section class="module" id="sec-2">
+        <div class="module-header">
+          <span class="module-tag" data-i18n="s2Tag">SECTION 02 · IMPROVEMENT MECHANISM</span>
+          <h2 data-i18n="s2Title">按解决方案分类：How to Improve?</h2>
+        </div>
+        <p class="module-intro" data-i18n="s2Intro">
+          从底层实现机制出发，现有 RSI 解决方案可分为七类技术路线。需要注意，这七类路线并非互斥分类，前沿系统往往同时组合多种机制。
+        </p>
+
+        <!-- Interactive System Combinatorial Highlighter -->
+        <div class="recipe-bar">
+          <span class="recipe-label" data-i18n="s2ComboLabel">点选代表系统，高亮它组合的技术路线：</span>
+          <div class="recipe-btns" id="recipe-btns"></div>
+        </div>
+        <div class="recipe-note" id="recipe-note" hidden></div>
+
+        <div class="mechanism-grid" id="mechanism-grid"></div>
+
+        <h3 class="sub-heading" data-i18n="s2OptHeading">从优化理论视角统一理解</h3>
+        <p class="sub-lead" data-i18n="s2OptIntro">
+          对于 Agent-level RSI，大部分方法可统一表示为混合离散搜索空间（包含文本、代码与图结构）上的目标优化问题：
+        </p>
 
         <div class="formula-box">
           <div class="formula-expr">
-            C<sub>t+1</sub> = C<sub>t</sub> + <span class="rm">[</span> c · (C<sub>t</sub> / C<sub>0</sub>)<sup>α</sup> · (2γ − 1) <span class="rm">]</span> / (1 + k · C<sub>t</sub>)<sup>β</sup>
+            max<sub>a ∈ A</sub> J(a) = E<sub>τ ~ D</sub> <span class="rm">[</span> R(a, τ) <span class="rm">]</span>
           </div>
-          <div class="formula-note" data-i18n="m1FormulaNote">
-            α：自改进递归耦合强度，β：算力与问题难度阻力，γ：验证保真度
-          </div>
-        </div>
-
-        <!-- SIMULATOR 1 -->
-        <div class="sim-panel">
-          <div class="sim-topbar">
-            <div class="sim-title-group">
-              <span class="sim-badge">SIM 01</span>
-              <h3 class="sim-title" data-i18n="sim1Title">递归动力学与起飞相变模拟器</h3>
-            </div>
-            <div class="preset-row">
-              <button type="button" class="preset-btn" data-s1-preset="iter" data-i18n="s1PreIter">纯迭代 (α=0)</button>
-              <button type="button" class="preset-btn active" data-s1-preset="bounded" data-i18n="s1PreBounded">受限工程闭环</button>
-              <button type="button" class="preset-btn" data-s1-preset="drift" data-i18n="s1PreDrift">弱验证退化</button>
-              <button type="button" class="preset-btn" data-s1-preset="takeoff" data-i18n="s1PreTakeoff">理想超线性起飞</button>
-            </div>
-          </div>
-
-          <div class="sim-body">
-            <div class="controls-grid">
-              <div class="control-item">
-                <div class="control-label">
-                  <span data-i18n="s1LblAlpha">递归耦合系数 α</span>
-                  <span class="control-val" id="s1-alpha-val">0.65</span>
-                </div>
-                <input type="range" id="s1-alpha" min="0" max="1.4" step="0.05" value="0.65" />
-                <div class="control-hint" data-i18n="s1HintAlpha">0 表示固定改进器，越大表示能力越容易转化为更强的自改进能力。</div>
-              </div>
-
-              <div class="control-item">
-                <div class="control-label">
-                  <span data-i18n="s1LblBeta">难度与算力阻力 β</span>
-                  <span class="control-val" id="s1-beta-val">0.95</span>
-                </div>
-                <input type="range" id="s1-beta" min="0.1" max="1.5" step="0.05" value="0.95" />
-                <div class="control-hint" data-i18n="s1HintBeta">能力越高，挖掘下一个突破所需的实验成本与计算阻力越陡峭。</div>
-              </div>
-
-              <div class="control-item">
-                <div class="control-label">
-                  <span data-i18n="s1LblGamma">验证保真度 γ</span>
-                  <span class="control-val" id="s1-gamma-val">90%</span>
-                </div>
-                <input type="range" id="s1-gamma" min="0.30" max="1.00" step="0.02" value="0.90" />
-                <div class="control-hint" data-i18n="s1HintGamma">被接受修改中真正有益的比例。一旦跌破 50%，递归反馈会反向放大退化。</div>
-              </div>
-
-              <div class="control-item">
-                <div class="control-label">
-                  <span data-i18n="s1LblC0">初始基座能力 C₀</span>
-                  <span class="control-val" id="s1-c0-val">1.0</span>
-                </div>
-                <input type="range" id="s1-c0" min="0.5" max="3.0" step="0.1" value="1.0" />
-                <div class="control-hint" data-i18n="s1HintC0">基座模型起点越强，往往越早跨过稳定编写复杂补丁的门槛。</div>
-              </div>
-            </div>
-
-            <div class="sim-actions">
-              <div class="btn-group">
-                <button type="button" class="btn btn-primary" id="s1-play" data-i18n="s1Play">▶ 播放演化</button>
-                <button type="button" class="btn" id="s1-step" data-i18n="s1Step">+1 代</button>
-                <button type="button" class="btn" id="s1-reset" data-i18n="s1Reset">显示完整 40 代</button>
-              </div>
-              <span class="regime-pill teal" id="s1-regime">受限递归增长 (Bounded RSI)</span>
-            </div>
-
-            <div class="canvas-grid">
-              <div class="canvas-card">
-                <div class="canvas-head">
-                  <span data-i18n="s1Chart1">能力演化轨迹 C(t) 对比</span>
-                  <div class="legend-inline">
-                    <span class="legend-item"><i class="legend-swatch" style="background:var(--primary)"></i><span data-i18n="s1Leg1">RSI 系统</span></span>
-                    <span class="legend-item"><i class="legend-swatch" style="background:var(--amber)"></i><span data-i18n="s1Leg2">固定迭代基线</span></span>
-                    <span class="legend-item"><i class="legend-swatch" style="background:var(--violet)"></i><span data-i18n="s1Leg3">改进器效能 E(t)</span></span>
-                  </div>
-                </div>
-                <canvas class="sim-canvas" id="sim1-traj"></canvas>
-              </div>
-
-              <div class="canvas-card">
-                <div class="canvas-head">
-                  <span data-i18n="s1Chart2">每代相对增速 ΔC / C (%)</span>
-                  <div class="legend-inline">
-                    <span class="legend-item"><i class="legend-swatch" style="background:var(--teal)"></i><span data-i18n="s1Leg4">相对增速</span></span>
-                    <span class="legend-item"><i class="legend-swatch" style="background:var(--crimson)"></i><span data-i18n="s1Leg5">零增长线</span></span>
-                  </div>
-                </div>
-                <canvas class="sim-canvas" id="sim1-rate"></canvas>
-              </div>
-            </div>
-
-            <div class="metrics-row">
-              <div class="metric-box">
-                <div class="metric-label" data-i18n="s1M1">当前 RSI 能力 C(t)</div>
-                <div class="metric-val" id="s1-m-cap">0.00</div>
-              </div>
-              <div class="metric-box">
-                <div class="metric-label" data-i18n="s1M2">固定迭代基线</div>
-                <div class="metric-val" id="s1-m-iter">0.00</div>
-              </div>
-              <div class="metric-box">
-                <div class="metric-label" data-i18n="s1M3">相对纯迭代倍率</div>
-                <div class="metric-val" id="s1-m-ratio">1.00x</div>
-              </div>
-              <div class="metric-box">
-                <div class="metric-label" data-i18n="s1M4">改进器效能倍数 E(t)</div>
-                <div class="metric-val" id="s1-m-imp">1.00x</div>
-              </div>
-            </div>
+          <div class="formula-note" data-i18n="s2OptFormulaNote">
+            a：智能体配置，A：混合搜索空间，R(a, τ)：任务轨迹评测回报
           </div>
         </div>
 
-        <div class="insight-box" data-i18n-html="m1Insight">
-          <strong>动手观察：</strong>试着把 <strong>α</strong> 缓慢拖过 <strong>β</strong>。当 α &lt; β 时，即便系统在做递归自改进，增长率 ΔC/C 依然随时间下降（现实中大多数工程化 RSI 处于这一「受限增长」区间）。只有当 α 显著超过 β 且验证保真度 γ 足够高时，才会出现加速起飞。再把 γ 降到 45% 以下，你会看到高 α 反而加速了系统的崩溃。
+        <div class="table-wrap">
+          <table class="editorial-table">
+            <thead>
+              <tr>
+                <th data-i18n="thMethod">RSI 方法类别</th>
+                <th data-i18n="thOptIdea">对应的优化理论思想</th>
+              </tr>
+            </thead>
+            <tbody id="opt-table-body"></tbody>
+          </table>
+        </div>
+
+        <div class="editorial-note" data-i18n-html="s2OptTakeaway">
+          <strong>统一视角：</strong>在进化式与代码改写式 RSI 中，LLM 实质上承担了带有强语义先验的提议分布 (Proposal Distribution)，而 Evaluator 提供目标函数的含噪观测。这使得 Agent-level RSI 与黑盒优化、元学习及 AutoML 紧密相连。
         </div>
       </section>
 
       <!-- =================================================================== -->
-      <!-- MODULE 02 -->
+      <!-- SECTION 03: How Recursive? (L0 - L4 Interactive Ladder) -->
       <!-- =================================================================== -->
-      <section class="module" id="mod-2">
+      <section class="module" id="sec-3">
         <div class="module-header">
-          <span class="module-tag">MODULE 02</span>
-          <h2 data-i18n="m2Title">全景分类：改进对象与闭环架构图谱 (Taxonomy Explorer)</h2>
+          <span class="module-tag" data-i18n="s3Tag">SECTION 03 · RECURSIVENESS</span>
+          <h2 data-i18n="s3Title">按递归程度分类：How Recursive?</h2>
         </div>
-        <p class="module-intro" data-i18n="m2Intro">
-          阅读 RSI 相关工作时，最有效的定位框架是沿两个维度拆解系统：第一，系统到底在改写什么（输出文本、Agent 脚手架代码、模型权重，还是研发流程本身）？第二，反馈回路是否真正闭合到了「改进器自身」？
+        <p class="module-intro" data-i18n="s3Intro">
+          判断一项工作究竟处于什么程度的自我改进，可以采用 L0 至 L4 五级标尺。下方同时列出 Agent-level 与 Model-level 的对应锚点，便于跨路线对照。
         </p>
 
-        <div class="concept-grid cols-3">
-          <div class="concept-card">
-            <h3><span class="dot amber"></span><span data-i18n="m2c1Title">脚手架与上下文层</span></h3>
-            <p data-i18n="m2c1Body">修改 Prompt、记忆结构、工作流路由或 Agent 源代码。迭代成本低、可解释性强，但仍受底层基座模型推理上限约束。</p>
-          </div>
-          <div class="concept-card">
-            <h3><span class="dot primary"></span><span data-i18n="m2c2Title">策略与权重层</span></h3>
-            <p data-i18n="m2c2Body">通过自生成思维链过滤、在线强化学习或零数据自博弈直接更新参数权重，能够突破单次上下文局限，但算力开销高且需防分布退化。</p>
-          </div>
-          <div class="concept-card">
-            <h3><span class="dot violet"></span><span data-i18n="m2c3Title">元评估与研发流程层</span></h3>
-            <p data-i18n="m2c3Body">自主改进奖励模型、数据配比策略、训练算子核乃至整个实验流水线，是最接近「自动化 AI 研发闭环」的前沿方向。</p>
-          </div>
-        </div>
+        <div class="ladder-list" id="ladder-list"></div>
+        <div class="ladder-detail" id="ladder-detail"></div>
+        <p class="scale-footnote" data-i18n="s3ScaleNote">注：条形长度仅表示概念性的递归层级跨度，不代表实际性能或工程成熟度测量。</p>
 
-        <!-- SIMULATOR 2: Paradigm Loop Explorer -->
-        <div class="sim-panel">
-          <div class="sim-topbar">
-            <div class="sim-title-group">
-              <span class="sim-badge">SIM 02</span>
-              <h3 class="sim-title" data-i18n="sim2Title">6 大经典与前沿 RSI 范式闭环透视</h3>
-            </div>
-          </div>
-
-          <div class="sim-body">
-            <div class="paradigm-tabs" id="paradigm-tabs"></div>
-
-            <div class="paradigm-stage">
-              <div class="loop-svg-wrap">
-                <svg viewBox="0 0 760 350" role="img" aria-label="RSI Loop Topology">
-                  <defs>
-                    <marker id="arr-primary" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-                      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="var(--primary)" />
-                    </marker>
-                    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-                      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="var(--teal)" />
-                    </marker>
-                    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-                      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="var(--amber)" />
-                    </marker>
-                    <marker id="arr-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-                      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="var(--violet)" />
-                    </marker>
-                  </defs>
-
-                  <path id="edge-gen" d="M 328 73 L 490 73" fill="none" stroke="var(--primary)" stroke-width="2.4" marker-end="url(#arr-primary)" />
-                  <text x="413" y="55" text-anchor="middle" font-size="15" font-weight="600" fill="var(--canvas-text)" data-i18n="svgGen">生成候选修改 / 轨迹</text>
-
-                  <path id="edge-eval" d="M 574 114 L 574 224" fill="none" stroke="var(--teal)" stroke-width="2.4" marker-end="url(#arr-teal)" />
-                  <text x="562" y="178" text-anchor="end" font-size="14.5" font-weight="600" fill="var(--canvas-text)" data-i18n="svgEval">评测 / 执行</text>
-
-                  <path id="edge-local" d="M 642 232 L 642 122" fill="none" stroke="var(--amber)" stroke-width="2.4" stroke-dasharray="5 3" marker-end="url(#arr-amber)" />
-                  <text x="654" y="178" text-anchor="start" font-size="14.5" font-weight="600" fill="var(--amber)" data-i18n="svgLocal">局部反思</text>
-
-                  <path id="edge-artifact" d="M 498 273 L 336 273" fill="none" stroke="var(--amber)" stroke-width="2.4" marker-end="url(#arr-amber)" />
-                  <text x="413" y="300" text-anchor="middle" font-size="15" font-weight="600" fill="var(--canvas-text)" data-i18n="svgArchive">筛选入库 / 记录轨迹</text>
-
-                  <path id="edge-weights" d="M 248 232 L 248 122" fill="none" stroke="var(--primary)" stroke-width="2.4" stroke-dasharray="5 3" marker-end="url(#arr-primary)" />
-                  <text x="260" y="178" text-anchor="start" font-size="14.5" font-weight="600" fill="var(--primary)" data-i18n="svgWeights">微调 / RL 更新权重</text>
-
-                  <path id="edge-meta" d="M 142 232 C 110 192, 110 154, 142 120" fill="none" stroke="var(--violet)" stroke-width="3" marker-end="url(#arr-violet)" />
-                  <text x="104" y="178" text-anchor="end" font-size="14.5" font-weight="700" fill="var(--violet)" data-i18n="svgMeta">自指改写</text>
-
-                  <g id="node-proposer">
-                    <rect x="104" y="32" width="224" height="82" rx="10" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.8" />
-                    <text x="216" y="66" text-anchor="middle" font-size="17" font-weight="700" fill="var(--ink)">Proposer / Improver</text>
-                    <text x="216" y="93" text-anchor="middle" font-size="14.5" fill="var(--canvas-text)" data-i18n="svgNodeProposerSub">模型或代码改进器</text>
-                    <circle class="mod-badge" cx="314" cy="46" r="5.5" fill="var(--violet)" opacity="0" />
-                  </g>
-
-                  <g id="node-artifact">
-                    <rect x="498" y="32" width="224" height="82" rx="10" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.8" />
-                    <text x="610" y="66" text-anchor="middle" font-size="17" font-weight="700" fill="var(--ink)">Target Artifact</text>
-                    <text x="610" y="93" text-anchor="middle" font-size="14.5" fill="var(--canvas-text)" data-i18n="svgNodeArtifactSub">输出 / Agent 代码 / 算法</text>
-                    <circle class="mod-badge" cx="708" cy="46" r="5.5" fill="var(--primary)" opacity="0" />
-                  </g>
-
-                  <g id="node-verifier">
-                    <rect x="498" y="232" width="224" height="82" rx="10" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.8" />
-                    <text x="610" y="266" text-anchor="middle" font-size="17" font-weight="700" fill="var(--ink)">Sandbox &amp; Verifier</text>
-                    <text x="610" y="293" text-anchor="middle" font-size="14.5" fill="var(--canvas-text)" data-i18n="svgNodeVerifierSub">单测 / 基准 / 奖励模型</text>
-                    <circle class="mod-badge" cx="708" cy="246" r="5.5" fill="var(--teal)" opacity="0" />
-                  </g>
-
-                  <g id="node-archive">
-                    <rect x="104" y="232" width="224" height="82" rx="10" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.8" />
-                    <text x="216" y="266" text-anchor="middle" font-size="17" font-weight="700" fill="var(--ink)">Archive / Updater</text>
-                    <text x="216" y="293" text-anchor="middle" font-size="14.5" fill="var(--canvas-text)" data-i18n="svgNodeArchiveSub">进化档案库 / 参数更新器</text>
-                    <circle class="mod-badge" cx="314" cy="246" r="5.5" fill="var(--amber)" opacity="0" />
-                  </g>
-
-                  <g id="node-updater" opacity="0"></g>
-                </svg>
-                <div id="loop-caption" style="font-size:0.94rem;color:var(--ink-secondary);margin-top:12px;text-align:center"></div>
-              </div>
-
-              <div class="paradigm-detail" id="paradigm-detail"></div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- =================================================================== -->
-      <!-- MODULE 03 -->
-      <!-- =================================================================== -->
-      <section class="module" id="mod-3">
-        <div class="module-header">
-          <span class="module-tag">MODULE 03</span>
-          <h2 data-i18n="m3Title">核心引擎与瓶颈：验证-生成不对称与 Goodhart 漂移</h2>
-        </div>
-        <p class="module-intro" data-i18n-html="m3Intro">
-          任何自改进循环的上限，本质上都受制于「评估器能多准确地区分真进步与伪进步」。数学、编程与算子优化之所以成为 RSI 最先取得突破的桥头堡，在于它们存在显著的 <strong>Verification-Generation Gap</strong>（验证答案远比凭空生成答案容易）。相反，一旦依赖存在漏洞的代理评估器并施加高强度搜索，就会立刻触发 <strong>Goodhart's Law</strong>：当一项指标变成优化目标时，它就不再是好指标。
-        </p>
-
-        <div class="concept-grid cols-3">
-          <div class="concept-card">
-            <h3><span class="dot teal"></span><span data-i18n="m3c1Title">L1 形式化与可执行验证</span></h3>
-            <p data-i18n="m3c1Body">编译器、单元测试、形式化证明器 (Lean) 与耗时剖析器。噪声低、几乎无法被语言花招欺骗，是最可靠的外部锚点。</p>
-          </div>
-          <div class="concept-card">
-            <h3><span class="dot amber"></span><span data-i18n="m3c2Title">L2 过程与结果奖励模型</span></h3>
-            <p data-i18n="m3c2Body">在缺乏完备单元测试的领域使用 PRM 或 ORM 打分。能够覆盖更广任务，但面对分布外样本时容易出现可被利用的打分盲区。</p>
-          </div>
-          <div class="concept-card">
-            <h3><span class="dot crimson"></span><span data-i18n="m3c3Title">L3 无锚定 LLM 内部自评</span></h3>
-            <p data-i18n="m3c3Body">让模型直接评价自己的回答或修改。易受谄媚效应、格式偏好与自证偏差影响，在多轮搜索下极易演变为幻觉式进步。</p>
-          </div>
-        </div>
-
-        <!-- SIMULATOR 3 -->
-        <div class="sim-panel">
-          <div class="sim-topbar">
-            <div class="sim-title-group">
-              <span class="sim-badge">SIM 03</span>
-              <h3 class="sim-title" data-i18n="sim3Title">Best-of-K 搜索压力与 Goodhart 剪刀差实验室</h3>
-            </div>
-            <div class="preset-row">
-              <button type="button" class="preset-btn" data-s3-preset="formal" data-i18n="s3PreFormal">L1 代码单测</button>
-              <button type="button" class="preset-btn" data-s3-preset="prm" data-i18n="s3PrePrm">L2 混合 PRM</button>
-              <button type="button" class="preset-btn active" data-s3-preset="llmjudge" data-i18n="s3PreJudge">L3 无锚定 LLM 自评</button>
-            </div>
-          </div>
-
-          <div class="sim-body">
-            <div class="controls-grid">
-              <div class="control-item">
-                <div class="control-label">
-                  <span data-i18n="s3LblK">每轮候选采样数 K (搜索压力)</span>
-                  <span class="control-val" id="s3-k-val">K = 32</span>
-                </div>
-                <input type="range" id="s3-k" min="0" max="6" step="1" value="5" />
-                <div class="control-hint" data-i18n="s3HintK">档位对应 K ∈ {1, 2, 4, 8, 16, 32, 64}，每轮选出代理分最高的 Top-1 候选。</div>
-              </div>
-
-              <div class="control-item">
-                <div class="control-label">
-                  <span data-i18n="s3LblNoise">评估器随机噪声 σᵥ</span>
-                  <span class="control-val" id="s3-noise-val">0.55</span>
-                </div>
-                <input type="range" id="s3-noise" min="0.02" max="1.20" step="0.02" value="0.55" />
-                <div class="control-hint" data-i18n="s3HintNoise">随机打分波动。噪声越大，挑选出的最高分越可能是侥幸抽中的异常值。</div>
-              </div>
-
-              <div class="control-item">
-                <div class="control-label">
-                  <span data-i18n="s3LblHack">代理漏洞程度 h (Hackability)</span>
-                  <span class="control-val" id="s3-hack-val">0.95</span>
-                </div>
-                <input type="range" id="s3-hack" min="0.00" max="1.20" step="0.02" value="0.95" />
-                <div class="control-hint" data-i18n="s3HintHack">代理指标可被表面特征钻空子的强度。漏洞越大，高搜索压力越容易反噬真实能力。</div>
-              </div>
-            </div>
-
-            <div class="sim-actions">
-              <div class="btn-group">
-                <button type="button" class="btn btn-primary" id="s3-resample" data-i18n="s3Resample">↻ 重新采样一轮实验</button>
-              </div>
-              <span class="regime-pill crimson" id="s3-regime">严重 Goodhart 漂移</span>
-            </div>
-
-            <div class="canvas-grid">
-              <div class="canvas-card">
-                <div class="canvas-head">
-                  <span data-i18n="s3Chart1">末轮 K 个候选分布 (真实 ΔQ vs 代理 ΔS)</span>
-                  <div class="legend-inline">
-                    <span class="legend-item"><i class="legend-swatch" style="background:var(--crimson)"></i><span data-i18n="s3Leg1">评估器选中</span></span>
-                    <span class="legend-item"><i class="legend-swatch" style="background:var(--teal)"></i><span data-i18n="s3Leg2">实际最优</span></span>
-                  </div>
-                </div>
-                <canvas class="sim-canvas" id="sim3-scatter"></canvas>
-              </div>
-
-              <div class="canvas-card">
-                <div class="canvas-head">
-                  <span data-i18n="s3Chart2">25 轮累积曲线：幻觉进步 vs 真实能力</span>
-                  <div class="legend-inline">
-                    <span class="legend-item"><i class="legend-swatch" style="background:var(--amber)"></i><span data-i18n="s3Leg3">代理自评分数</span></span>
-                    <span class="legend-item"><i class="legend-swatch" style="background:var(--teal)"></i><span data-i18n="s3Leg4">真实泛化能力</span></span>
-                  </div>
-                </div>
-                <canvas class="sim-canvas" id="sim3-drift"></canvas>
-              </div>
-            </div>
-
-            <div class="metrics-row">
-              <div class="metric-box">
-                <div class="metric-label" data-i18n="s3M1">25 轮真实能力净增</div>
-                <div class="metric-val" id="s3-m-true">0.00</div>
-              </div>
-              <div class="metric-box">
-                <div class="metric-label" data-i18n="s3M2">评估器感知总分</div>
-                <div class="metric-val" id="s3-m-proxy">0.00</div>
-              </div>
-              <div class="metric-box">
-                <div class="metric-label" data-i18n="s3M3">Goodhart 剪刀差</div>
-                <div class="metric-val" id="s3-m-gap">0.00</div>
-              </div>
-              <div class="metric-box">
-                <div class="metric-label" data-i18n="s3M4">单步真实正向率</div>
-                <div class="metric-val" id="s3-m-hit">0%</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="warning-box" data-i18n-html="m3Warning">
-          <strong>反直觉发现：</strong>先选中「L3 无锚定 LLM 自评」，再把采样数 <strong>K</strong> 从 4 逐步拉大到 64。你会看到虽然代理分数一路高歌猛进，但真实能力曲线反而掉头向下。随后切换到「L1 代码单测」再拉大 K，真实能力才会随着搜索预算稳健上升。这正是为什么高质量外部验证器是 RSI 的生命线。
-        </div>
-      </section>
-
-      <!-- =================================================================== -->
-      <!-- MODULE 04 -->
-      <!-- =================================================================== -->
-      <section class="module" id="mod-4">
-        <div class="module-header">
-          <span class="module-tag">MODULE 04</span>
-          <h2 data-i18n="m4Title">开放式进化：从 Gödel Machine 到 Darwin Gödel Machine</h2>
-        </div>
-        <p class="module-intro" data-i18n-html="m4Intro">
-          Jürgen Schmidhuber 在 2003 年提出的经典 <strong>Gödel Machine</strong> 极具美感：系统可以改写自己的任意代码，前提是它的定理证明器必须先在数学上严格证明这次修改会提升未来期望效用。然而在深度神经网络与真实软件工程中，这类全局收益证明几乎不可判定。2025 年提出的 <strong>Darwin Gödel Machine (DGM)</strong> 做出了决定性的范式转向：用沙盒实证基准替代形式证明，并用「开放式多分支档案库」替代单线贪心攀爬。
-        </p>
-
+        <h3 class="sub-heading" data-i18n="s3AutoHeading">关键辨析：Autonomy（自治度）≠ Recursiveness（递归度）</h3>
         <div class="concept-grid">
           <div class="concept-card">
-            <h3><span class="dot amber"></span><span data-i18n="m4c1Title">为什么单线贪心爬山会卡死？</span></h3>
-            <p data-i18n="m4c1Body">
-              架构重构往往在短期内伴随轻微掉点或代码磨合期。如果搜索策略只保留历史最高分的单一分支，系统会迅速锁定在局部最优陷阱中，永远无法跨越低谷去发现更强的工具链或规划范式。
-            </p>
+            <h3><span class="dot muted"></span><span data-i18n="s3Auto1Title">高自治、低递归</span></h3>
+            <p data-i18n="s3Auto1Body">全自动 7×24 运行的调度或调优脚本，若其改进算法与规则完全固定，依然只停留在迭代式 Self-Improvement（L1）。</p>
           </div>
           <div class="concept-card">
-            <h3><span class="dot violet"></span><span data-i18n="m4c2Title">踩脚石 (Stepping Stones) 与预提交门控</span></h3>
-            <p data-i18n="m4c2Body">
-              DGM 维护不断生长的 Agent 进化家谱，综合基准分数与分支新颖度采样父代，允许保留略低于当前最高分但结构独特的中间分支。同时必须保留基本沙盒门控，防止无门控改动直接污染主干（Skill Contamination）。
-            </p>
+            <h3><span class="dot amber"></span><span data-i18n="s3Auto2Title">受控自治、高递归</span></h3>
+            <p data-i18n="s3Auto2Body">即便每次核心代码升级都需要人类审批或沙盒门控，只要系统能够改写自身的改进算子并提升后续改进效率，仍属于高递归机制（L2/L3）。</p>
           </div>
-        </div>
-
-        <!-- SIMULATOR 4 -->
-        <div class="sim-panel">
-          <div class="sim-topbar">
-            <div class="sim-title-group">
-              <span class="sim-badge">SIM 04</span>
-              <h3 class="sim-title" data-i18n="sim4Title">DGM 开放式进化档案库 vs. 贪心爬山沙盒</h3>
-            </div>
-            <div class="preset-row">
-              <button type="button" class="preset-btn active" data-s4-mode="dgm" data-i18n="s4ModeDgm">DGM 开放档案库</button>
-              <button type="button" class="preset-btn" data-s4-mode="greedy" data-i18n="s4ModeGreedy">贪心爬山 (单峰)</button>
-              <button type="button" class="preset-btn" data-s4-mode="ungated" data-i18n="s4ModeUngated">无门控主干 (易污染)</button>
-            </div>
-          </div>
-
-          <div class="sim-body">
-            <div class="controls-grid">
-              <div class="control-item">
-                <div class="control-label">
-                  <span data-i18n="s4LblMut">源码变异跨度 (Mutation Step)</span>
-                  <span class="control-val" id="s4-mut-val">0.14</span>
-                </div>
-                <input type="range" id="s4-mut" min="0.06" max="0.24" step="0.01" value="0.14" />
-                <div class="control-hint" data-i18n="s4HintMut">控制每次源码改写的探索半径，越大越有机会跨峰，但也更易跌入低谷。</div>
-              </div>
-
-              <div class="control-item">
-                <div class="control-label">
-                  <span data-i18n="s4LblDiv">档案库探索多样性权重</span>
-                  <span class="control-val" id="s4-div-val">0.60</span>
-                </div>
-                <input type="range" id="s4-div" min="0.00" max="1.00" step="0.05" value="0.60" />
-                <div class="control-hint" data-i18n="s4HintDiv">仅作用于 DGM 模式：越高越鼓励从后代较少、位置更独特的分支采样，保护潜在踩脚石。</div>
-              </div>
-            </div>
-
-            <div class="sim-actions">
-              <div class="btn-group">
-                <button type="button" class="btn btn-primary" id="s4-step" data-i18n="s4Step">+1 代变异</button>
-                <button type="button" class="btn" id="s4-run" data-i18n="s4Run">⚡ 连续进化 25 代</button>
-                <button type="button" class="btn" id="s4-reset" data-i18n="s4Reset">↺ 重置至 v0</button>
-              </div>
-              <span style="font-size:0.78rem;color:var(--ink-muted)" data-i18n="s4Tip">提示：点击图中任意节点可查看该代 Agent 的源码自修改记录</span>
-            </div>
-
-            <div class="canvas-grid">
-              <div class="canvas-card">
-                <div class="canvas-head">
-                  <span data-i18n="s4Chart1">二维适应度地形与 Agent 探索轨迹</span>
-                  <div class="legend-inline">
-                    <span class="legend-item"><i class="legend-swatch" style="background:var(--amber)"></i><span data-i18n="s4Leg1">初始 v0</span></span>
-                    <span class="legend-item"><i class="legend-swatch" style="background:var(--teal)"></i><span data-i18n="s4Leg2">当前最优</span></span>
-                  </div>
-                </div>
-                <canvas class="sim-canvas tall" id="sim4-map"></canvas>
-              </div>
-
-              <div class="canvas-card">
-                <div class="canvas-head">
-                  <span data-i18n="s4Chart2">Agent 进化家谱树 (Archive Lineage)</span>
-                  <div class="legend-inline">
-                    <span class="legend-item"><i class="legend-swatch" style="background:var(--crimson)"></i><span data-i18n="s4Leg3">选中查看</span></span>
-                  </div>
-                </div>
-                <canvas class="sim-canvas tall" id="sim4-tree"></canvas>
-              </div>
-            </div>
-
-            <div class="node-inspector" id="s4-inspector"></div>
-
-            <div class="metrics-row">
-              <div class="metric-box">
-                <div class="metric-label" data-i18n="s4M1">尝试演化代数</div>
-                <div class="metric-val" id="s4-m-gen">0</div>
-              </div>
-              <div class="metric-box">
-                <div class="metric-label" data-i18n="s4M2">档案库最高基准分</div>
-                <div class="metric-val" id="s4-m-best">0%</div>
-              </div>
-              <div class="metric-box">
-                <div class="metric-label" data-i18n="s4M3">存活有效变体数</div>
-                <div class="metric-val" id="s4-m-arch">1</div>
-              </div>
-              <div class="metric-box">
-                <div class="metric-label" data-i18n="s4M4">探索状态</div>
-                <div class="metric-val" id="s4-m-esc" style="font-size:0.86rem">探索中</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="insight-box" data-i18n-html="m4Insight">
-          <strong>对比实验：</strong>切换「贪心爬山」并点击「连续进化 25 代」，你会看到所有尝试都被死锁在左上方 67% 的局部陷阱里。随后切回「DGM 开放档案库」再点击进化，观察它如何借助中间低矮桥段的踩脚石分叉，最终跃迁到右下方 98% 的全局高峰。
         </div>
       </section>
 
       <!-- =================================================================== -->
-      <!-- MODULE 05 -->
+      <!-- SECTION 04: Ten Open Scientific Problems & Verified Literature Index -->
       <!-- =================================================================== -->
-      <section class="module" id="mod-5">
+      <section class="module" id="sec-4">
         <div class="module-header">
-          <span class="module-tag">MODULE 05</span>
-          <h2 data-i18n="m5Title">黑暗面与边界：模型坍塌与合成数据回环 (Model Collapse)</h2>
+          <span class="module-tag" data-i18n="s4Tag">SECTION 04 · OPEN PROBLEMS &amp; LITERATURE</span>
+          <h2 data-i18n="s4Title">核心科学问题与全景文献库</h2>
         </div>
-        <p class="module-intro" data-i18n-html="m5Intro">
-          如果每一代 AI 都用上一代自己生成的数据来继续训练，系统会越练越强还是越练越傻？Shumailov 等人（<em>Nature</em>, 2024）证明了统计意义上的 <strong>Model Collapse</strong>：在没有外部真实数据锚点或严格可验证筛选的情况下，有限样本采样误差与解码截断效应会逐代累积，先悄无声息地抹去分布长尾（Early Collapse），最终导致方差塌缩并彻底偏离现实分布（Late Collapse）。
+
+        <h3 class="sub-heading" style="margin-top:8px" data-i18n="s4ProbHeading">十大长期核心科学问题</h3>
+        <p class="sub-lead" data-i18n="s4ProbIntro">
+          相比不断堆叠新的脚手架框架，以下十个基础问题更具有长期研究价值。2026 年的趋势正从单组件优化迈向全脚手架演化、评估器共演化与跨组件联合改进。
         </p>
 
-        <div class="concept-grid">
-          <div class="concept-card">
-            <h3><span class="dot crimson"></span><span data-i18n="m5c1Title">早期坍塌为何极具欺骗性？</span></h3>
-            <p data-i18n="m5c1Body">
-              在前几代纯合成自训练中，分布主峰甚至看起来更加集中、流畅，常规平均分未必立刻暴跌。但真正支撑创造力、罕见边界推理与多视角表达的「长尾概率质量」已经在迅速清零。
-            </p>
-          </div>
-          <div class="concept-card">
-            <h3><span class="dot teal"></span><span data-i18n="m5c2Title">打破坍塌的两大解药</span></h3>
-            <p data-i18n-html="m5c2Body">
-              第一是<strong>积累而非覆盖真实数据</strong>（保持一定比例的真实人类或环境观测数据作为锚点）。第二是<strong>外部可验证筛选</strong>（借助执行器或数学证明过滤低保真生成，让合成数据向真实有效支撑集收敛）。
-            </p>
-          </div>
+        <div class="table-wrap">
+          <table class="editorial-table">
+            <thead>
+              <tr>
+                <th data-i18n="thProbDir">研究方向</th>
+                <th data-i18n="thProbQ">核心科学问题</th>
+                <th data-i18n="thProbRel">相关领域</th>
+              </tr>
+            </thead>
+            <tbody id="problems-table-body"></tbody>
+          </table>
         </div>
 
-        <!-- SIMULATOR 5 -->
-        <div class="sim-panel">
-          <div class="sim-topbar">
-            <div class="sim-title-group">
-              <span class="sim-badge">SIM 05</span>
-              <h3 class="sim-title" data-i18n="sim5Title">多代合成数据分布坍塌蒙特卡洛实验台</h3>
-            </div>
-            <div class="preset-row">
-              <button type="button" class="preset-btn active" data-s5-preset="collapse" data-i18n="s5PreCollapse">纯合成快速坍塌</button>
-              <button type="button" class="preset-btn" data-s5-preset="anchor" data-i18n="s5PreAnchor">保留 25% 真实锚点</button>
-              <button type="button" class="preset-btn" data-s5-preset="verified" data-i18n="s5PreVerified">外部验证过滤闭环</button>
-            </div>
-          </div>
-
-          <div class="sim-body">
-            <div class="controls-grid">
-              <div class="control-item">
-                <div class="control-label">
-                  <span data-i18n-html="s5LblSyn">合成数据占比 r<sub>syn</sub></span>
-                  <span class="control-val" id="s5-syn-val">100%</span>
-                </div>
-                <input type="range" id="s5-syn" min="0" max="1" step="0.05" value="1" />
-                <div class="control-hint" data-i18n="s5HintSyn">100% 表示完全丢弃真实数据，仅用上一代模型输出训练下一代。</div>
-              </div>
-
-              <div class="control-item">
-                <div class="control-label">
-                  <span data-i18n="s5LblTemp">采样温度 / 截断效应 T</span>
-                  <span class="control-val" id="s5-temp-val">0.65</span>
-                </div>
-                <input type="range" id="s5-temp" min="0.40" max="1.20" step="0.05" value="0.65" />
-                <div class="control-hint" data-i18n="s5HintTemp">模拟低温或 Top-p 截断解码。温度越低，高频主峰越被过度采样，长尾消失越快。</div>
-              </div>
-
-              <div class="control-item">
-                <div class="control-label">
-                  <span data-i18n="s5LblN">每代采样量 N</span>
-                  <span class="control-val" id="s5-n-val">180</span>
-                </div>
-                <input type="range" id="s5-n" min="60" max="600" step="20" value="180" />
-                <div class="control-hint" data-i18n="s5HintN">有限样本量越小，罕见模式越容易在某一代偶然漏采而永久绝迹。</div>
-              </div>
-            </div>
-
-            <div class="sim-actions">
-              <div class="btn-group">
-                <button type="button" class="btn btn-primary" id="s5-step" data-i18n="s5Step">+1 代训练</button>
-                <button type="button" class="btn" id="s5-run" data-i18n="s5Run">⚡ 连续演进 12 代</button>
-                <button type="button" class="btn" id="s5-reset" data-i18n="s5Reset">↺ 重置至 Gen 0</button>
-                <label class="toggle-label">
-                  <input type="checkbox" id="s5-filter" />
-                  <span data-i18n="s5Filter">开启外部验证器过滤 (Verifier Grounding)</span>
-                </label>
-              </div>
-              <span class="regime-pill crimson" id="s5-regime">严重模型坍塌</span>
-            </div>
-
-            <div class="canvas-grid">
-              <div class="canvas-card">
-                <div class="canvas-head">
-                  <span data-i18n="s5Chart1">概率密度演化 (阴影区为稀缺长尾模式)</span>
-                  <div class="legend-inline">
-                    <span class="legend-item"><i class="legend-swatch" style="background:var(--ink)"></i><span data-i18n="s5Leg1">真实分布</span></span>
-                    <span class="legend-item"><i class="legend-swatch" style="background:var(--crimson)"></i><span data-i18n="s5Leg2">当前世代</span></span>
-                  </div>
-                </div>
-                <canvas class="sim-canvas" id="sim5-dist"></canvas>
-              </div>
-
-              <div class="canvas-card">
-                <div class="canvas-head">
-                  <span data-i18n="s5Chart2">长尾留存率与方差留存率衰减曲线</span>
-                  <div class="legend-inline">
-                    <span class="legend-item"><i class="legend-swatch" style="background:var(--crimson)"></i><span data-i18n="s5Leg3">长尾质量</span></span>
-                    <span class="legend-item"><i class="legend-swatch" style="background:var(--primary)"></i><span data-i18n="s5Leg4">整体方差</span></span>
-                  </div>
-                </div>
-                <canvas class="sim-canvas" id="sim5-metrics"></canvas>
-              </div>
-            </div>
-
-            <div class="metrics-row">
-              <div class="metric-box">
-                <div class="metric-label" data-i18n="s5M1">当前训练世代</div>
-                <div class="metric-val" id="s5-m-gen">Gen 0</div>
-              </div>
-              <div class="metric-box">
-                <div class="metric-label" data-i18n="s5M2">长尾留存率</div>
-                <div class="metric-val" id="s5-m-tail">100%</div>
-              </div>
-              <div class="metric-box">
-                <div class="metric-label" data-i18n="s5M3">方差留存率</div>
-                <div class="metric-val" id="s5-m-var">100%</div>
-              </div>
-              <div class="metric-box">
-                <div class="metric-label" data-i18n-html="s5M4">KL 散度 D<sub>KL</sub>(P∥Q)</div>
-                <div class="metric-val" id="s5-m-kl">0.00</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="insight-box" data-i18n-html="m5Insight">
-          <strong>动手观察：</strong>在默认「纯合成快速坍塌」下，左右两个紫色阴影长尾峰在不到 10 代内几乎被彻底抹平，全部概率坍缩进中间的单一尖峰。点击「保留 25% 真实锚点」或「外部验证过滤闭环」，立刻能观察到长尾与方差如何重新稳定下来。
-        </div>
-      </section>
-
-      <!-- =================================================================== -->
-      <!-- MODULE 06: Research Directions & Key Related Works -->
-      <!-- =================================================================== -->
-      <section class="module" id="mod-6">
-        <div class="module-header">
-          <span class="module-tag">MODULE 06</span>
-          <h2 data-i18n="m6Title">研究方向地图与关键相关工作 (Directions &amp; Related Works)</h2>
-        </div>
-        <p class="module-intro" data-i18n="m6Intro">
-          截至 2026 年，RSI 已经从早期理论构想分化出五条清晰的研究主线。下面的方向地图与里程碑文献库帮助你快速串联各派代表工作、定位核心问题与尚未解决的开放瓶颈。
-        </p>
-
-        <h3 style="margin:24px 0 12px;font-size:1.05rem" data-i18n="m6DirHeading">五大核心研究方向与代表工作</h3>
-        <div class="direction-grid" id="directions-grid"></div>
-
-        <h3 style="margin:30px 0 12px;font-size:1.05rem" data-i18n="m6TlHeading">RSI 领域文献库与关键里程碑 (1965–2026)</h3>
+        <h3 class="sub-heading" style="margin-top:46px" data-i18n="s4LitHeading">RSI 全景文献库 (1965–2026)</h3>
         <div class="timeline-toolbar">
           <div class="timeline-filters">
-            <button type="button" class="preset-btn active" data-tl-filter="all" data-i18n="tlAll">全部文献</button>
-            <button type="button" class="preset-btn" data-tl-filter="key" data-i18n="tlKey">★ 仅看里程碑与重大工作</button>
-            <button type="button" class="preset-btn" data-tl-filter="theory" data-i18n="tlTheory">理论奠基</button>
-            <button type="button" class="preset-btn" data-tl-filter="selfplay" data-i18n="tlSelfplay">自博弈与权重</button>
-            <button type="button" class="preset-btn" data-tl-filter="evolution" data-i18n="tlEvolution">进化与脚手架</button>
-            <button type="button" class="preset-btn" data-tl-filter="limits" data-i18n="tlLimits">边界与评测</button>
-            <button type="button" class="preset-btn" data-tl-filter="survey" data-i18n="tlSurvey">领域综述</button>
+            <button type="button" class="preset-btn active" data-lit-filter="all" data-i18n="fAll">全部文献</button>
+            <button type="button" class="preset-btn" data-lit-filter="key" data-i18n="fKey">★ 仅看里程碑与重大工作</button>
+            <button type="button" class="preset-btn" data-lit-filter="model" data-i18n="fModel">1.1 Model</button>
+            <button type="button" class="preset-btn" data-lit-filter="prompt" data-i18n="fPrompt">1.2 Prompt</button>
+            <button type="button" class="preset-btn" data-lit-filter="memory" data-i18n="fMemory">1.3 Memory &amp; Skill</button>
+            <button type="button" class="preset-btn" data-lit-filter="tool" data-i18n="fTool">1.4 Tool</button>
+            <button type="button" class="preset-btn" data-lit-filter="architecture" data-i18n="fArch">1.5 Architecture</button>
+            <button type="button" class="preset-btn" data-lit-filter="evaluator" data-i18n="fEval">1.6 Evaluator</button>
+            <button type="button" class="preset-btn" data-lit-filter="meta" data-i18n="fMeta">1.7 Meta-level</button>
+            <button type="button" class="preset-btn" data-lit-filter="survey" data-i18n="fSurvey">综述、边界与评测</button>
           </div>
           <div class="timeline-legend">
-            <span class="tier-legend-item"><span class="tier-badge milestone" data-i18n="tierMilestone">★ 关键里程碑</span><span data-i18n="tlLegendMilestone">改变领域范式的转折点工作</span></span>
-            <span class="tier-legend-item"><span class="tier-badge impact" data-i18n="tierImpact">◆ 重大影响力</span><span data-i18n="tlLegendImpact">开创子方向或广泛引用的核心工作</span></span>
-            <span class="timeline-count" id="timeline-count"></span>
+            <span class="tier-legend-item"><span class="tier-badge milestone" data-i18n="tierMilestone">★ 关键里程碑</span><span data-i18n="legendMilestone">改变领域范式的转折点工作</span></span>
+            <span class="tier-legend-item"><span class="tier-badge impact" data-i18n="tierImpact">◆ 重大影响力</span><span data-i18n="legendImpact">开创子方向或广泛引用的核心工作</span></span>
+            <span class="timeline-count" id="lit-count"></span>
           </div>
         </div>
-        <div class="timeline-list" id="timeline-list"></div>
+        <div class="timeline-list" id="lit-list"></div>
       </section>
     </main>
   </div>
 
   <script defer src="js/i18n.js"></script>
   <script defer src="js/data.js"></script>
-  <script defer src="js/sims.js"></script>
   <script defer src="js/app.js"></script>
 </body>
 </html>

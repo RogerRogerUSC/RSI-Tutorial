@@ -1,0 +1,44 @@
+name: Feedback / 提问与改进建议
+description: Submit a question, suggest an improvement, recommend a missing RSI paper, or report an error.
+body:
+  - type: dropdown
+    id: type
+    attributes:
+      label: Feedback Type / 反馈类型
+      options:
+        - Question / 概念或内容提问
+        - Improvement Suggestion / 内容与结构改进
+        - Missing Paper / 补充相关文献
+        - Correction / 勘误或链接修复
+    validations:
+      required: true
+
+  - type: dropdown
+    id: section
+    attributes:
+      label: Related Section / 涉及章节
+      options:
+        - 00 · Overview & 3 Axes (核心定义与三维度)
+        - 01 · What to Improve (7 大研究对象)
+        - 02 · How to Improve (7 类解决方案)
+        - 03 · How Recursive (L0–L4 递归程度)
+        - 04 · Open Problems & Literature (科学问题与文献库)
+        - General / UI / Other (整体与页面体验)
+    validations:
+      required: true
+
+  - type: textarea
+    id: details
+    attributes:
+      label: Details / 具体问题或建议
+      placeholder: Describe your question, suggested edit, or correction here...
+    validations:
+      required: true
+
+  - type: input
+    id: reference
+    attributes:
+      label: Paper Link or Reference (Optional) / 相关论文链接（选填）
+      placeholder: https://arxiv.org/abs/...
+    validations:
+      required: false

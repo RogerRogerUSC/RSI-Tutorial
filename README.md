@@ -1,61 +1,21 @@
 # RSI-Tutorial
 
-面向 **Recursive Self-Improvement (RSI，人工智能递归自我改进)** 领域的零依赖纯前端交互式学习教程。项目全部使用原生 HTML、CSS 与 JavaScript 构建，无外部 CDN 或后端依赖，在浏览器中双击 `index.html` 即可离线运行，也可直接通过 GitHub Pages 发布。
+面向 **Recursive Self-Improvement (RSI，递归自我改进)** 领域的交互式研究版图与双语文献指南，纯前端零后端部署，可直接双击 `index.html` 打开或通过 GitHub Pages 发布。
 
-## 核心内容与交互模拟器
+在线访问：https://rogerrogerusc.github.io/RSI-Tutorial/
 
-1. **模块 01：迭代优化 vs. 递归自我改进**
-   - **SIM 01 递归动力学与起飞相变模拟器**：调节递归耦合系数 `α`、算力与难度阻力 `β`、验证保真度 `γ` 与初始基座能力 `C₀`，对比固定迭代基线与 RSI 演化曲线，直观观察边际递减、受限增长、超线性起飞与弱验证退化等相变区间。
-2. **模块 02：全景分类与闭环架构图谱**
-   - **SIM 02 六大范式闭环透视**：交互切换 `Self-Refine`、`STaR`、`ADAS`、`Absolute Zero`、`AlphaEvolve` 与 `Darwin Gödel Machine`，动态高亮被修改组件与反馈回路，清晰分辨推理期迭代、权重自举与真正改写改进器本身的自指闭环。
-3. **模块 03：验证-生成不对称与 Goodhart 漂移**
-   - **SIM 03 Best-of-K 搜索压力实验室**：调节每轮采样数 `K`、评估器噪声与代理漏洞强度，对比 L1 形式化单测、L2 混合 PRM 与 L3 无锚定 LLM 自评，复现搜索预算增大时代理分数飙升与真实能力反跌的 Goodhart 剪刀差。
-4. **模块 04：从 Gödel Machine 到 Darwin Gödel Machine**
-   - **SIM 04 开放式进化档案库沙盒**：在含局部陷阱与全局高峰的二维适应度地形上对比贪心爬山、DGM 开放式多分支档案库与无门控主干，支持点击家谱树任意节点查看该代 Agent 的源码自修改记录。
-5. **模块 05：模型坍塌与合成数据回环**
-   - **SIM 05 分布坍塌蒙特卡洛实验台**：调节合成数据占比、采样温度截断效应、样本量与外部验证过滤开关，实时观察概率密度长尾消失、整体方差收缩与 KL 散度变化。
-6. **模块 06：研究方向地图与关键相关工作**
-   - 梳理 RSI 领域五大核心研究方向（核心问题、代表论文与开放瓶颈），并提供 1965 至 2026 年的可筛选里程碑文献时间轴。全站支持中英双语一键切换（`中文版 / English`）、深浅色主题切换与 `localStorage` 本地浏览记录保存。
+## 内容结构
 
-## 快速开始
+1. **00 · 核心定义与三个正交分类维度**：辨析 Self-Refinement、Self-Improvement 与 Recursive Self-Improvement，建立 `Improvement Target × Improvement Mechanism × Recursiveness` 三维框架。
+2. **01 · 按研究对象分类 (What to Improve?)**：交互式 7 大对象系统架构图（`Model`、`Prompt`、`Memory & Skill`、`Tool`、`Architecture / Harness`、`Evaluator`、`Meta-level` 及跨组件 `Co-Evolution`），支持交互视图与一键展开全部 7 项。
+3. **02 · 按解决方案分类 (How to Improve?)**：梳理 7 类底层优化机制、代表系统组合高亮透视，以及统一的离散程序空间优化理论映射。
+4. **03 · 按递归程度分类 (How Recursive?)**：L0 至 L4 五级交互式递归标尺（同步给出 Agent-level 与 Model-level 锚点），并辨析 Autonomy 与 Recursiveness 的区别。
+5. **04 · 核心科学问题与全景文献库**：汇总 10 大长期开放科学问题与 61 篇（1965 至 2026）经过链接核验的 RSI 核心文献，单独标注 `★ 关键里程碑` 与 `◆ 重大影响力` 工作，全站支持中英双语一键切换与浅色/深色主题切换。
 
-### 方式一：本地直接打开
+## 本地预览
 
-双击项目根目录下的 `index.html`，或在终端中执行：
+双击根目录下的 `index.html`，或在终端运行：
 
 ```bash
 open index.html
-```
-
-### 方式二：本地静态服务预览
-
-```bash
-python3 -m http.server 8000
-```
-
-随后在浏览器访问 `http://127.0.0.1:8000/`。
-
-### 方式三：部署至 GitHub Pages
-
-在仓库的 **Settings > Pages** 中选择部署源为默认分支的根目录 (`/`) 即可上线。
-
-## 项目结构
-
-仓库目前包含两套可独立双击运行的纯前端交互入口，均无需后端与外部依赖：
-
-```text
-RSI-Tutorial/
-├── index.html      # 教程主入口 A（6 大模块 + 5 个模拟器，含范式闭环 SVG 透视与二维适应度地形）
-├── css/
-│   └── styles.css  # 入口 A 浅色纸面与深色护眼主题样式
-├── js/
-│   ├── i18n.js     # 入口 A 中英双语词典（覆盖页面文案、模拟器轴标签与状态徽章）
-│   ├── data.js     # 入口 A 范式图谱、五大研究方向与里程碑文献双语数据
-│   ├── sims.js     # 入口 A 的 4 个 Canvas 实时数值与统计模拟引擎
-│   └── app.js      # 入口 A 双语切换、拓扑图控制、滚动目录与本地浏览进度逻辑
-├── rsi-labs.html   # 教程入口 B（7 章 + 6 个实验室，含提题/解题自博弈沙盒、DGM 代码 Diff 演化树与模型坍塌时间轴回放）
-├── styles.css      # 入口 B 样式表
-├── sims.js         # 入口 B 的 6 个 Canvas 实时模拟引擎
-├── app.js          # 入口 B 进度管理、深色切换与概念自测逻辑
-└── README.md
 ```
