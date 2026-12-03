@@ -3,7 +3,7 @@ window.RSITutorial = window.RSITutorial || {};
 (function (ns) {
   "use strict";
 
-  ns.lang = "zh";
+  ns.lang = "en";
 
   const DICT = {
     zh: {
@@ -55,7 +55,7 @@ window.RSITutorial = window.RSITutorial || {};
         "这是理解 RSI 版图最核心的维度。整个领域可以划分为七个主要研究对象：1.1 至 1.6 聚焦系统内部的具体组件，1.7 跃升至改进算子本身（与递归维度 L3 呼应），而 Co-Evolution 贯穿跨组件的联合演化。",
       s1ModeInteractive: "交互架构视图",
       s1ModeAll: "展开全部 7 项",
-      s1SvgHint: "点击架构图中的任意模块或下方标签，查看对应方向的形式化定义、细分路线与代表工作。",
+      s1SvgHint: "点击架构图中的任意模块，查看对应方向的形式化定义、细分路线与代表工作。",
       svgCoEvo: "跨组件联合演化 (Co-Evolution)",
       svgHarness: "1.5 Agent 架构与脚手架 Aₜ = (M, Pₜ, Kₜ, Tₜ, Wₜ, Cₜ)",
       svgModel: "1.1 模型权重 θₜ",
@@ -101,7 +101,6 @@ window.RSITutorial = window.RSITutorial || {};
       s3Title: "按递归程度分类：How Recursive?",
       s3Intro:
         "判断一项工作究竟处于什么程度的自我改进，可以采用 L0 至 L4 五级标尺。下方同时列出 Agent-level 与 Model-level 的对应锚点，便于跨路线对照。",
-      s3ScaleNote: "注：条形长度仅表示概念性的递归层级跨度，不代表实际性能或工程成熟度测量。",
       s3LblChanges: "跨代持久变化：",
       s3LblAgent: "Agent / 代码路线锚点：",
       s3LblModel: "Model / 权重路线锚点：",
@@ -188,7 +187,7 @@ window.RSITutorial = window.RSITutorial || {};
         "This is the primary organizing axis of the RSI landscape. Subfields split into seven targets: 1.1 through 1.6 operate on concrete system components, 1.7 elevates the target to the update operator itself (aligning with L3), and Co-Evolution couples multiple components jointly.",
       s1ModeInteractive: "Interactive Map",
       s1ModeAll: "Expand All 7",
-      s1SvgHint: "Click any component in the diagram or tab bar below to inspect its formulation, sub-tracks, and key papers.",
+      s1SvgHint: "Click any component in the diagram to inspect its formulation, sub-tracks, and key papers.",
       svgCoEvo: "Cross-Component Co-Evolution",
       svgHarness: "1.5 Architecture & Harness Aₜ = (M, Pₜ, Kₜ, Tₜ, Wₜ, Cₜ)",
       svgModel: "1.1 Model Weights θₜ",
@@ -234,7 +233,6 @@ window.RSITutorial = window.RSITutorial || {};
       s3Title: "By Recursion Depth: How Recursive?",
       s3Intro:
         "Use this five-level ladder (L0 through L4) to diagnose how deeply a system recursively improves itself, with both agent-level and model-level anchors shown at each tier.",
-      s3ScaleNote: "Note: Bar length illustrates conceptual recursion depth, not empirical performance or engineering maturity.",
       s3LblChanges: "What Persists Across Rounds: ",
       s3LblAgent: "Agent / Code Anchors: ",
       s3LblModel: "Model / Weight Anchors: ",
@@ -274,15 +272,15 @@ window.RSITutorial = window.RSITutorial || {};
   };
 
   ns.t = function (key, ...args) {
-    const pack = DICT[ns.lang] || DICT.zh;
-    const val = pack[key] !== undefined ? pack[key] : DICT.zh[key];
+    const pack = DICT[ns.lang] || DICT.en;
+    const val = pack[key] !== undefined ? pack[key] : DICT.en[key];
     if (typeof val === "function") return val(...args);
     return val !== undefined ? val : key;
   };
 
   ns.pick = function (obj) {
     if (obj && typeof obj === "object" && ("zh" in obj || "en" in obj)) {
-      return obj[ns.lang] !== undefined ? obj[ns.lang] : obj.zh;
+      return obj[ns.lang] !== undefined ? obj[ns.lang] : obj.en;
     }
     return obj;
   };

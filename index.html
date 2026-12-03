@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="light">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Recursive Self-Improvement (RSI) 研究版图</title>
+  <title>Recursive Self-Improvement (RSI) Research Landscape</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400;1,700&family=Noto+Sans+SC:wght@400;500;700&display=swap" />
@@ -18,11 +18,11 @@
     <div style="font-weight:700;font-size:0.98rem;letter-spacing:0.05em">RSI</div>
     <div class="mobile-actions">
       <div class="lang-switch" role="group" aria-label="Language switch">
-        <button type="button" class="lang-btn active" data-lang-switch="zh" aria-pressed="true">中</button>
-        <button type="button" class="lang-btn" data-lang-switch="en" aria-pressed="false">EN</button>
+        <button type="button" class="lang-btn active" data-lang-switch="en" aria-pressed="true">EN</button>
+        <button type="button" class="lang-btn" data-lang-switch="zh" aria-pressed="false">中</button>
       </div>
       <button type="button" class="theme-square-btn" data-theme-toggle aria-label="Toggle theme"></button>
-      <button type="button" class="btn" id="mobile-menu-btn" data-i18n="mobileMenu">☰ 目录</button>
+      <button type="button" class="btn" id="mobile-menu-btn" data-i18n="mobileMenu">☰ Menu</button>
     </div>
   </header>
 
@@ -45,31 +45,31 @@
           <li>
             <a class="nav-link active" href="#sec-0" data-sec="sec-0">
               <span class="nav-num">00</span>
-              <span data-i18n="nav0">核心定义与三维度</span>
+              <span data-i18n="nav0">Overview &amp; 3 Axes</span>
             </a>
           </li>
           <li>
             <a class="nav-link" href="#sec-1" data-sec="sec-1">
               <span class="nav-num">01</span>
-              <span data-i18n="nav1">改进对象 (What)</span>
+              <span data-i18n="nav1">What to Improve</span>
             </a>
           </li>
           <li>
             <a class="nav-link" href="#sec-2" data-sec="sec-2">
               <span class="nav-num">02</span>
-              <span data-i18n="nav2">解决方案 (How)</span>
+              <span data-i18n="nav2">How to Improve</span>
             </a>
           </li>
           <li>
             <a class="nav-link" href="#sec-3" data-sec="sec-3">
               <span class="nav-num">03</span>
-              <span data-i18n="nav3">递归程度 (Level)</span>
+              <span data-i18n="nav3">How Recursive</span>
             </a>
           </li>
           <li>
             <a class="nav-link" href="#sec-4" data-sec="sec-4">
               <span class="nav-num">04</span>
-              <span data-i18n="nav4">科学问题与文献库</span>
+              <span data-i18n="nav4">Open Problems &amp; Papers</span>
             </a>
           </li>
         </ul>
@@ -77,8 +77,8 @@
 
       <div class="sidebar-controls">
         <div class="lang-switch" role="group" aria-label="Language switch">
-          <button type="button" class="lang-btn active" data-lang-switch="zh" aria-pressed="true">中</button>
-          <button type="button" class="lang-btn" data-lang-switch="en" aria-pressed="false">EN</button>
+          <button type="button" class="lang-btn active" data-lang-switch="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang-switch="zh" aria-pressed="false">中</button>
         </div>
         <div class="sidebar-icon-group">
           <a
@@ -87,8 +87,8 @@
             href="https://github.com/RogerRogerUSC/RSI-Tutorial/issues/new?template=feedback.yml"
             target="_blank"
             rel="noopener noreferrer"
-            title="反馈与提问"
-            aria-label="反馈与提问"
+            title="Report an issue, ask a question, or suggest edits (GitHub)"
+            aria-label="Report an issue, ask a question, or suggest edits (GitHub)"
           >
             <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
@@ -107,58 +107,58 @@
       <!-- SECTION 00: Overview, Tri-Level Distinction & Three Axes -->
       <!-- =================================================================== -->
       <section class="hero" id="sec-0">
-        <h1 data-i18n="heroTitle">Recursive Self-Improvement (RSI) 研究版图</h1>
+        <h1 data-i18n="heroTitle">Recursive Self-Improvement (RSI) Research Landscape</h1>
         <p class="hero-lead" data-i18n="heroLead">
-          Recursive Self-Improvement（递归自我改进）的核心研究问题是：如何让 AI 系统利用自身能力改进自身，并让改进后的系统具备更强的后续自我改进能力。
+          The core research question of Recursive Self-Improvement (RSI) is how an AI system can use its own capabilities to improve itself so that the upgraded system becomes even stronger at generating future improvements.
         </p>
 
-        <h3 class="sub-heading" data-i18n="s0TriHeading">三层概念辨析</h3>
+        <h3 class="sub-heading" data-i18n="s0TriHeading">Three Core Distinctions</h3>
         <div class="concept-grid cols-3">
           <div class="concept-card">
             <h3><span class="dot muted"></span><span data-i18n="s0c1Title">Self-Refinement</span></h3>
-            <p data-i18n="s0c1Body">改进当前任务的输出。优化仅停留在单次推理上下文内，不产生跨任务的持久能力提升。</p>
+            <p data-i18n="s0c1Body">Improves the output for the current task only. Gains stay within one inference context with no persistent upgrade.</p>
           </div>
           <div class="concept-card">
             <h3><span class="dot primary"></span><span data-i18n="s0c2Title">Self-Improvement</span></h3>
-            <p data-i18n="s0c2Body">改进系统解决未来任务的能力。系统本身在变强，但负责产生改进的算法或机制保持固定。</p>
+            <p data-i18n="s0c2Body">Improves capability on future tasks, while the optimization procedure generating updates remains fixed.</p>
           </div>
           <div class="concept-card">
             <h3><span class="dot amber"></span><span data-i18n="s0c3Title">Recursive Self-Improvement</span></h3>
-            <p data-i18n="s0c3Body">改进系统解决任务的能力，同时进一步改进系统自身的改进能力，形成跨代递归放大。</p>
+            <p data-i18n="s0c3Body">Improves task capability while simultaneously upgrading the system's own capacity to improve itself across generations.</p>
           </div>
         </div>
 
         <div class="editorial-note" data-i18n-html="s0Caveat">
-          <strong>研究现状说明：</strong>目前许多被归入 RSI 的工作实际上仍属于迭代式 Self-Improvement，尚未充分证明「改进能力本身」也在持续提升。
+          <strong>Current Reality:</strong> Most work labeled as RSI today is iterative Self-Improvement and has not yet established sustained, accelerating gains in the improvement capability itself.
         </div>
 
-        <h3 class="sub-heading" data-i18n="s0AxesHeading">三个正交分类维度</h3>
-        <p class="sub-lead" data-i18n="s0AxesNote">相比单纯按论文或算法名称归类，从以下三个正交维度切入更适合建立长期研究框架。</p>
+        <h3 class="sub-heading" data-i18n="s0AxesHeading">Three Orthogonal Taxonomy Axes</h3>
+        <p class="sub-lead" data-i18n="s0AxesNote">Organizing the field along three orthogonal questions provides a far more durable mental map than grouping by paper or algorithm names.</p>
 
         <div class="table-wrap">
           <table class="editorial-table">
             <thead>
               <tr>
-                <th data-i18n="thAxis">分类维度</th>
-                <th data-i18n="thCoreQ">核心问题</th>
-                <th data-i18n="thScope">本页对应章节</th>
+                <th data-i18n="thAxis">Axis</th>
+                <th data-i18n="thCoreQ">Core Question</th>
+                <th data-i18n="thScope">Section</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td><strong data-i18n="ax1Name">Improvement Target</strong></td>
-                <td data-i18n="ax1Q">系统在改进什么？</td>
-                <td><a class="inline-jump" href="#sec-1" data-i18n="ax1Scope">第 1 节：7 大研究对象 + 跨组件 Co-Evolution</a></td>
+                <td data-i18n="ax1Q">What component is the system improving?</td>
+                <td><a class="inline-jump" href="#sec-1" data-i18n="ax1Scope">Section 1: 7 Targets + Cross-Component Co-Evolution</a></td>
               </tr>
               <tr>
                 <td><strong data-i18n="ax2Name">Improvement Mechanism</strong></td>
-                <td data-i18n="ax2Q">系统通过什么方法改进自己？</td>
-                <td><a class="inline-jump" href="#sec-2" data-i18n="ax2Scope">第 2 节：7 类技术路线 + 优化理论统一视角</a></td>
+                <td data-i18n="ax2Q">By what mechanism does it update itself?</td>
+                <td><a class="inline-jump" href="#sec-2" data-i18n="ax2Scope">Section 2: 7 Solution Tracks + Optimization Theory View</a></td>
               </tr>
               <tr>
                 <td><strong data-i18n="ax3Name">Recursiveness</strong></td>
-                <td data-i18n="ax3Q">系统的自我改进能力是否也在进化？</td>
-                <td><a class="inline-jump" href="#sec-3" data-i18n="ax3Scope">第 3 节：L0 至 L4 五级递归标尺</a></td>
+                <td data-i18n="ax3Q">Is the improvement capability itself evolving?</td>
+                <td><a class="inline-jump" href="#sec-3" data-i18n="ax3Scope">Section 3: L0–L4 Recursiveness Ladder</a></td>
               </tr>
             </tbody>
           </table>
@@ -172,16 +172,16 @@
         <div class="module-header-row">
           <div class="module-header">
             <span class="module-tag" data-i18n="s1Tag">SECTION 01 · IMPROVEMENT TARGET</span>
-            <h2 data-i18n="s1Title">按研究对象分类：What to Improve?</h2>
+            <h2 data-i18n="s1Title">By Research Target: What to Improve?</h2>
           </div>
           <div class="mode-switch" role="group" aria-label="View mode">
-            <button type="button" class="mode-btn active" data-target-view="interactive" data-i18n="s1ModeInteractive">交互架构视图</button>
-            <button type="button" class="mode-btn" data-target-view="all" data-i18n="s1ModeAll">展开全部 7 项</button>
+            <button type="button" class="mode-btn active" data-target-view="interactive" data-i18n="s1ModeInteractive">Interactive Map</button>
+            <button type="button" class="mode-btn" data-target-view="all" data-i18n="s1ModeAll">Expand All 7</button>
           </div>
         </div>
 
         <p class="module-intro" data-i18n="s1Intro">
-          这是理解 RSI 版图最核心的维度。整个领域可以划分为七个主要研究对象：1.1 至 1.6 聚焦系统内部的具体组件，1.7 跃升至改进算子本身（与递归维度 L3 呼应），而 Co-Evolution 贯穿跨组件的联合演化。
+          This is the primary organizing axis of the RSI landscape. Subfields split into seven targets: 1.1 through 1.6 operate on concrete system components, 1.7 elevates the target to the update operator itself (aligning with L3), and Co-Evolution couples multiple components jointly.
         </p>
 
         <!-- Full-Width Interactive 7-Target System Anatomy SVG -->
@@ -198,53 +198,53 @@
 
             <!-- Outer Co-Evolution Boundary -->
             <rect x="12" y="14" width="796" height="322" rx="10" fill="none" stroke="var(--border-strong)" stroke-width="1.3" stroke-dasharray="6 5" />
-            <text x="28" y="38" font-size="13.5" font-weight="700" fill="var(--ink-muted)" data-i18n="svgCoEvo">跨组件联合演化 (Co-Evolution)</text>
+            <text x="28" y="38" font-size="13.5" font-weight="700" fill="var(--ink-muted)" data-i18n="svgCoEvo">Cross-Component Co-Evolution</text>
 
             <!-- 1.5 Architecture & Harness Enclosure -->
             <g class="svg-node" data-svg-target="architecture" tabindex="0" role="button">
               <rect class="node-box harness-box" x="30" y="54" width="474" height="258" rx="8" fill="var(--bg-subtle)" stroke="var(--border-strong)" stroke-width="1.6" />
-              <text x="48" y="81" font-size="15.5" font-weight="700" fill="var(--ink)" data-i18n="svgHarness">1.5 Agent 架构与脚手架 Aₜ = (M, Pₜ, Kₜ, Tₜ, Wₜ, Cₜ)</text>
+              <text x="48" y="81" font-size="15.5" font-weight="700" fill="var(--ink)" data-i18n="svgHarness">1.5 Architecture &amp; Harness Aₜ = (M, Pₜ, Kₜ, Tₜ, Wₜ, Cₜ)</text>
             </g>
 
             <!-- 1.1 Model -->
             <g class="svg-node" data-svg-target="model" tabindex="0" role="button">
               <rect class="node-box" x="50" y="102" width="204" height="86" rx="6" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.6" />
-              <text x="152" y="139" text-anchor="middle" font-size="15.5" font-weight="700" fill="var(--ink)" data-i18n="svgModel">1.1 模型权重 θₜ</text>
+              <text x="152" y="139" text-anchor="middle" font-size="15.5" font-weight="700" fill="var(--ink)" data-i18n="svgModel">1.1 Model Weights θₜ</text>
               <text x="152" y="165" text-anchor="middle" font-size="13.5" fill="var(--ink-muted)" data-i18n="svgModelSub">Model-level</text>
             </g>
 
             <!-- 1.2 Prompt -->
             <g class="svg-node" data-svg-target="prompt" tabindex="0" role="button">
               <rect class="node-box" x="280" y="102" width="204" height="86" rx="6" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.6" />
-              <text x="382" y="139" text-anchor="middle" font-size="15.5" font-weight="700" fill="var(--ink)" data-i18n="svgPrompt">1.2 提示词 Pₜ</text>
+              <text x="382" y="139" text-anchor="middle" font-size="15.5" font-weight="700" fill="var(--ink)" data-i18n="svgPrompt">1.2 Prompts Pₜ</text>
               <text x="382" y="165" text-anchor="middle" font-size="13.5" fill="var(--ink-muted)" data-i18n="svgPromptSub">Prompt-level</text>
             </g>
 
             <!-- 1.3 Memory & Skill -->
             <g class="svg-node" data-svg-target="memory" tabindex="0" role="button">
               <rect class="node-box" x="50" y="206" width="204" height="86" rx="6" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.6" />
-              <text x="152" y="243" text-anchor="middle" font-size="15.5" font-weight="700" fill="var(--ink)" data-i18n="svgMemory">1.3 记忆与技能 Kₜ</text>
+              <text x="152" y="243" text-anchor="middle" font-size="15.5" font-weight="700" fill="var(--ink)" data-i18n="svgMemory">1.3 Memory &amp; Skills Kₜ</text>
               <text x="152" y="269" text-anchor="middle" font-size="13.5" fill="var(--ink-muted)" data-i18n="svgMemorySub">Memory &amp; Skill</text>
             </g>
 
             <!-- 1.4 Tool -->
             <g class="svg-node" data-svg-target="tool" tabindex="0" role="button">
               <rect class="node-box" x="280" y="206" width="204" height="86" rx="6" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.6" />
-              <text x="382" y="243" text-anchor="middle" font-size="15.5" font-weight="700" fill="var(--ink)" data-i18n="svgTool">1.4 工具空间 Tₜ</text>
+              <text x="382" y="243" text-anchor="middle" font-size="15.5" font-weight="700" fill="var(--ink)" data-i18n="svgTool">1.4 Tool Space Tₜ</text>
               <text x="382" y="269" text-anchor="middle" font-size="13.5" fill="var(--ink-muted)" data-i18n="svgToolSub">Tool-level</text>
             </g>
 
             <!-- 1.6 Evaluator -->
             <g class="svg-node" data-svg-target="evaluator" tabindex="0" role="button">
               <rect class="node-box" x="582" y="64" width="208" height="88" rx="6" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.6" />
-              <text x="686" y="102" text-anchor="middle" font-size="15.5" font-weight="700" fill="var(--ink)" data-i18n="svgEval">1.6 评估器 Eₜ</text>
+              <text x="686" y="102" text-anchor="middle" font-size="15.5" font-weight="700" fill="var(--ink)" data-i18n="svgEval">1.6 Evaluator Eₜ</text>
               <text x="686" y="128" text-anchor="middle" font-size="13.5" fill="var(--ink-muted)" data-i18n="svgEvalSub">Evaluator-level</text>
             </g>
 
             <!-- 1.7 Meta-level Operator -->
             <g class="svg-node" data-svg-target="meta" tabindex="0" role="button">
               <rect class="node-box" x="582" y="218" width="208" height="88" rx="6" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.6" />
-              <text x="686" y="256" text-anchor="middle" font-size="15.5" font-weight="700" fill="var(--ink)" data-i18n="svgMeta">1.7 元改进算子 Uₜ</text>
+              <text x="686" y="256" text-anchor="middle" font-size="15.5" font-weight="700" fill="var(--ink)" data-i18n="svgMeta">1.7 Meta-Operator Uₜ</text>
               <text x="686" y="282" text-anchor="middle" font-size="13.5" fill="var(--ink-muted)" data-i18n="svgMetaSub">Meta-level RSI</text>
             </g>
 
@@ -253,20 +253,19 @@
             <text x="542" y="96" text-anchor="middle" font-size="13.5" font-weight="600" fill="var(--ink-secondary)">Aₜ</text>
 
             <path d="M 650 152 L 650 210" fill="none" stroke="var(--ink-secondary)" stroke-width="2" marker-end="url(#arr-ink)" />
-            <text x="638" y="187" text-anchor="end" font-size="13.5" font-weight="600" fill="var(--ink-secondary)" data-i18n="svgFeedback">反馈信号 Fₜ</text>
+            <text x="638" y="187" text-anchor="end" font-size="13.5" font-weight="600" fill="var(--ink-secondary)" data-i18n="svgFeedback">Feedback Fₜ</text>
 
             <path d="M 582 262 L 512 262" fill="none" stroke="var(--ink-secondary)" stroke-width="2" marker-end="url(#arr-ink)" />
             <text x="546" y="249" text-anchor="middle" font-size="13.5" font-weight="600" fill="var(--ink-secondary)">Uₜ(Aₜ)</text>
 
             <!-- Recursive Meta Self-Edit Loop -->
             <path d="M 724 218 C 724 176, 774 176, 774 211" fill="none" stroke="var(--amber)" stroke-width="2.4" marker-end="url(#arr-meta)" />
-            <text x="749" y="170" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--amber)" data-i18n="svgSelfEdit">改写 Uₜ 本身</text>
+            <text x="749" y="170" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--amber)" data-i18n="svgSelfEdit">Rewrite Uₜ</text>
           </svg>
-          <div class="diagram-caption" data-i18n="s1SvgHint">点击架构图中的任意模块或下方标签，查看对应方向的形式化定义、细分路线与代表工作。</div>
+          <div class="diagram-caption" data-i18n="s1SvgHint">Click any component in the diagram to inspect its formulation, sub-tracks, and key papers.</div>
         </div>
 
-        <!-- Target Tabs + Dynamic Detail Area -->
-        <div class="target-tabs" id="target-tabs"></div>
+        <!-- Dynamic Target Detail Area -->
         <div id="target-content"></div>
       </section>
 
@@ -276,24 +275,24 @@
       <section class="module" id="sec-2">
         <div class="module-header">
           <span class="module-tag" data-i18n="s2Tag">SECTION 02 · IMPROVEMENT MECHANISM</span>
-          <h2 data-i18n="s2Title">按解决方案分类：How to Improve?</h2>
+          <h2 data-i18n="s2Title">By Solution Mechanism: How to Improve?</h2>
         </div>
         <p class="module-intro" data-i18n="s2Intro">
-          从底层实现机制出发，现有 RSI 解决方案可分为七类技术路线。需要注意，这七类路线并非互斥分类，前沿系统往往同时组合多种机制。
+          Existing RSI solutions rely on seven underlying optimization mechanisms. These routes are composable building blocks rather than mutually exclusive buckets.
         </p>
 
         <!-- Interactive System Combinatorial Highlighter -->
         <div class="recipe-bar">
-          <span class="recipe-label" data-i18n="s2ComboLabel">点选代表系统，高亮它组合的技术路线：</span>
+          <span class="recipe-label" data-i18n="s2ComboLabel">Click a landmark system to highlight the mechanisms it combines:</span>
           <div class="recipe-btns" id="recipe-btns"></div>
         </div>
         <div class="recipe-note" id="recipe-note" hidden></div>
 
         <div class="mechanism-grid" id="mechanism-grid"></div>
 
-        <h3 class="sub-heading" data-i18n="s2OptHeading">从优化理论视角统一理解</h3>
+        <h3 class="sub-heading" data-i18n="s2OptHeading">Unified Optimization-Theory Perspective</h3>
         <p class="sub-lead" data-i18n="s2OptIntro">
-          对于 Agent-level RSI，大部分方法可统一表示为混合离散搜索空间（包含文本、代码与图结构）上的目标优化问题：
+          Most agent-level RSI methods can be framed uniformly as optimization over a hybrid discrete search space combining text, executable code, and workflow graphs:
         </p>
 
         <div class="formula-box">
@@ -301,7 +300,7 @@
             max<sub>a ∈ A</sub> J(a) = E<sub>τ ~ D</sub> <span class="rm">[</span> R(a, τ) <span class="rm">]</span>
           </div>
           <div class="formula-note" data-i18n="s2OptFormulaNote">
-            a：智能体配置，A：混合搜索空间，R(a, τ)：任务轨迹评测回报
+            a: agent configuration, A: hybrid search space, R(a, τ): expected task evaluation return
           </div>
         </div>
 
@@ -309,8 +308,8 @@
           <table class="editorial-table">
             <thead>
               <tr>
-                <th data-i18n="thMethod">RSI 方法类别</th>
-                <th data-i18n="thOptIdea">对应的优化理论思想</th>
+                <th data-i18n="thMethod">RSI Mechanism</th>
+                <th data-i18n="thOptIdea">Optimization-Theory View</th>
               </tr>
             </thead>
             <tbody id="opt-table-body"></tbody>
@@ -318,35 +317,34 @@
         </div>
 
         <div class="editorial-note" data-i18n-html="s2OptTakeaway">
-          <strong>统一视角：</strong>在进化式与代码改写式 RSI 中，LLM 实质上承担了带有强语义先验的提议分布 (Proposal Distribution)，而 Evaluator 提供目标函数的含噪观测。这使得 Agent-level RSI 与黑盒优化、元学习及 AutoML 紧密相连。
+          <strong>Unifying View:</strong> In evolutionary and program-rewriting RSI, the LLM serves as a proposal distribution endowed with a rich semantic prior, while the evaluator provides noisy observations of the objective function. This links agent-level RSI tightly to black-box optimization, meta-learning, and AutoML.
         </div>
       </section>
 
       <!-- =================================================================== -->
-      <!-- SECTION 03: How Recursive? (L0 - L4 Interactive Ladder) -->
+      <!-- SECTION 03: How Recursive? (L0 - L4 Interactive Stepper) -->
       <!-- =================================================================== -->
       <section class="module" id="sec-3">
         <div class="module-header">
           <span class="module-tag" data-i18n="s3Tag">SECTION 03 · RECURSIVENESS</span>
-          <h2 data-i18n="s3Title">按递归程度分类：How Recursive?</h2>
+          <h2 data-i18n="s3Title">By Recursion Depth: How Recursive?</h2>
         </div>
         <p class="module-intro" data-i18n="s3Intro">
-          判断一项工作究竟处于什么程度的自我改进，可以采用 L0 至 L4 五级标尺。下方同时列出 Agent-level 与 Model-level 的对应锚点，便于跨路线对照。
+          Use this five-level ladder (L0 through L4) to diagnose how deeply a system recursively improves itself, with both agent-level and model-level anchors shown at each tier.
         </p>
 
-        <div class="ladder-list" id="ladder-list"></div>
+        <div class="ladder-list" id="ladder-list" role="tablist"></div>
         <div class="ladder-detail" id="ladder-detail"></div>
-        <p class="scale-footnote" data-i18n="s3ScaleNote">注：条形长度仅表示概念性的递归层级跨度，不代表实际性能或工程成熟度测量。</p>
 
-        <h3 class="sub-heading" data-i18n="s3AutoHeading">关键辨析：Autonomy（自治度）≠ Recursiveness（递归度）</h3>
+        <h3 class="sub-heading" data-i18n="s3AutoHeading">Key Distinction: Autonomy ≠ Recursiveness</h3>
         <div class="concept-grid">
           <div class="concept-card">
-            <h3><span class="dot muted"></span><span data-i18n="s3Auto1Title">高自治、低递归</span></h3>
-            <p data-i18n="s3Auto1Body">全自动 7×24 运行的调度或调优脚本，若其改进算法与规则完全固定，依然只停留在迭代式 Self-Improvement（L1）。</p>
+            <h3><span class="dot muted"></span><span data-i18n="s3Auto1Title">High Autonomy, Low Recursiveness</span></h3>
+            <p data-i18n="s3Auto1Body">A fully automated 24/7 tuning loop with a static optimization script remains iterative Self-Improvement (L1) regardless of automation level.</p>
           </div>
           <div class="concept-card">
-            <h3><span class="dot amber"></span><span data-i18n="s3Auto2Title">受控自治、高递归</span></h3>
-            <p data-i18n="s3Auto2Body">即便每次核心代码升级都需要人类审批或沙盒门控，只要系统能够改写自身的改进算子并提升后续改进效率，仍属于高递归机制（L2/L3）。</p>
+            <h3><span class="dot amber"></span><span data-i18n="s3Auto2Title">Gated Autonomy, High Recursiveness</span></h3>
+            <p data-i18n="s3Auto2Body">A system requiring human or sandbox approval before committing edits can still exhibit genuine L2/L3 recursion if it rewrites its own improvement operator.</p>
           </div>
         </div>
       </section>
@@ -357,32 +355,32 @@
       <section class="module" id="sec-4">
         <div class="module-header">
           <span class="module-tag" data-i18n="s4Tag">SECTION 04 · OPEN PROBLEMS &amp; LITERATURE</span>
-          <h2 data-i18n="s4Title">核心科学问题与全景文献库</h2>
+          <h2 data-i18n="s4Title">Core Scientific Problems &amp; Literature Index</h2>
         </div>
 
-        <h3 class="sub-heading" style="margin-top:8px" data-i18n="s4ProbHeading">十大长期核心科学问题</h3>
+        <h3 class="sub-heading" style="margin-top:8px" data-i18n="s4ProbHeading">Ten Long-Horizon Scientific Problems</h3>
         <p class="sub-lead" data-i18n="s4ProbIntro">
-          相比不断堆叠新的脚手架框架，以下十个基础问题更具有长期研究价值。2026 年的趋势正从单组件优化迈向全脚手架演化、评估器共演化与跨组件联合改进。
+          Beyond proposing yet another wrapper framework, these ten foundational questions define the durable research agenda. In 2026, momentum is expanding from single-component tuning toward whole-harness evolution, evaluator co-evolution, and joint co-optimization.
         </p>
 
         <div class="table-wrap">
           <table class="editorial-table">
             <thead>
               <tr>
-                <th data-i18n="thProbDir">研究方向</th>
-                <th data-i18n="thProbQ">核心科学问题</th>
-                <th data-i18n="thProbRel">相关领域</th>
+                <th data-i18n="thProbDir">Research Direction</th>
+                <th data-i18n="thProbQ">Core Scientific Question</th>
+                <th data-i18n="thProbRel">Related Fields</th>
               </tr>
             </thead>
             <tbody id="problems-table-body"></tbody>
           </table>
         </div>
 
-        <h3 class="sub-heading" style="margin-top:46px" data-i18n="s4LitHeading">RSI 全景文献库 (1965–2026)</h3>
+        <h3 class="sub-heading" style="margin-top:46px" data-i18n="s4LitHeading">Curated RSI Literature Index (1965–2026)</h3>
         <div class="timeline-toolbar">
           <div class="timeline-filters">
-            <button type="button" class="preset-btn active" data-lit-filter="all" data-i18n="fAll">全部文献</button>
-            <button type="button" class="preset-btn" data-lit-filter="key" data-i18n="fKey">★ 仅看里程碑与重大工作</button>
+            <button type="button" class="preset-btn active" data-lit-filter="all" data-i18n="fAll">All Works</button>
+            <button type="button" class="preset-btn" data-lit-filter="key" data-i18n="fKey">★ Milestones &amp; High-Impact</button>
             <button type="button" class="preset-btn" data-lit-filter="model" data-i18n="fModel">1.1 Model</button>
             <button type="button" class="preset-btn" data-lit-filter="prompt" data-i18n="fPrompt">1.2 Prompt</button>
             <button type="button" class="preset-btn" data-lit-filter="memory" data-i18n="fMemory">1.3 Memory &amp; Skill</button>
@@ -390,11 +388,11 @@
             <button type="button" class="preset-btn" data-lit-filter="architecture" data-i18n="fArch">1.5 Architecture</button>
             <button type="button" class="preset-btn" data-lit-filter="evaluator" data-i18n="fEval">1.6 Evaluator</button>
             <button type="button" class="preset-btn" data-lit-filter="meta" data-i18n="fMeta">1.7 Meta-level</button>
-            <button type="button" class="preset-btn" data-lit-filter="survey" data-i18n="fSurvey">综述、边界与评测</button>
+            <button type="button" class="preset-btn" data-lit-filter="survey" data-i18n="fSurvey">Surveys, Limits &amp; Benchmarks</button>
           </div>
           <div class="timeline-legend">
-            <span class="tier-legend-item"><span class="tier-badge milestone" data-i18n="tierMilestone">★ 关键里程碑</span><span data-i18n="legendMilestone">改变领域范式的转折点工作</span></span>
-            <span class="tier-legend-item"><span class="tier-badge impact" data-i18n="tierImpact">◆ 重大影响力</span><span data-i18n="legendImpact">开创子方向或广泛引用的核心工作</span></span>
+            <span class="tier-legend-item"><span class="tier-badge milestone" data-i18n="tierMilestone">★ Milestone</span><span data-i18n="legendMilestone">Paradigm-defining turning point</span></span>
+            <span class="tier-legend-item"><span class="tier-badge impact" data-i18n="tierImpact">◆ High Impact</span><span data-i18n="legendImpact">Seminal sub-track or widely cited work</span></span>
             <span class="timeline-count" id="lit-count"></span>
           </div>
         </div>

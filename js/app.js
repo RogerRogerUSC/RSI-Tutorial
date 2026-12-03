@@ -12,7 +12,7 @@ window.RSITutorial = window.RSITutorial || {};
     } catch (e) {
       // Ignore storage errors
     }
-    return { theme: "light", lang: "zh" };
+    return { theme: "light", lang: "en" };
   }
 
   function saveState(st) {
@@ -24,7 +24,7 @@ window.RSITutorial = window.RSITutorial || {};
   }
 
   const state = loadState();
-  ns.lang = state.lang === "en" ? "en" : "zh";
+  ns.lang = state.lang === "zh" ? "zh" : "en";
 
   let activeTargetId = "model";
   let targetViewMode = "interactive"; // "interactive" | "all"
@@ -109,9 +109,8 @@ window.RSITutorial = window.RSITutorial || {};
   }
 
   function renderTargets() {
-    const tabsEl = document.getElementById("target-tabs");
     const contentEl = document.getElementById("target-content");
-    if (!tabsEl || !contentEl || !ns.TARGETS) return;
+    if (!contentEl || !ns.TARGETS) return;
 
     // Highlight active node on SVG
     document.querySelectorAll("[data-svg-target]").forEach((node) => {
@@ -125,26 +124,8 @@ window.RSITutorial = window.RSITutorial || {};
     });
 
     if (targetViewMode === "all") {
-      tabsEl.style.display = "none";
       contentEl.innerHTML = ns.TARGETS.map(renderTargetBlock).join("");
     } else {
-      tabsEl.style.display = "flex";
-      tabsEl.innerHTML = ns.TARGETS.map(
-        (t) => `
-        <button type="button" class="target-tab ${t.id === activeTargetId ? "active" : ""}" data-pick-target="${t.id}">
-          <span class="dot ${t.dot}"></span>
-          <span>${t.num} ${ns.pick(t.short)}</span>
-        </button>
-      `
-      ).join("");
-
-      tabsEl.querySelectorAll("[data-pick-target]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          activeTargetId = btn.getAttribute("data-pick-target");
-          renderTargets();
-        });
-      });
-
       const cur = ns.TARGETS.find((x) => x.id === activeTargetId) || ns.TARGETS[0];
       contentEl.innerHTML = renderTargetBlock(cur);
     }
@@ -241,27 +222,32 @@ window.RSITutorial = window.RSITutorial || {};
   }
 
   /* =========================================================================
-   * SECTION 03: L0 - L4 Interactive Recursiveness Ladder
+   * SECTION 03: L0 - L4 Interactive Horizontal Recursiveness Stepper
    * ========================================================================= */
   function renderLadder() {
     const listEl = document.getElementById("ladder-list");
     const detailEl = document.getElementById("ladder-detail");
     if (!listEl || !detailEl || !ns.LEVELS) return;
 
-    listEl.innerHTML = ns.LEVELS.map(
-      (lv) => `
-      <button type="button" class="ladder-row ${lv.id === activeLevelId ? "active" : ""}" data-level="${lv.id}">
+    const activeIdx = Math.max(
+      0,
+      ns.LEVELS.findIndex((x) => x.id === activeLevelId)
+    );
+
+    listEl.innerHTML = ns.LEVELS.map((lv, idx) => {
+      const cls =
+        idx === activeIdx
+          ? "ladder-step active"
+          : idx < activeIdx
+            ? "ladder-step is-passed"
+            : "ladder-step";
+      return `
+      <button type="button" role="tab" class="${cls}" data-level="${lv.id}" aria-selected="${idx === activeIdx ? "true" : "false"}">
         <span class="ladder-code">${lv.code}</span>
-        <div class="ladder-meta">
-          <strong>${ns.pick(lv.name)}</strong>
-          <span>${ns.pick(lv.short)}</span>
-        </div>
-        <div class="ladder-bar-track" aria-hidden="true">
-          <div class="ladder-bar-fill" style="width:${lv.widthPct}%"></div>
-        </div>
+        <span class="ladder-label">${ns.pick(lv.label || lv.name)}</span>
       </button>
-    `
-    ).join("");
+    `;
+    }).join("");
 
     listEl.querySelectorAll("[data-level]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -270,9 +256,12 @@ window.RSITutorial = window.RSITutorial || {};
       });
     });
 
-    const cur = ns.LEVELS.find((x) => x.id === activeLevelId) || ns.LEVELS[2];
+    const cur = ns.LEVELS[activeIdx] || ns.LEVELS[2];
     detailEl.innerHTML = `
-      <h4>${cur.code} · ${ns.pick(cur.name)}</h4>
+      <div class="ladder-detail-head">
+        <h4>${cur.code} · ${ns.pick(cur.name)}</h4>
+        <p class="ladder-detail-short">${ns.pick(cur.short)}</p>
+      </div>
       <div><strong>${ns.t("s3LblChanges")}</strong>${ns.pick(cur.changes)}</div>
       <div class="ladder-detail-line">
         <strong>${ns.t("s3LblAgent")}</strong>

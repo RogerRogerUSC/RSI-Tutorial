@@ -567,7 +567,7 @@ window.RSITutorial = window.RSITutorial || {};
     {
       id: "L0",
       code: "L0",
-      widthPct: 20,
+      label: { zh: "输出修正", en: "Self-Refinement" },
       name: { zh: "Self-Refinement（输出修正）", en: "Self-Refinement" },
       short: { zh: "改进当前任务输出", en: "Improves current task output" },
       changes: {
@@ -584,7 +584,7 @@ window.RSITutorial = window.RSITutorial || {};
     {
       id: "L1",
       code: "L1",
-      widthPct: 40,
+      label: { zh: "持久自改进", en: "Persistent SI" },
       name: { zh: "Persistent Self-Improvement（持久自改进）", en: "Persistent Self-Improvement" },
       short: { zh: "跨任务积累经验、权重或技能", en: "Accumulates persistent capability across tasks" },
       changes: {
@@ -601,7 +601,7 @@ window.RSITutorial = window.RSITutorial || {};
     {
       id: "L2",
       code: "L2",
-      widthPct: 60,
+      label: { zh: "结构自改写", en: "Structural SI" },
       name: { zh: "Structural Self-Improvement（结构自改写）", en: "Structural Self-Improvement" },
       short: { zh: "修改自身源码、工作流或双角色课程", en: "Rewrites own code, scaffold, or dual-role curriculum" },
       changes: {
@@ -618,7 +618,7 @@ window.RSITutorial = window.RSITutorial || {};
     {
       id: "L3",
       code: "L3",
-      widthPct: 80,
+      label: { zh: "元改进演化", en: "Meta SI" },
       name: { zh: "Meta Self-Improvement（元改进能力演化）", en: "Meta Self-Improvement" },
       short: { zh: "改进负责自我改进的机制本身", en: "Improves the self-improvement operator itself" },
       changes: {
@@ -635,7 +635,7 @@ window.RSITutorial = window.RSITutorial || {};
     {
       id: "L4",
       code: "L4",
-      widthPct: 100,
+      label: { zh: "通用持续 RSI", en: "General RSI" },
       name: { zh: "General RSI（通用持续递归自改进）", en: "General RSI" },
       short: { zh: "跨组件、跨任务的开放式持续递归改进", en: "Open-ended cross-component recursive self-improvement" },
       changes: {
