@@ -115,14 +115,69 @@
         <h3 class="sub-heading" data-i18n="s0TriHeading">Three Core Distinctions</h3>
         <div class="concept-grid cols-3">
           <div class="concept-card">
+            <div class="loop-fig">
+              <svg viewBox="0 0 260 108" class="loop-svg" role="img" aria-label="Self-Refinement loop">
+                <defs>
+                  <marker id="arr-s0-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="var(--ink-muted)" />
+                  </marker>
+                </defs>
+                <rect x="22" y="34" width="76" height="36" rx="6" fill="var(--bg-subtle)" stroke="var(--border-strong)" stroke-width="1.4" />
+                <text x="60" y="56" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink-secondary)">Model M</text>
+                <line x1="98" y1="52" x2="146" y2="52" stroke="var(--ink-muted)" stroke-width="1.6" marker-end="url(#arr-s0-muted)" />
+                <rect x="154" y="34" width="84" height="36" rx="6" fill="var(--surface)" stroke="var(--ink-muted)" stroke-width="1.5" />
+                <text x="196" y="56" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">Output y</text>
+                <path class="flow-dash" d="M 196 34 C 196 10, 152 10, 166 28" fill="none" stroke="var(--ink-muted)" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arr-s0-muted)" />
+                <text x="130" y="96" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--ink-muted)" data-i18n="s0Svg1Cap">M fixed · draft revised once</text>
+              </svg>
+            </div>
             <h3><span class="dot muted"></span><span data-i18n="s0c1Title">Self-Refinement</span></h3>
             <p data-i18n="s0c1Body">Improves the output for the current task only. Gains stay within one inference context with no persistent upgrade.</p>
           </div>
+
           <div class="concept-card">
+            <div class="loop-fig">
+              <svg viewBox="0 0 260 108" class="loop-svg" role="img" aria-label="Self-Improvement loop">
+                <defs>
+                  <marker id="arr-s0-pri" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="var(--primary)" />
+                  </marker>
+                </defs>
+                <rect x="16" y="34" width="82" height="36" rx="6" fill="var(--primary-soft)" stroke="var(--primary)" stroke-width="1.5" />
+                <text x="57" y="56" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">Agent Aₜ</text>
+                <rect x="148" y="34" width="96" height="36" rx="6" fill="var(--bg-subtle)" stroke="var(--border-strong)" stroke-width="1.4" />
+                <text x="196" y="56" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink-secondary)">Updater U</text>
+                <path d="M 98 44 L 140 44" fill="none" stroke="var(--ink-muted)" stroke-width="1.5" marker-end="url(#arr-s0-muted)" />
+                <path class="flow-dash" d="M 148 61 L 106 61" fill="none" stroke="var(--primary)" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arr-s0-pri)" />
+                <text x="123" y="36" text-anchor="middle" font-size="11" font-weight="600" fill="var(--ink-muted)">Fₜ</text>
+                <text x="123" y="75" text-anchor="middle" font-size="11" font-weight="700" fill="var(--primary)">Aₜ₊₁</text>
+                <text x="130" y="96" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--primary)" data-i18n="s0Svg2Cap">Aₜ upgrades · U stays fixed</text>
+              </svg>
+            </div>
             <h3><span class="dot primary"></span><span data-i18n="s0c2Title">Self-Improvement</span></h3>
             <p data-i18n="s0c2Body">Improves capability on future tasks, while the optimization procedure generating updates remains fixed.</p>
           </div>
+
           <div class="concept-card">
+            <div class="loop-fig">
+              <svg viewBox="0 0 260 108" class="loop-svg" role="img" aria-label="Recursive Self-Improvement loop">
+                <defs>
+                  <marker id="arr-s0-amb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="var(--amber)" />
+                  </marker>
+                </defs>
+                <rect x="16" y="42" width="80" height="32" rx="6" fill="var(--primary-soft)" stroke="var(--primary)" stroke-width="1.5" />
+                <text x="56" y="62" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">Agent Aₜ</text>
+                <rect x="146" y="42" width="98" height="32" rx="6" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="1.6" />
+                <text x="195" y="62" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">Updater Uₜ</text>
+                <path d="M 96 51 L 138 51" fill="none" stroke="var(--ink-muted)" stroke-width="1.5" marker-end="url(#arr-s0-muted)" />
+                <path class="flow-dash" d="M 146 66 L 104 66" fill="none" stroke="var(--primary)" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arr-s0-pri)" />
+                <path class="flow-dash" d="M 174 42 C 174 18, 222 18, 216 36" fill="none" stroke="var(--amber)" stroke-width="1.9" stroke-dasharray="4 3" marker-end="url(#arr-s0-amb)" />
+                <text x="196" y="15" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--amber)">Uₜ₊₁</text>
+                <text x="121" y="79" text-anchor="middle" font-size="11" font-weight="700" fill="var(--primary)">Aₜ₊₁</text>
+                <text x="130" y="99" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--amber)" data-i18n="s0Svg3Cap">Both Aₜ and Uₜ co-evolve</text>
+              </svg>
+            </div>
             <h3><span class="dot amber"></span><span data-i18n="s0c3Title">Recursive Self-Improvement</span></h3>
             <p data-i18n="s0c3Body">Improves task capability while simultaneously upgrading the system's own capacity to improve itself across generations.</p>
           </div>
@@ -281,19 +336,76 @@
           Existing RSI solutions rely on seven underlying optimization mechanisms. These routes are composable building blocks rather than mutually exclusive buckets.
         </p>
 
-        <!-- Interactive System Combinatorial Highlighter -->
+        <!-- Interactive System Combinatorial Highlighter + Optimization Loop SVG -->
         <div class="recipe-bar">
-          <span class="recipe-label" data-i18n="s2ComboLabel">Click a landmark system to highlight the mechanisms it combines:</span>
+          <span class="recipe-label" data-i18n="s2ComboLabel">Click a landmark system to highlight its loop stages &amp; mechanisms:</span>
           <div class="recipe-btns" id="recipe-btns"></div>
         </div>
         <div class="recipe-note" id="recipe-note" hidden></div>
 
-        <div class="mechanism-grid" id="mechanism-grid"></div>
+        <div class="diagram-frame">
+          <svg viewBox="0 0 820 226" class="anatomy-svg" id="opt-loop-svg" role="img" aria-label="Anatomy of One RSI Optimization Step">
+            <defs>
+              <marker id="arr-opt" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="var(--ink-secondary)" />
+              </marker>
+              <marker id="arr-opt-pri" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="var(--primary)" />
+              </marker>
+              <marker id="arr-opt-amb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="var(--amber)" />
+              </marker>
+            </defs>
 
-        <h3 class="sub-heading" data-i18n="s2OptHeading">Unified Optimization-Theory Perspective</h3>
-        <p class="sub-lead" data-i18n="s2OptIntro">
-          Most agent-level RSI methods can be framed uniformly as optimization over a hybrid discrete search space combining text, executable code, and workflow graphs:
-        </p>
+            <!-- Top Optional Co-Evolution / Meta Arcs -->
+            <g class="opt-arc" data-loop-arc="curriculum">
+              <path d="M 656 80 C 656 20, 306 20, 306 72" fill="none" stroke="var(--border-strong)" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arr-opt)" />
+              <text x="458" y="21" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink-muted)" data-i18n="optArcCurr">Self-Curriculum Dₜ</text>
+            </g>
+            <g class="opt-arc" data-loop-arc="eval">
+              <path d="M 692 80 C 692 44, 508 44, 508 72" fill="none" stroke="var(--border-strong)" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arr-opt)" />
+              <text x="600" y="47" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink-muted)" data-i18n="optArcEval">Co-evolve Eₜ</text>
+            </g>
+            <g class="opt-arc is-meta-arc" data-loop-arc="meta">
+              <path d="M 730 80 C 730 34, 792 34, 782 72" fill="none" stroke="var(--amber)" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arr-opt-amb)" />
+              <text x="760" y="28" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--amber)" data-i18n="optArcMeta">Rewrite Uₜ</text>
+            </g>
+
+            <!-- Core 4-Stage Spine Nodes -->
+            <g class="opt-node" data-loop-node="candidate">
+              <rect class="opt-box" x="18" y="80" width="172" height="74" rx="7" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.6" />
+              <text x="104" y="111" text-anchor="middle" font-size="14.5" font-weight="700" fill="var(--ink)" data-i18n="optN1Title">Candidate aₜ</text>
+              <text x="104" y="135" text-anchor="middle" font-size="12.5" fill="var(--ink-muted)" data-i18n="optN1Sub">Prompt · Code · Weights</text>
+            </g>
+
+            <g class="opt-node" data-loop-node="rollout">
+              <rect class="opt-box" x="220" y="80" width="172" height="74" rx="7" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.6" />
+              <text x="306" y="111" text-anchor="middle" font-size="14.5" font-weight="700" fill="var(--ink)" data-i18n="optN2Title">Rollout τ ~ D</text>
+              <text x="306" y="135" text-anchor="middle" font-size="12.5" fill="var(--ink-muted)" data-i18n="optN2Sub">Tasks &amp; Trajectories</text>
+            </g>
+
+            <g class="opt-node" data-loop-node="evaluator">
+              <rect class="opt-box" x="422" y="80" width="172" height="74" rx="7" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.6" />
+              <text x="508" y="111" text-anchor="middle" font-size="14.5" font-weight="700" fill="var(--ink)" data-i18n="optN3Title">Evaluator R(a, τ)</text>
+              <text x="508" y="135" text-anchor="middle" font-size="12.5" fill="var(--ink-muted)" data-i18n="optN3Sub">Verifier · Critic · Judge</text>
+            </g>
+
+            <g class="opt-node" data-loop-node="updater">
+              <rect class="opt-box" x="624" y="80" width="172" height="74" rx="7" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.6" />
+              <text x="710" y="111" text-anchor="middle" font-size="14.5" font-weight="700" fill="var(--ink)" data-i18n="optN4Title">Updater Uₜ</text>
+              <text x="710" y="135" text-anchor="middle" font-size="12.5" fill="var(--ink-muted)" data-i18n="optN4Sub">Proposal · Search · RL</text>
+            </g>
+
+            <!-- Forward Spine Arrows -->
+            <line x1="190" y1="117" x2="213" y2="117" stroke="var(--ink-secondary)" stroke-width="1.8" marker-end="url(#arr-opt)" />
+            <line x1="392" y1="117" x2="415" y2="117" stroke="var(--ink-secondary)" stroke-width="1.8" marker-end="url(#arr-opt)" />
+            <line x1="594" y1="117" x2="617" y2="117" stroke="var(--ink-secondary)" stroke-width="1.8" marker-end="url(#arr-opt)" />
+
+            <!-- Bottom Return Loop -->
+            <path class="opt-return" d="M 710 154 L 710 182 Q 710 192 700 192 L 114 192 Q 104 192 104 182 L 104 162" fill="none" stroke="var(--ink-secondary)" stroke-width="1.8" marker-end="url(#arr-opt)" />
+            <text x="407" y="214" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink-secondary)" data-i18n="optReturnLbl">Emit upgraded candidate aₜ₊₁ = Uₜ(aₜ, R)</text>
+          </svg>
+        </div>
 
         <div class="formula-box">
           <div class="formula-expr">
@@ -304,17 +416,7 @@
           </div>
         </div>
 
-        <div class="table-wrap">
-          <table class="editorial-table">
-            <thead>
-              <tr>
-                <th data-i18n="thMethod">RSI Mechanism</th>
-                <th data-i18n="thOptIdea">Optimization-Theory View</th>
-              </tr>
-            </thead>
-            <tbody id="opt-table-body"></tbody>
-          </table>
-        </div>
+        <div class="mechanism-grid" id="mechanism-grid"></div>
 
         <div class="editorial-note" data-i18n-html="s2OptTakeaway">
           <strong>Unifying View:</strong> In evolutionary and program-rewriting RSI, the LLM serves as a proposal distribution endowed with a rich semantic prior, while the evaluator provides noisy observations of the objective function. This links agent-level RSI tightly to black-box optimization, meta-learning, and AutoML.
@@ -337,15 +439,12 @@
         <div class="ladder-detail" id="ladder-detail"></div>
 
         <h3 class="sub-heading" data-i18n="s3AutoHeading">Key Distinction: Autonomy ≠ Recursiveness</h3>
-        <div class="concept-grid">
-          <div class="concept-card">
-            <h3><span class="dot muted"></span><span data-i18n="s3Auto1Title">High Autonomy, Low Recursiveness</span></h3>
-            <p data-i18n="s3Auto1Body">A fully automated 24/7 tuning loop with a static optimization script remains iterative Self-Improvement (L1) regardless of automation level.</p>
-          </div>
-          <div class="concept-card">
-            <h3><span class="dot amber"></span><span data-i18n="s3Auto2Title">Gated Autonomy, High Recursiveness</span></h3>
-            <p data-i18n="s3Auto2Body">A system requiring human or sandbox approval before committing edits can still exhibit genuine L2/L3 recursion if it rewrites its own improvement operator.</p>
-          </div>
+        <p class="sub-lead" data-i18n="s3QuadIntro">
+          Operational autonomy and recursion depth are independent axes. Click any point on the map to inspect why it occupies that quadrant.
+        </p>
+        <div class="diagram-frame">
+          <div id="quadrant-chart"></div>
+          <div class="quadrant-detail" id="quadrant-detail"></div>
         </div>
       </section>
 
@@ -363,20 +462,10 @@
           Beyond proposing yet another wrapper framework, these ten foundational questions define the durable research agenda. In 2026, momentum is expanding from single-component tuning toward whole-harness evolution, evaluator co-evolution, and joint co-optimization.
         </p>
 
-        <div class="table-wrap">
-          <table class="editorial-table">
-            <thead>
-              <tr>
-                <th data-i18n="thProbDir">Research Direction</th>
-                <th data-i18n="thProbQ">Core Scientific Question</th>
-                <th data-i18n="thProbRel">Related Fields</th>
-              </tr>
-            </thead>
-            <tbody id="problems-table-body"></tbody>
-          </table>
-        </div>
+        <div class="problem-pillars" id="problem-pillars"></div>
 
         <h3 class="sub-heading" style="margin-top:46px" data-i18n="s4LitHeading">Curated RSI Literature Index (1965–2026)</h3>
+        <div class="year-chart" id="year-chart"></div>
         <div class="timeline-toolbar">
           <div class="timeline-filters">
             <button type="button" class="preset-btn active" data-lit-filter="all" data-i18n="fAll">All Works</button>

@@ -502,14 +502,16 @@ window.RSITutorial = window.RSITutorial || {};
     }
   ];
 
-  // Clickable recipes proving the 7 mechanisms compose cleanly
+  // Clickable recipes proving the 7 mechanisms compose cleanly & mapping onto the optimization loop
   ns.SYSTEM_RECIPES = [
     {
       id: "dgm",
       name: "Darwin Gödel Machine",
       mechanisms: ["evolution", "program"],
+      loopNodes: ["candidate", "evaluator", "updater"],
+      loopArcs: [],
       note: {
-        zh: "组合「进化档案优化 + 程序自改写」：在代码空间中维护多分支档案库实现开放式自升级。",
+        zh: "组合「进化档案优化 + 程序自改写」：基于编程基准评估结果，在开放式多分支代码档案中迭代改写 Agent 源码。",
         en: "Combines Evolutionary Optimization + Program Self-Rewriting over an open-ended archive of coding agents."
       }
     },
@@ -517,17 +519,21 @@ window.RSITutorial = window.RSITutorial || {};
       id: "promptbreeder",
       name: "Promptbreeder",
       mechanisms: ["evolution", "reflection"],
+      loopNodes: ["candidate", "updater"],
+      loopArcs: ["meta"],
       note: {
-        zh: "组合「进化优化 + 元层提示变异」：同时进化任务提示词与变异提示词本身。",
-        en: "Combines Evolutionary Optimization with reflective meta-mutation of both task and mutation prompts."
+        zh: "组合「进化优化 + 元层提示变异」：同时进化任务提示词 aₜ 与负责变异的算子提示词 Uₜ 本身。",
+        en: "Combines Evolutionary Optimization with reflective meta-mutation of both task prompt aₜ and mutation operator Uₜ."
       }
     },
     {
       id: "hyperagents",
       name: "Hyperagents",
       mechanisms: ["evolution", "program", "coevolution"],
+      loopNodes: ["candidate", "updater"],
+      loopArcs: ["meta"],
       note: {
-        zh: "组合「进化档案 + 程序自改写 + 角色共演化」：将任务 Agent 与 Meta-Agent 统一为可自编辑程序。",
+        zh: "组合「进化档案 + 程序自改写 + 角色共演化」：将任务 Agent 与元改进逻辑 Uₜ 统一为同一可自编辑程序。",
         en: "Combines Evolutionary Archive + Self-Rewriting + Co-Evolution by merging task and meta agents into one editable program."
       }
     },
@@ -535,27 +541,33 @@ window.RSITutorial = window.RSITutorial || {};
       id: "azr",
       name: "Absolute Zero",
       mechanisms: ["learning", "coevolution"],
+      loopNodes: ["candidate", "rollout", "updater"],
+      loopArcs: ["curriculum"],
       note: {
-        zh: "组合「强化学习 + 多角色自博弈」：单模型同时演进提题者与解题者，零外部数据训练。",
-        en: "Combines Learning-based RL + Multi-Agent Co-Evolution between shared Proposer and Solver roles."
+        zh: "组合「强化学习 + 自博弈课程」：单模型同时充当出题者（演化任务分布 Dₜ）与解题者，零外部数据训练。",
+        en: "Combines RL + Self-Play Curriculum between shared Proposer (evolving tasks Dₜ) and Solver roles with zero external data."
       }
     },
     {
       id: "rqgm",
       name: "Red Queen Gödel Machine",
       mechanisms: ["evolution", "program", "coevolution"],
+      loopNodes: ["candidate", "evaluator", "updater"],
+      loopArcs: ["eval"],
       note: {
-        zh: "组合「进化搜索 + 程序改写 + 评估器共演化」：在锚点约束下让代码智能体与裁判分阶段协同演化。",
-        en: "Combines Evolution + Program Rewriting + Evaluator Co-Evolution across anchored epochs."
+        zh: "组合「进化搜索 + 程序改写 + 评估器共演化」：在锚点约束下让代码智能体 aₜ 与评估器 Eₜ 分阶段协同演化。",
+        en: "Combines Evolution + Program Rewriting + Evaluator Co-Evolution across anchored epochs updating both aₜ and Eₜ."
       }
     },
     {
       id: "gepa",
       name: "GEPA",
       mechanisms: ["reflection", "evolution"],
+      loopNodes: ["candidate", "rollout", "evaluator", "updater"],
+      loopArcs: [],
       note: {
-        zh: "组合「轨迹自然语言反思 + Pareto 进化选择」：以极高样本效率优化复合系统提示词。",
-        en: "Combines Reflection-based critique + Pareto-frontier Evolutionary selection."
+        zh: "组合「轨迹自然语言反思 + Pareto 进化选择」：从执行轨迹与反馈中提炼改进方向，高效搜索复合系统提示词。",
+        en: "Combines Reflection-based critique on execution rollouts + Pareto-frontier Evolutionary selection."
       }
     }
   ];
@@ -652,55 +664,212 @@ window.RSITutorial = window.RSITutorial || {};
   ];
 
   /* =========================================================================
-   * SECTION 4A: Ten Core Open Scientific Problems
+   * SECTION 3B: Interactive 2D Quadrant Map (Autonomy x Recursiveness)
+   * x: operational autonomy (0-100), y: recursion level (0-4)
    * ========================================================================= */
+  ns.QUADRANT_POINTS = [
+    {
+      id: "selfrefine",
+      x: 20,
+      y: 0.15,
+      anchor: "end-right",
+      tone: "muted",
+      label: { zh: "Self-Refine", en: "Self-Refine" },
+      zone: { zh: "交互式单次修正 (L0)", en: "Interactive Output Refinement (L0)" },
+      desc: {
+        zh: "由用户逐次触发的上下文自检，仅改写当前输出文本，任务结束后不保留持久改进。",
+        en: "User-prompted in-context critique that edits one response and resets once the task ends."
+      },
+      papers: [P.selfrefine]
+    },
+    {
+      id: "autoscript",
+      x: 86,
+      y: 1.0,
+      anchor: "left",
+      tone: "muted",
+      label: { zh: "7×24 自动调优脚本", en: "24/7 Auto-Tuning Script" },
+      zone: { zh: "高自治、低递归 (L1)", en: "High Autonomy, Low Recursion (L1)" },
+      desc: {
+        zh: "全自动无人值守运行，运行自治度极高，但由于更新规则与算法完全写死，依然停留在迭代式 Self-Improvement。",
+        en: "Runs unattended around the clock with high operational autonomy, yet its fixed optimization script keeps it at iterative Self-Improvement (L1)."
+      },
+      papers: []
+    },
+    {
+      id: "voyager",
+      x: 52,
+      y: 1.25,
+      anchor: "right",
+      tone: "primary",
+      label: { zh: "STaR / Voyager", en: "STaR / Voyager" },
+      zone: { zh: "持久技能与权重积累 (L1)", en: "Persistent Skill & Weight Gains (L1)" },
+      desc: {
+        zh: "跨任务持续沉淀可执行技能库或微调模型权重，能力稳定累积，但生成改进的流程保持固定。",
+        en: "Accumulates reusable skills or fine-tuned weights across tasks while keeping the improvement pipeline static."
+      },
+      papers: [P.star, P.voyager, P.reflexion]
+    },
+    {
+      id: "dgm",
+      x: 33,
+      y: 2.35,
+      anchor: "left",
+      tone: "primary",
+      label: { zh: "Darwin Gödel Machine", en: "Darwin Gödel Machine" },
+      zone: { zh: "受控自治、结构自改写 (L2)", en: "Gated Autonomy, Structural Rewrite (L2)" },
+      desc: {
+        zh: "每次源码修改都受沙盒与编程基准门控，自治边界严格受限，但系统已能开放式改写自身代码结构。",
+        en: "Strictly sandboxed and benchmark-gated, yet capable of open-ended rewriting of its own agent source code."
+      },
+      papers: [P.dgm, P.sica]
+    },
+    {
+      id: "azr",
+      x: 72,
+      y: 2.15,
+      anchor: "right",
+      tone: "primary",
+      label: { zh: "Absolute Zero", en: "Absolute Zero" },
+      zone: { zh: "自主自博弈课程演化 (L2)", en: "Autonomous Self-Play Curriculum (L2)" },
+      desc: {
+        zh: "无需人类数据，单模型自主出题并利用代码执行器闭环验证解题，实现了高自治下的课程与能力协同演进。",
+        en: "Proposes and solves verified coding tasks with zero external data, co-evolving its curriculum autonomously."
+      },
+      papers: [P.azr, P.rzero]
+    },
+    {
+      id: "stop",
+      x: 27,
+      y: 3.05,
+      anchor: "right",
+      tone: "amber",
+      label: { zh: "STOP / Promptbreeder", en: "STOP / Promptbreeder" },
+      zone: { zh: "受控自治、元算子改写 (L3)", en: "Gated Autonomy, Meta-Recursion (L3)" },
+      desc: {
+        zh: "运行在人类设定的实验沙盒内（中低自治），却直接把优化程序或变异策略纳入可改写边界，属于典型的高递归机制。",
+        en: "Operates inside human-bounded sandboxes while directly rewriting its own optimizer or mutation prompt (L3)."
+      },
+      papers: [P.stop, P.promptbreeder]
+    },
+    {
+      id: "hyperagents",
+      x: 66,
+      y: 3.25,
+      anchor: "right",
+      tone: "amber",
+      label: { zh: "Hyperagents / RQGM", en: "Hyperagents / RQGM" },
+      zone: { zh: "前沿元改进共演化 (L3)", en: "Frontier Meta Co-Evolution (L3)" },
+      desc: {
+        zh: "将任务主体与元改进器或评估裁判纳入联合演化档案，向更高自治与元级递归的交汇区推进。",
+        en: "Co-evolves task agents alongside meta-improvers or evaluators inside open-ended archives."
+      },
+      papers: [P.hyperagents, P.rqgm]
+    },
+    {
+      id: "godel",
+      x: 91,
+      y: 3.92,
+      anchor: "left",
+      tone: "target",
+      label: { zh: "General RSI (理论目标)", en: "General RSI (Target)" },
+      zone: { zh: "开放式通用递归自改进 (L4)", en: "Open-Ended General RSI (L4)" },
+      desc: {
+        zh: "跨权重、脚手架、数据与评估器持续联合升级的理论终极目标，目前在长程科研判断与防退化上尚未实现。",
+        en: "Theoretical north star combining open-ended autonomy with verified cross-component recursive upgrading, which remains unattained."
+      },
+      papers: [P.godel, P.rsibench]
+    }
+  ];
+
+  /* =========================================================================
+   * SECTION 4A: Ten Core Open Scientific Problems (Grouped into 3 Pillars)
+   * ========================================================================= */
+  ns.PROBLEM_GROUPS = [
+    {
+      id: "opt",
+      dot: "primary",
+      title: { zh: "优化动力学与信用分配", en: "Optimization Dynamics & Credit Assignment" }
+    },
+    {
+      id: "evo",
+      dot: "teal",
+      title: { zh: "泛化能力与跨组件共演化", en: "Generalization & Cross-Component Evolution" }
+    },
+    {
+      id: "safe",
+      dot: "amber",
+      title: { zh: "评估可靠性、持续记忆与安全边界", en: "Evaluator Grounding, Continuity & Safety" }
+    }
+  ];
+
   ns.PROBLEMS = [
     {
+      num: "01",
+      group: "opt",
       dir: "Improvement Dynamics",
       q: { zh: "自我改进过程的性能如何随迭代演化，何时饱和、振荡或发散？", en: "How does capability evolve across iterations, and when does it saturate, oscillate, or diverge?" },
       rel: "Optimization, Learning Dynamics"
     },
     {
+      num: "02",
+      group: "opt",
       dir: "Improvement Efficiency",
       q: { zh: "如何以更少的沙盒评估次数与 Token 开销换取更大的有效提升？", en: "How can systems extract larger capability gains per evaluation call and token budget?" },
       rel: "Zeroth-Order & Black-Box Optimization"
     },
     {
+      num: "03",
+      group: "opt",
       dir: "Credit Assignment",
       q: { zh: "在包含模型、提示、记忆、工具与工作流的多组件系统中，究竟应该修改哪个组件？", en: "Across model, prompts, memory, tools, and workflows, which component actually caused success or failure?" },
       rel: "RL, Causal Inference"
     },
     {
+      num: "04",
+      group: "opt",
       dir: "Meta-Optimization",
       q: { zh: "如何学习或演化出真正更好的自我改进策略，而非偶然过拟合？", en: "How do we learn genuinely superior self-improvement operators rather than overfitting one task suite?" },
       rel: "Meta-Learning"
     },
     {
+      num: "05",
+      group: "evo",
       dir: "Generalization",
       q: { zh: "在一组基准或沙盒任务上获得的自改进，能否可靠迁移到未见过的新任务与新领域？", en: "Do self-modifications validated on one benchmark transfer reliably to unseen tasks and domains?" },
       rel: "Transfer Learning"
     },
     {
+      num: "06",
+      group: "evo",
       dir: "Open-Ended Evolution",
       q: { zh: "如何避免搜索停滞、陷入局部最优以及多样性坍塌？", en: "How do we avoid search stagnation, local traps, and behavioral diversity collapse?" },
       rel: "Evolutionary Computation, Quality-Diversity"
     },
     {
-      dir: "Evaluator Co-Evolution",
-      q: { zh: "当评估器随系统一起演化时，如何保证评判信号依然可靠、不漂移？", en: "How do we keep co-evolving evaluators grounded and immune to self-confirming drift?" },
-      rel: "Alignment, Reward Learning"
-    },
-    {
-      dir: "Continual Improvement",
-      q: { zh: "如何在长期持续自修改中避免遗忘已有技能或引入非单调退化（Skill Contamination）？", en: "How do we prevent catastrophic forgetting and non-monotonic skill contamination over long horizons?" },
-      rel: "Continual Learning"
-    },
-    {
+      num: "07",
+      group: "evo",
       dir: "Co-Optimization",
       q: { zh: "如何打通模型权重、脚手架代码、训练数据与训练算法的跨组件联合优化？", en: "How can weights, agent harnesses, training data, and trainers be jointly co-optimized?" },
       rel: "Joint Optimization, Systems ML"
     },
     {
+      num: "08",
+      group: "safe",
+      dir: "Evaluator Co-Evolution",
+      q: { zh: "当评估器随系统一起演化时，如何保证评判信号依然可靠、不漂移？", en: "How do we keep co-evolving evaluators grounded and immune to self-confirming drift?" },
+      rel: "Alignment, Reward Learning"
+    },
+    {
+      num: "09",
+      group: "safe",
+      dir: "Continual Improvement",
+      q: { zh: "如何在长期持续自修改中避免遗忘已有技能或引入非单调退化（Skill Contamination）？", en: "How do we prevent catastrophic forgetting and non-monotonic skill contamination over long horizons?" },
+      rel: "Continual Learning"
+    },
+    {
+      num: "10",
+      group: "safe",
       dir: "RSI Safety",
       q: { zh: "如何对系统的自我修改进行形式验证、权限隔离、行为约束与安全回滚？", en: "How do we verify, sandbox, constrain, and safely roll back autonomous self-modifications?" },
       rel: "AI Safety, Formal Verification"

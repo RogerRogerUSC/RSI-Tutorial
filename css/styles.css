@@ -323,9 +323,8 @@ textarea {
 
 /* Unboxed Editorial Hero */
 .hero {
-  padding: 0 0 42px;
-  margin-bottom: 48px;
-  border-bottom: 1px solid var(--border);
+  padding: 0;
+  margin-bottom: 64px;
   scroll-margin-top: 28px;
 }
 
@@ -362,15 +361,25 @@ textarea {
 
 /* Module Sections */
 .module {
-  margin-bottom: 72px;
-  padding-top: 46px;
-  border-top: 1px solid var(--border);
+  position: relative;
+  margin-bottom: 64px;
+  padding-top: 52px;
+  border-top: 1.5px solid var(--border-strong);
   scroll-margin-top: 28px;
 }
 
-.module:first-of-type {
-  padding-top: 0;
-  border-top: none;
+.module::before {
+  content: "";
+  position: absolute;
+  top: -1.5px;
+  left: 0;
+  width: 44px;
+  height: 2.5px;
+  background: var(--ink);
+}
+
+.module:last-child {
+  margin-bottom: 0;
 }
 
 .module-header-row {
@@ -432,6 +441,40 @@ textarea {
 .concept-card {
   border-top: 1px solid var(--border);
   padding: 14px 0 0;
+}
+
+.loop-fig {
+  margin: 0 0 12px;
+  padding: 8px 6px 4px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+}
+
+.loop-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+@keyframes dashFlow {
+  from {
+    stroke-dashoffset: 14;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.flow-dash {
+  animation: dashFlow 1.6s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flow-dash,
+  .opt-arc.is-active path {
+    animation: none !important;
+  }
 }
 
 .concept-card h3 {
@@ -779,6 +822,61 @@ textarea {
   line-height: 1.62;
 }
 
+.mechanism-opt {
+  font-size: 0.83rem;
+  color: var(--ink-muted);
+  line-height: 1.5;
+}
+
+.mechanism-opt-lbl {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--ink-secondary);
+}
+
+/* Section 2: Interactive Optimization Loop SVG */
+.opt-node,
+.opt-arc {
+  transition: opacity 0.2s ease;
+}
+
+.opt-node .opt-box {
+  transition: stroke 0.2s ease, stroke-width 0.2s ease, fill 0.2s ease;
+}
+
+.opt-node.is-active .opt-box {
+  stroke: var(--primary);
+  stroke-width: 2.3;
+  fill: var(--primary-soft);
+}
+
+.opt-node.is-dim,
+.opt-arc.is-dim {
+  opacity: 0.26;
+}
+
+.opt-arc path {
+  transition: stroke 0.2s ease, stroke-width 0.2s ease;
+}
+
+.opt-arc.is-active path {
+  stroke: var(--primary);
+  stroke-width: 2.4;
+  animation: dashFlow 1.4s linear infinite;
+}
+
+.opt-arc.is-active text {
+  fill: var(--primary);
+}
+
+.opt-arc.is-meta-arc.is-active path {
+  stroke: var(--amber);
+}
+
+.opt-arc.is-meta-arc.is-active text {
+  fill: var(--amber);
+}
+
 /* Section 3: L0-L4 Horizontal Interactive Stepper */
 .ladder-list {
   display: grid;
@@ -894,6 +992,262 @@ textarea {
 
 .ladder-detail-line strong {
   color: var(--ink);
+}
+
+/* Section 3B: Autonomy x Recursiveness 2D Quadrant Map */
+.quad-point {
+  cursor: pointer;
+  outline: none;
+}
+
+.quad-point circle {
+  transition: r 0.15s ease, stroke-width 0.15s ease;
+}
+
+.quad-point:hover text,
+.quad-point:focus-visible text {
+  fill: var(--ink);
+}
+
+.quadrant-detail {
+  border-top: 1px solid var(--border);
+  margin-top: 12px;
+  padding-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.quad-detail-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 12px;
+}
+
+.quad-detail-top strong {
+  font-size: 1rem;
+  color: var(--ink);
+}
+
+.quad-zone-pill {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--amber);
+}
+
+.quadrant-detail p {
+  margin: 0;
+  font-size: 0.93rem;
+  color: var(--ink-secondary);
+  line-height: 1.64;
+}
+
+.quad-detail-papers {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.88rem;
+}
+
+.quad-detail-papers strong {
+  color: var(--ink);
+}
+
+/* Section 4A: Grouped Open Scientific Problems */
+.problem-pillars {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  margin-top: 18px;
+}
+
+.pillar-head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 12px;
+}
+
+.pillar-head h4 {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.pillar-count {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.problem-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 30px;
+}
+
+.problem-item {
+  border-top: 1px solid var(--border);
+  padding: 12px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.problem-title-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.problem-num {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.problem-title-row strong {
+  font-size: 0.96rem;
+  color: var(--ink);
+}
+
+.problem-item p {
+  margin: 0;
+  font-size: 0.91rem;
+  color: var(--ink-secondary);
+  line-height: 1.62;
+}
+
+.problem-rel {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+}
+
+/* Section 4B: Interactive Literature Era Histogram */
+.year-chart {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-elevated);
+  padding: 14px 18px 12px;
+  margin: 14px 0 18px;
+}
+
+.year-chart-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.year-chart-title {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.year-reset-btn {
+  border: none;
+  background: transparent;
+  padding: 0;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--primary);
+  cursor: pointer;
+}
+
+.year-reset-btn:hover {
+  text-decoration: underline;
+}
+
+.year-bars {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+  align-items: end;
+}
+
+.year-bar-btn {
+  border: none;
+  background: transparent;
+  padding: 4px 2px 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.year-bar-btn.is-dim {
+  opacity: 0.36;
+}
+
+.year-bar-btn.is-empty {
+  opacity: 0.25;
+  cursor: default;
+}
+
+.year-bar-count {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--ink-secondary);
+}
+
+.year-bar-track {
+  width: 100%;
+  max-width: 56px;
+  height: 50px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.year-bar-fill {
+  width: 100%;
+  background: var(--border-strong);
+  border-radius: 3px 3px 0 0;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  transition: background-color 0.15s ease, height 0.22s ease;
+}
+
+.year-bar-mile {
+  width: 100%;
+  background: var(--amber);
+  opacity: 0.72;
+  display: block;
+}
+
+.year-bar-btn:not(:disabled):hover .year-bar-fill {
+  background: var(--ink-secondary);
+}
+
+.year-bar-btn.active .year-bar-fill {
+  background: var(--ink);
+}
+
+.year-bar-btn.active .year-bar-count,
+.year-bar-btn.active .year-bar-lbl {
+  color: var(--ink);
+}
+
+.year-bar-lbl {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink-muted);
 }
 
 /* Section 4: Filters & Literature Grid */
@@ -1161,6 +1515,7 @@ textarea {
   .concept-grid,
   .concept-grid.cols-3,
   .mechanism-grid,
+  .problem-grid,
   .timeline-list {
     grid-template-columns: 1fr;
   }

@@ -30,7 +30,9 @@ window.RSITutorial = window.RSITutorial || {};
   let targetViewMode = "interactive"; // "interactive" | "all"
   let activeRecipeId = null;
   let activeLevelId = "L2";
+  let activeQuadId = "autoscript";
   let activeLitFilter = "all";
+  let activeEraFilter = null;
 
   const MOON_SVG =
     '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
@@ -156,17 +158,18 @@ window.RSITutorial = window.RSITutorial || {};
   }
 
   /* =========================================================================
-   * SECTION 02: Seven Solution Mechanisms + Combinatorial Recipes + Opt Table
+   * SECTION 02: Seven Solution Mechanisms + Interactive Optimization Loop
    * ========================================================================= */
   function renderMechanisms() {
     const recipeBtns = document.getElementById("recipe-btns");
     const recipeNote = document.getElementById("recipe-note");
     const mechGrid = document.getElementById("mechanism-grid");
-    const optBody = document.getElementById("opt-table-body");
-    if (!recipeBtns || !mechGrid || !optBody || !ns.MECHANISMS) return;
+    if (!recipeBtns || !mechGrid || !ns.MECHANISMS) return;
 
     const activeRecipe = ns.SYSTEM_RECIPES.find((r) => r.id === activeRecipeId) || null;
     const highlightSet = activeRecipe ? new Set(activeRecipe.mechanisms) : null;
+    const nodeSet = activeRecipe ? new Set(activeRecipe.loopNodes || []) : null;
+    const arcSet = activeRecipe ? new Set(activeRecipe.loopArcs || []) : null;
 
     recipeBtns.innerHTML =
       `<button type="button" class="preset-btn ${activeRecipeId === null ? "active" : ""}" data-recipe="none">${ns.t("s2ComboClear")}</button>` +
@@ -193,6 +196,21 @@ window.RSITutorial = window.RSITutorial || {};
       }
     }
 
+    // Sync interactive optimization loop SVG highlights
+    const loopSvg = document.getElementById("opt-loop-svg");
+    if (loopSvg) {
+      loopSvg.querySelectorAll("[data-loop-node]").forEach((el) => {
+        const nid = el.getAttribute("data-loop-node");
+        el.classList.toggle("is-active", Boolean(nodeSet && nodeSet.has(nid)));
+        el.classList.toggle("is-dim", Boolean(nodeSet && !nodeSet.has(nid)));
+      });
+      loopSvg.querySelectorAll("[data-loop-arc]").forEach((el) => {
+        const aid = el.getAttribute("data-loop-arc");
+        el.classList.toggle("is-active", Boolean(arcSet && arcSet.has(aid)));
+        el.classList.toggle("is-dim", Boolean(arcSet && !arcSet.has(aid)));
+      });
+    }
+
     mechGrid.innerHTML = ns.MECHANISMS.map((m) => {
       const cls = highlightSet
         ? highlightSet.has(m.id)
@@ -206,23 +224,15 @@ window.RSITutorial = window.RSITutorial || {};
             <h4>${ns.pick(m.title)}</h4>
           </div>
           <p>${ns.pick(m.desc)}</p>
+          <div class="mechanism-opt"><span class="mechanism-opt-lbl">${ns.t("s2OptPrefix")}</span>${ns.pick(m.optView)}</div>
           ${renderPaperChips(m.papers)}
         </article>
       `;
     }).join("");
-
-    optBody.innerHTML = ns.MECHANISMS.map(
-      (m) => `
-      <tr>
-        <td><strong>${ns.pick(m.title)}</strong></td>
-        <td>${ns.pick(m.optView)}</td>
-      </tr>
-    `
-    ).join("");
   }
 
   /* =========================================================================
-   * SECTION 03: L0 - L4 Interactive Horizontal Recursiveness Stepper
+   * SECTION 03: L0 - L4 Interactive Horizontal Recursiveness Stepper + 2D Map
    * ========================================================================= */
   function renderLadder() {
     const listEl = document.getElementById("ladder-list");
@@ -275,21 +285,148 @@ window.RSITutorial = window.RSITutorial || {};
     `;
   }
 
+  function renderQuadrant() {
+    const chartEl = document.getElementById("quadrant-chart");
+    const detailEl = document.getElementById("quadrant-detail");
+    if (!chartEl || !detailEl || !ns.QUADRANT_POINTS) return;
+
+    const left = 78;
+    const right = 782;
+    const top = 48;
+    const bottom = 288;
+    const width = right - left;
+    const height = bottom - top;
+    const midX = left + width * 0.5;
+    const midY = bottom - height * 0.5;
+
+    const levels = ["L0", "L1", "L2", "L3", "L4"];
+    const gridLines = levels
+      .map((lv, idx) => {
+        const y = bottom - (idx / 4) * height;
+        const dash = idx === 2 ? ' stroke-dasharray="5 4" stroke="var(--border-strong)"' : ' stroke="var(--border)"';
+        return `
+          <line x1="${left}" y1="${y}" x2="${right}" y2="${y}" stroke-width="${idx === 0 ? 1.4 : 1}"${dash} />
+          <text x="${left - 14}" y="${y + 4}" text-anchor="end" font-family="var(--font-mono)" font-size="12" font-weight="700" fill="var(--ink-muted)">${lv}</text>
+        `;
+      })
+      .join("");
+
+    const pointsHtml = ns.QUADRANT_POINTS.map((pt) => {
+      const cx = +(left + (pt.x / 100) * width).toFixed(1);
+      const cy = +(bottom - (pt.y / 4) * height).toFixed(1);
+      const isActive = pt.id === activeQuadId;
+      const isLeft = pt.anchor === "left";
+      const tx = isLeft ? cx - 14 : cx + 14;
+      const tAnchor = isLeft ? "end" : "start";
+      const fillVar =
+        pt.tone === "amber"
+          ? "var(--amber)"
+          : pt.tone === "primary"
+            ? "var(--primary)"
+            : pt.tone === "target"
+              ? "none"
+              : "var(--ink-muted)";
+      const strokeVar =
+        pt.tone === "target" ? "var(--amber)" : isActive ? "var(--ink)" : fillVar;
+
+      return `
+        <g class="quad-point ${isActive ? "active" : ""}" data-quad-id="${pt.id}" tabindex="0" role="button" aria-label="${ns.pick(pt.label)}">
+          ${isActive ? `<circle cx="${cx}" cy="${cy}" r="14" fill="${pt.tone === "amber" || pt.tone === "target" ? "var(--amber-soft)" : "var(--primary-soft)"}" stroke="${strokeVar}" stroke-width="1.4" />` : ""}
+          <circle cx="${cx}" cy="${cy}" r="${pt.tone === "target" ? 7.5 : 6.5}" fill="${fillVar}" stroke="${strokeVar}" stroke-width="${pt.tone === "target" ? 2 : 1.6}" ${pt.tone === "target" ? 'stroke-dasharray="3 2"' : ""} />
+          <text x="${tx}" y="${cy + 4.5}" text-anchor="${tAnchor}" font-size="13" font-weight="${isActive ? 700 : 600}" fill="${isActive ? "var(--ink)" : "var(--ink-secondary)"}">${ns.pick(pt.label)}</text>
+        </g>
+      `;
+    }).join("");
+
+    chartEl.innerHTML = `
+      <svg viewBox="0 0 820 332" class="anatomy-svg" role="img" aria-label="Autonomy versus Recursiveness Quadrant Map">
+        <!-- Top quadrant labels (cleanly above top border, zero collision) -->
+        <text x="${left}" y="28" font-size="12" font-weight="700" fill="var(--amber)">${ns.t("quadZoneTL")}</text>
+        <text x="${right}" y="28" text-anchor="end" font-size="12" font-weight="700" fill="var(--ink-muted)">${ns.t("quadZoneTR")}</text>
+
+        <!-- Plot frame & crosshairs -->
+        <line x1="${left}" y1="${top}" x2="${left}" y2="${bottom}" stroke="var(--border-strong)" stroke-width="1.4" />
+        <line x1="${midX}" y1="${top}" x2="${midX}" y2="${bottom}" stroke="var(--border-strong)" stroke-width="1.1" stroke-dasharray="5 4" />
+        ${gridLines}
+
+        <!-- Bottom quadrant quiet labels -->
+        <text x="${left + 10}" y="${midY + 20}" font-size="11.5" font-weight="600" fill="var(--ink-muted)" opacity="0.85">${ns.t("quadZoneBL")}</text>
+        <text x="${right - 10}" y="${midY + 20}" text-anchor="end" font-size="11.5" font-weight="600" fill="var(--ink-muted)" opacity="0.85">${ns.t("quadZoneBR")}</text>
+
+        <!-- Data points -->
+        ${pointsHtml}
+
+        <!-- X-axis labels -->
+        <text x="${left}" y="314" font-size="12" fill="var(--ink-muted)">${ns.t("quadLowAuto")}</text>
+        <text x="${midX}" y="314" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink-secondary)">${ns.t("quadAxisX")}</text>
+        <text x="${right}" y="314" text-anchor="end" font-size="12" fill="var(--ink-muted)">${ns.t("quadHighAuto")}</text>
+      </svg>
+    `;
+
+    chartEl.querySelectorAll("[data-quad-id]").forEach((node) => {
+      const pick = () => {
+        activeQuadId = node.getAttribute("data-quad-id");
+        renderQuadrant();
+      };
+      node.addEventListener("click", pick);
+      node.addEventListener("keydown", (ev) => {
+        if (ev.key === "Enter" || ev.key === " ") {
+          ev.preventDefault();
+          pick();
+        }
+      });
+    });
+
+    const cur = ns.QUADRANT_POINTS.find((p) => p.id === activeQuadId) || ns.QUADRANT_POINTS[1];
+    const papersHtml =
+      cur.papers && cur.papers.length
+        ? `<div class="quad-detail-papers"><strong>${ns.t("quadLblWorks")}</strong>${renderPaperChips(cur.papers)}</div>`
+        : "";
+    detailEl.innerHTML = `
+      <div class="quad-detail-top">
+        <strong>${ns.pick(cur.label)}</strong>
+        <span class="quad-zone-pill">${ns.pick(cur.zone)}</span>
+      </div>
+      <p>${ns.pick(cur.desc)}</p>
+      ${papersHtml}
+    `;
+  }
+
   /* =========================================================================
-   * SECTION 04: Ten Open Scientific Problems & Multi-Axis Literature Library
+   * SECTION 04: Grouped Scientific Problems & Multi-Axis Literature Library
    * ========================================================================= */
   function renderProblems() {
-    const tbody = document.getElementById("problems-table-body");
-    if (!tbody || !ns.PROBLEMS) return;
-    tbody.innerHTML = ns.PROBLEMS.map(
-      (p) => `
-      <tr>
-        <td><strong>${p.dir}</strong></td>
-        <td>${ns.pick(p.q)}</td>
-        <td style="font-family:var(--font-mono);font-size:0.82rem;color:var(--ink-muted)">${p.rel}</td>
-      </tr>
-    `
-    ).join("");
+    const host = document.getElementById("problem-pillars");
+    if (!host || !ns.PROBLEMS || !ns.PROBLEM_GROUPS) return;
+
+    host.innerHTML = ns.PROBLEM_GROUPS.map((grp) => {
+      const items = ns.PROBLEMS.filter((p) => p.group === grp.id);
+      return `
+        <div class="problem-pillar">
+          <div class="pillar-head">
+            <span class="dot ${grp.dot}"></span>
+            <h4>${ns.pick(grp.title)}</h4>
+            <span class="pillar-count">${items.length}</span>
+          </div>
+          <div class="problem-grid">
+            ${items
+              .map(
+                (p) => `
+              <article class="problem-item">
+                <div class="problem-title-row">
+                  <span class="problem-num">${p.num}</span>
+                  <strong>${p.dir}</strong>
+                </div>
+                <p>${ns.pick(p.q)}</p>
+                <span class="problem-rel">${p.rel}</span>
+              </article>
+            `
+              )
+              .join("")}
+          </div>
+        </div>
+      `;
+    }).join("");
   }
 
   const TARGET_BADGE_MAP = {
@@ -335,17 +472,116 @@ window.RSITutorial = window.RSITutorial || {};
     return `<a class="venue-icon-btn kind-${kind}" href="${u}" target="_blank" rel="noopener noreferrer" title="${lk.label}" aria-label="${lk.label}">${icon}</a>`;
   }
 
+  function getPaperEra(year) {
+    if (year === "2022") return "2022";
+    if (year === "2023") return "2023";
+    if (year === "2024") return "2024";
+    if (year === "2025") return "2025";
+    if (year === "2026" || year === "2025/26") return "2026";
+    return "early";
+  }
+
+  function renderYearChart(targetItems) {
+    const host = document.getElementById("year-chart");
+    if (!host) return;
+
+    const eras = [
+      { id: "early", label: ns.t("yearEraEarly") },
+      { id: "2022", label: "2022" },
+      { id: "2023", label: "2023" },
+      { id: "2024", label: "2024" },
+      { id: "2025", label: "2025" },
+      { id: "2026", label: ns.t("yearEra2026") }
+    ];
+
+    const counts = {};
+    const milestones = {};
+    eras.forEach((e) => {
+      counts[e.id] = 0;
+      milestones[e.id] = 0;
+    });
+    targetItems.forEach((p) => {
+      const era = getPaperEra(p.year);
+      counts[era] = (counts[era] || 0) + 1;
+      if (p.tier === "milestone") milestones[era] = (milestones[era] || 0) + 1;
+    });
+
+    const maxCount = Math.max(1, ...eras.map((e) => counts[e.id]));
+    const activeEraObj = activeEraFilter ? eras.find((e) => e.id === activeEraFilter) : null;
+
+    host.innerHTML = `
+      <div class="year-chart-head">
+        <span class="year-chart-title">${ns.t("yearChartTitle")}</span>
+        ${
+          activeEraObj
+            ? `<button type="button" class="year-reset-btn" data-era-reset>${ns.t("yearActivePrefix")}${activeEraObj.label} ×</button>`
+            : ""
+        }
+      </div>
+      <div class="year-bars">
+        ${eras
+          .map((e) => {
+            const c = counts[e.id];
+            const m = milestones[e.id];
+            const hPct = c > 0 ? Math.max(14, Math.round((c / maxCount) * 100)) : 0;
+            const mPct = c > 0 ? Math.round((m / c) * 100) : 0;
+            const isAct = activeEraFilter === e.id;
+            const isDim = Boolean(activeEraFilter && !isAct);
+            return `
+              <button type="button" class="year-bar-btn ${isAct ? "active" : ""} ${isDim ? "is-dim" : ""} ${c === 0 ? "is-empty" : ""}" data-era="${e.id}" ${c === 0 ? "disabled" : ""}>
+                <span class="year-bar-count">${c}</span>
+                <span class="year-bar-track">
+                  <span class="year-bar-fill" style="height:${hPct}%">
+                    ${m > 0 ? `<span class="year-bar-mile" style="height:${mPct}%"></span>` : ""}
+                  </span>
+                </span>
+                <span class="year-bar-lbl">${e.label}</span>
+              </button>
+            `;
+          })
+          .join("")}
+      </div>
+    `;
+
+    host.querySelectorAll("[data-era]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const eid = btn.getAttribute("data-era");
+        activeEraFilter = activeEraFilter === eid ? null : eid;
+        renderLiterature();
+      });
+    });
+
+    const resetBtn = host.querySelector("[data-era-reset]");
+    if (resetBtn) {
+      resetBtn.addEventListener("click", () => {
+        activeEraFilter = null;
+        renderLiterature();
+      });
+    }
+  }
+
   function renderLiterature() {
     const listEl = document.getElementById("lit-list");
     const countEl = document.getElementById("lit-count");
     if (!listEl || !ns.PAPERS) return;
 
-    const items =
+    const targetItems =
       activeLitFilter === "all"
         ? ns.PAPERS
         : activeLitFilter === "key"
           ? ns.PAPERS.filter((x) => x.tier === "milestone" || x.tier === "impact")
           : ns.PAPERS.filter((x) => x.target === activeLitFilter);
+
+    // Clear era filter if current target slice has no papers in that era
+    if (activeEraFilter && !targetItems.some((x) => getPaperEra(x.year) === activeEraFilter)) {
+      activeEraFilter = null;
+    }
+
+    renderYearChart(targetItems);
+
+    const items = activeEraFilter
+      ? targetItems.filter((x) => getPaperEra(x.year) === activeEraFilter)
+      : targetItems;
 
     if (countEl) countEl.textContent = ns.t("litCount", items.length);
 
@@ -449,6 +685,7 @@ window.RSITutorial = window.RSITutorial || {};
     renderTargets();
     renderMechanisms();
     renderLadder();
+    renderQuadrant();
     renderProblems();
     renderLiterature();
   }
