@@ -1003,56 +1003,61 @@ textarea {
 .timeline-top {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  gap: 8px;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 2px;
 }
 
-.timeline-top-left {
+.timeline-meta {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 7px;
+  gap: 3px 6px;
+  min-width: 0;
+  line-height: 1.45;
 }
 
-.timeline-top-right {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
+.meta-sep {
+  color: var(--border-strong);
+  font-size: 0.78rem;
+  user-select: none;
 }
 
 .tier-badge {
   display: inline-flex;
   align-items: center;
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 700;
-  padding: 2px 8px;
-  border-radius: 4px;
+  letter-spacing: 0.01em;
 }
 
 .tier-badge.milestone {
-  background: var(--amber-soft);
   color: var(--amber);
 }
 
 .tier-badge.impact {
-  background: var(--primary-soft);
   color: var(--primary);
 }
 
 .level-tag {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.76rem;
   font-weight: 700;
   color: var(--ink-secondary);
-  background: var(--bg-subtle);
-  border: 1px solid var(--border);
-  padding: 1px 6px;
-  border-radius: 4px;
+  cursor: help;
+  text-decoration: underline dotted transparent;
+  text-underline-offset: 3px;
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+
+.level-tag:hover {
+  color: var(--ink);
+  text-decoration-color: var(--ink-muted);
 }
 
 .timeline-year {
   font-family: var(--font-mono);
-  font-size: 0.84rem;
+  font-size: 0.8rem;
   font-weight: 700;
   color: var(--ink);
 }
@@ -1064,7 +1069,7 @@ textarea {
 }
 
 .timeline-card h4 {
-  margin: 2px 0 0;
+  margin: 0;
   font-size: 1.02rem;
   line-height: 1.38;
 }
@@ -1093,33 +1098,60 @@ textarea {
   border-bottom-color: var(--primary-border);
 }
 
-.timeline-links {
-  margin-top: auto;
-  padding-top: 10px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-}
-
-.paper-link-pill {
+.venue-icon-group {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--ink-secondary);
-  background: var(--bg-subtle);
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  padding: 3px 9px;
-  text-decoration: none;
-  transition: border-color 0.15s ease, color 0.15s ease;
+  gap: 6px;
+  flex-shrink: 0;
+  padding-top: 1px;
 }
 
-.paper-link-pill:hover {
-  border-color: var(--ink);
+.venue-icon-btn {
+  padding: 2px;
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  flex-shrink: 0;
+  opacity: 0.82;
+  transition: opacity 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+
+.venue-icon-btn svg {
+  width: 15px;
+  height: 15px;
+  display: block;
+}
+
+.venue-icon-btn:hover {
+  opacity: 1;
   color: var(--ink);
+  transform: scale(1.12);
+}
+
+.venue-icon-btn:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+.venue-icon-btn.kind-arxiv {
+  color: #b31b1b;
+}
+
+.venue-icon-btn.kind-arxiv:hover {
+  color: #991b1b;
+}
+
+[data-theme="dark"] .venue-icon-btn.kind-arxiv {
+  color: #f87171;
+}
+
+[data-theme="dark"] .venue-icon-btn.kind-arxiv:hover {
+  color: #fca5a5;
 }
 
 /* Responsive */

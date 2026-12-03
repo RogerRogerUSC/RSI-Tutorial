@@ -15,10 +15,10 @@ window.RSITutorial = window.RSITutorial || {};
 
       // Sidebar Nav
       nav0: "核心定义与三维度",
-      nav1: "1. 改进对象 (What)",
-      nav2: "2. 解决方案 (How)",
-      nav3: "3. 递归程度 (Level)",
-      nav4: "4. 科学问题与文献库",
+      nav1: "改进对象 (What)",
+      nav2: "解决方案 (How)",
+      nav3: "递归程度 (Level)",
+      nav4: "科学问题与文献库",
 
       // Hero & Section 00
       heroTitle: "Recursive Self-Improvement (RSI) 研究版图",
@@ -148,10 +148,10 @@ window.RSITutorial = window.RSITutorial || {};
 
       // Sidebar Nav
       nav0: "Overview & 3 Axes",
-      nav1: "1. What to Improve",
-      nav2: "2. How to Improve",
-      nav3: "3. How Recursive",
-      nav4: "4. Open Problems & Papers",
+      nav1: "What to Improve",
+      nav2: "How to Improve",
+      nav3: "How Recursive",
+      nav4: "Open Problems & Papers",
 
       // Hero & Section 00
       heroTitle: "Recursive Self-Improvement (RSI) Research Landscape",

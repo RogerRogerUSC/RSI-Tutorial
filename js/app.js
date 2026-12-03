@@ -314,6 +314,38 @@ window.RSITutorial = window.RSITutorial || {};
     survey: { zh: "综述与评测", en: "Survey / Limit" }
   };
 
+  // Crisp minimalist venue icons for literature cards (inline in card header, zero extra row)
+  const ICON_ARXIV =
+    '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M3.842 0a1 1 0 0 0-.922.608c-.153.369-.044.627.294 1.111l6.919 8.36l-1.023 1.106a1.04 1.04 0 0 0 .003 1.423l1.23 1.313l-5.44 6.444c-.28.3-.453.823-.297 1.199a1.025 1.025 0 0 0 .959.635a.91.91 0 0 0 .689-.34l5.783-6.126l7.49 8.005a.85.85 0 0 0 .684.26a.96.96 0 0 0 .877-.615c.158-.377-.017-.75-.306-1.14L13.73 13.9l1.064-1.13a.963.963 0 0 0 .009-1.316L4.633.464S4.26.01 3.867 0zm0 .272h.017c.218.005.487.272.564.364l.005.006l.005.005l10.17 10.99a.69.69 0 0 1-.008.946l-1.066 1.133l-1.498-1.772l-8.6-10.39c-.328-.472-.352-.619-.26-.841a.73.73 0 0 1 .671-.44Zm14.341 1.57a.88.88 0 0 0-.655.242l-5.696 6.158l1.694 1.832l5.309-6.514c.325-.433.479-.66.325-1.029a1.12 1.12 0 0 0-.977-.689m-7.655 12.282l1.318 1.414l-5.786 6.13a.65.65 0 0 1-.496.26a.75.75 0 0 1-.706-.467c-.112-.269.036-.687.244-.909l.005-.005l.005-.006z"/></svg>';
+  const ICON_NATURE =
+    '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><text x="12" y="17.5" text-anchor="middle" font-family="Georgia, Times New Roman, serif" font-weight="700" font-size="18">n</text></svg>';
+  const ICON_GITHUB =
+    '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-.88-.01-1.72-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.36 1.12 2.94.85.09-.67.35-1.12.63-1.38-2.22-.26-4.55-1.14-4.55-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.72 0 0 .84-.27 2.75 1.05A9.38 9.38 0 0 1 12 6.84c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.6.69.49A10.27 10.27 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>';
+  const ICON_DOI =
+    '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6"/><path d="M9 17h4"/></svg>';
+  const ICON_WEB =
+    '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>';
+
+  function renderVenueIconLink(lk) {
+    const u = lk.url || "";
+    let icon = ICON_WEB;
+    let kind = "web";
+    if (u.includes("arxiv.org")) {
+      icon = ICON_ARXIV;
+      kind = "arxiv";
+    } else if (u.includes("10.1038/")) {
+      icon = ICON_NATURE;
+      kind = "nature";
+    } else if (u.includes("github.com")) {
+      icon = ICON_GITHUB;
+      kind = "github";
+    } else if (u.includes("doi.org")) {
+      icon = ICON_DOI;
+      kind = "doi";
+    }
+    return `<a class="venue-icon-btn kind-${kind}" href="${u}" target="_blank" rel="noopener noreferrer" title="${lk.label}" aria-label="${lk.label}">${icon}</a>`;
+  }
+
   function renderLiterature() {
     const listEl = document.getElementById("lit-list");
     const countEl = document.getElementById("lit-count");
@@ -337,11 +369,17 @@ window.RSITutorial = window.RSITutorial || {};
             ? `<a class="timeline-title-link" href="${links[0].url}" target="_blank" rel="noopener noreferrer">${titleText}</a>`
             : titleText;
 
-        const tierBadge =
+        const levelObj = (ns.LEVELS || []).find((lv) => lv.id === item.level);
+        const sepColon = ns.lang === "en" ? ": " : "：";
+        const levelTip = levelObj
+          ? `${levelObj.code} · ${ns.pick(levelObj.name)}${sepColon}${ns.pick(levelObj.short)}`
+          : item.level;
+
+        const tierHtml =
           item.tier === "milestone"
-            ? `<span class="tier-badge milestone">${ns.t("tierMilestone")}</span>`
+            ? `<span class="meta-sep" aria-hidden="true">·</span><span class="tier-badge milestone">${ns.t("tierMilestone")}</span>`
             : item.tier === "impact"
-              ? `<span class="tier-badge impact">${ns.t("tierImpact")}</span>`
+              ? `<span class="meta-sep" aria-hidden="true">·</span><span class="tier-badge impact">${ns.t("tierImpact")}</span>`
               : "";
 
         const cardCls =
@@ -352,29 +390,24 @@ window.RSITutorial = window.RSITutorial || {};
               : "timeline-card";
 
         const catText = ns.pick(TARGET_BADGE_MAP[item.target] || { zh: item.target, en: item.target });
-        const linksHtml = links
-          .map(
-            (lk) =>
-              `<a class="paper-link-pill" href="${lk.url}" target="_blank" rel="noopener noreferrer">${lk.label} ↗</a>`
-          )
-          .join("");
+        const iconsHtml = links.map(renderVenueIconLink).join("");
 
         return `
           <article class="${cardCls}">
             <div class="timeline-top">
-              <div class="timeline-top-left">
+              <div class="timeline-meta">
                 <span class="timeline-year">${item.year}</span>
-                ${tierBadge}
-              </div>
-              <div class="timeline-top-right">
-                <span class="level-tag">${item.level}</span>
+                <span class="meta-sep" aria-hidden="true">·</span>
                 <span class="timeline-cat">${catText}</span>
+                <span class="meta-sep" aria-hidden="true">·</span>
+                <span class="level-tag" title="${levelTip}">${item.level}</span>
+                ${tierHtml}
               </div>
+              <div class="venue-icon-group">${iconsHtml}</div>
             </div>
             <h4>${titleHtml}</h4>
             <div class="timeline-authors">${item.authors}</div>
             <p class="timeline-desc">${ns.pick(item.desc)}</p>
-            <div class="timeline-links">${linksHtml}</div>
           </article>
         `;
       })
