@@ -72,10 +72,10 @@ window.RSITutorial = window.RSITutorial || {};
       ctx.stroke();
 
       ctx.fillStyle = C.text;
-      ctx.font = "11px SFMono-Regular, Menlo, monospace";
+      ctx.font = "13px SFMono-Regular, Menlo, monospace";
       ctx.textAlign = "right";
       ctx.textBaseline = "middle";
-      ctx.fillText(tick.label, pad.l - 7, y);
+      ctx.fillText(tick.label, pad.l - 8, y);
     });
 
     xTicks.forEach((tick) => {
@@ -86,7 +86,7 @@ window.RSITutorial = window.RSITutorial || {};
       ctx.stroke();
 
       ctx.fillStyle = C.text;
-      ctx.font = "11px SFMono-Regular, Menlo, monospace";
+      ctx.font = "13px SFMono-Regular, Menlo, monospace";
       ctx.textAlign = "center";
       ctx.textBaseline = "top";
       ctx.fillText(tick.label, x, pad.t + plotH + 7);
@@ -101,7 +101,7 @@ window.RSITutorial = window.RSITutorial || {};
     ctx.stroke();
 
     ctx.fillStyle = C.text;
-    ctx.font = "11px -apple-system, BlinkMacSystemFont, sans-serif";
+    ctx.font = "700 13px 'Lato', 'Noto Sans SC', 'PingFang SC', sans-serif";
     if (xLabel) {
       ctx.textAlign = "center";
       ctx.textBaseline = "bottom";
@@ -109,7 +109,7 @@ window.RSITutorial = window.RSITutorial || {};
     }
     if (yLabel) {
       ctx.save();
-      ctx.translate(13, pad.t + plotH / 2);
+      ctx.translate(4, pad.t + plotH / 2);
       ctx.rotate(-Math.PI / 2);
       ctx.textAlign = "center";
       ctx.textBaseline = "top";
@@ -261,7 +261,7 @@ window.RSITutorial = window.RSITutorial || {};
         ctx.fillStyle = C.bg;
         ctx.fillRect(0, 0, w, h);
 
-        const pad = { l: 48, r: 16, t: 16, b: 36 };
+        const pad = { l: 64, r: 16, t: 18, b: 44 };
         const plotW = w - pad.l - pad.r;
         const plotH = h - pad.t - pad.b;
 
@@ -350,7 +350,7 @@ window.RSITutorial = window.RSITutorial || {};
         ctx.fillStyle = C.bg;
         ctx.fillRect(0, 0, w, h);
 
-        const pad = { l: 50, r: 16, t: 16, b: 36 };
+        const pad = { l: 68, r: 16, t: 18, b: 44 };
         const plotW = w - pad.l - pad.r;
         const plotH = h - pad.t - pad.b;
 
@@ -607,7 +607,7 @@ window.RSITutorial = window.RSITutorial || {};
         ctx.fillStyle = C.bg;
         ctx.fillRect(0, 0, w, h);
 
-        const pad = { l: 48, r: 16, t: 16, b: 36 };
+        const pad = { l: 64, r: 16, t: 18, b: 44 };
         const plotW = w - pad.l - pad.r;
         const plotH = h - pad.t - pad.b;
 
@@ -683,7 +683,7 @@ window.RSITutorial = window.RSITutorial || {};
         ctx.fillStyle = C.bg;
         ctx.fillRect(0, 0, w, h);
 
-        const pad = { l: 48, r: 16, t: 16, b: 36 };
+        const pad = { l: 64, r: 16, t: 18, b: 44 };
         const plotW = w - pad.l - pad.r;
         const plotH = h - pad.t - pad.b;
 
@@ -1027,12 +1027,19 @@ window.RSITutorial = window.RSITutorial || {};
         const toX = (x) => pad + x * pw;
         const toY = (y) => pad + (1 - y) * ph;
 
-        // Peak annotations
-        ctx.font = "600 11px -apple-system, sans-serif";
-        ctx.fillStyle = isDark ? "rgba(255,255,255,0.75)" : "rgba(22,25,34,0.72)";
+        // Peak annotations with crisp contrast halo
+        ctx.font = "700 13px 'Lato', 'Noto Sans SC', 'PingFang SC', sans-serif";
         ctx.textAlign = "center";
-        ctx.fillText(tr("s4LocalPeak"), toX(0.27), toY(0.66) - 12);
-        ctx.fillText(tr("s4GlobalPeak"), toX(0.80), toY(0.28) - 12);
+        ctx.textBaseline = "bottom";
+        ctx.lineWidth = 3.5;
+        ctx.strokeStyle = isDark ? "rgba(18,24,36,0.82)" : "rgba(255,255,255,0.88)";
+        ctx.fillStyle = isDark ? "#edf2f7" : "#161922";
+        const drawPeakLabel = (txt, lx, ly) => {
+          ctx.strokeText(txt, lx, ly);
+          ctx.fillText(txt, lx, ly);
+        };
+        drawPeakLabel(tr("s4LocalPeak"), toX(0.27), toY(0.66) - 11);
+        drawPeakLabel(tr("s4GlobalPeak"), toX(0.80), toY(0.28) - 11);
 
         // Draw edges
         ctx.lineWidth = 1.6;
@@ -1075,7 +1082,7 @@ window.RSITutorial = window.RSITutorial || {};
         ctx.fillStyle = C.bg;
         ctx.fillRect(0, 0, w, h);
 
-        const pad = { l: 24, r: 24, t: 24, b: 24 };
+        const pad = { l: 28, r: 28, t: 30, b: 24 };
         const pw = w - pad.l - pad.r;
         const ph = h - pad.t - pad.b;
 
@@ -1154,8 +1161,9 @@ window.RSITutorial = window.RSITutorial || {};
 
           if (nodes.length <= 18 || isBest || isSel || n.id === 0) {
             ctx.fillStyle = C.text;
-            ctx.font = "10px SFMono-Regular, Menlo, monospace";
+            ctx.font = "600 12px SFMono-Regular, Menlo, monospace";
             ctx.textAlign = "center";
+            ctx.textBaseline = "bottom";
             ctx.fillText("v" + n.id, x, y - r - 4);
           }
         });
@@ -1419,7 +1427,7 @@ window.RSITutorial = window.RSITutorial || {};
         ctx.fillStyle = C.bg;
         ctx.fillRect(0, 0, w, h);
 
-        const pad = { l: 46, r: 16, t: 16, b: 36 };
+        const pad = { l: 66, r: 16, t: 18, b: 44 };
         const plotW = w - pad.l - pad.r;
         const plotH = h - pad.t - pad.b;
 
@@ -1513,7 +1521,7 @@ window.RSITutorial = window.RSITutorial || {};
         ctx.fillStyle = C.bg;
         ctx.fillRect(0, 0, w, h);
 
-        const pad = { l: 48, r: 16, t: 16, b: 36 };
+        const pad = { l: 64, r: 16, t: 18, b: 44 };
         const plotW = w - pad.l - pad.r;
         const plotH = h - pad.t - pad.b;
 

@@ -12,7 +12,7 @@ window.RSITutorial = window.RSITutorial || {};
     } catch (e) {
       // Ignore storage errors in strict privacy contexts
     }
-    return { theme: "light", lang: "zh", completed: [] };
+    return { theme: "light", lang: "zh" };
   }
 
   function saveState(state) {
@@ -29,10 +29,19 @@ window.RSITutorial = window.RSITutorial || {};
   let activeParadigmId = "dgm";
   let activeTimelineCat = "all";
 
+  const MOON_SVG =
+    '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+  const SUN_SVG =
+    '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>';
+
   function updateThemeButton() {
-    const btn = document.getElementById("theme-toggle");
-    if (!btn) return;
-    btn.textContent = state.theme === "dark" ? ns.t("themeToLight") : ns.t("themeToDark");
+    const isDark = state.theme === "dark";
+    const label = isDark ? ns.t("themeToLight") : ns.t("themeToDark");
+    document.querySelectorAll("[data-theme-toggle]").forEach((btn) => {
+      btn.innerHTML = isDark ? SUN_SVG : MOON_SVG;
+      btn.setAttribute("title", label);
+      btn.setAttribute("aria-label", label);
+    });
   }
 
   function applyTheme(theme) {
@@ -43,35 +52,6 @@ window.RSITutorial = window.RSITutorial || {};
     if (typeof ns.redrawAllSims === "function") {
       requestAnimationFrame(() => ns.redrawAllSims());
     }
-  }
-
-  function updateProgressUI() {
-    const totalModules = 6;
-    const doneSet = new Set(state.completed || []);
-    const doneCount = doneSet.size;
-    const pct = Math.round((doneCount / totalModules) * 100);
-
-    const bar = document.getElementById("progress-bar");
-    const pctEl = document.getElementById("progress-pct");
-    const metaMod = document.getElementById("progress-modules");
-    const metaHint = document.getElementById("progress-hint");
-
-    if (bar) bar.style.width = pct + "%";
-    if (pctEl) pctEl.textContent = pct + "%";
-    if (metaMod) metaMod.textContent = ns.t("progressModules", doneCount, totalModules);
-    if (metaHint) metaHint.textContent = ns.t("progressHint");
-
-    document.querySelectorAll(".nav-link[data-mod]").forEach((link) => {
-      const id = link.getAttribute("data-mod");
-      link.classList.toggle("completed", doneSet.has(id));
-    });
-
-    document.querySelectorAll(".done-toggle-btn[data-mod]").forEach((btn) => {
-      const id = btn.getAttribute("data-mod");
-      const isDone = doneSet.has(id);
-      btn.classList.toggle("is-done", isDone);
-      btn.textContent = isDone ? ns.t("markedDone") : ns.t("markDone");
-    });
   }
 
   /* =========================================================================
@@ -129,9 +109,15 @@ window.RSITutorial = window.RSITutorial || {};
   function renderParadigmDetail(p) {
     const detailRoot = document.getElementById("paradigm-detail");
     if (!detailRoot) return;
+    const paperLink = p.paperUrl
+      ? `<a class="paper-link-pill" href="${p.paperUrl}" target="_blank" rel="noopener noreferrer">${p.paperLabel || "Paper"} ↗</a>`
+      : "";
     detailRoot.innerHTML = `
       <div>
-        <h4>${p.name} <span style="font-weight:500;color:var(--ink-muted);font-size:0.84rem">(${p.year})</span></h4>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px">
+          <h4>${p.name} <span style="font-weight:500;color:var(--ink-muted);font-size:0.84rem">(${p.year})</span></h4>
+          ${paperLink}
+        </div>
         <div class="detail-badges" style="margin-top:8px">
           <span class="mini-badge ${p.type}">${ns.pick(p.typeLabel)}</span>
           <span class="mini-badge">${ns.pick(p.subtitle)}</span>
@@ -182,8 +168,16 @@ window.RSITutorial = window.RSITutorial || {};
     const grid = document.getElementById("directions-grid");
     if (!grid || !ns.DIRECTIONS) return;
 
-    grid.innerHTML = ns.DIRECTIONS.map(
-      (d) => `
+    grid.innerHTML = ns.DIRECTIONS.map((d) => {
+      const worksHtml = Array.isArray(d.works)
+        ? d.works
+            .map(
+              (w) =>
+                `<a class="dir-work-chip" href="${w.url}" target="_blank" rel="noopener noreferrer">${w.label} ↗</a>`
+            )
+            .join("")
+        : `<span class="direction-works">${d.works}</span>`;
+      return `
       <article class="direction-card">
         <div class="direction-head">
           <span class="dot ${d.dot}"></span>
@@ -192,37 +186,73 @@ window.RSITutorial = window.RSITutorial || {};
         </div>
         <ul class="direction-meta">
           <li><strong>${ns.t("dirLblQ")}</strong>${ns.pick(d.question)}</li>
-          <li><strong>${ns.t("dirLblWorks")}</strong><span class="direction-works">${d.works}</span></li>
+          <li><strong>${ns.t("dirLblWorks")}</strong><div class="dir-works-wrap">${worksHtml}</div></li>
           <li><strong>${ns.t("dirLblOpen")}</strong>${ns.pick(d.open)}</li>
         </ul>
       </article>
-    `
-    ).join("");
+    `;
+    }).join("");
   }
 
   function renderTimeline() {
     const listEl = document.getElementById("timeline-list");
+    const countEl = document.getElementById("timeline-count");
     if (!listEl || !ns.TIMELINE) return;
 
     const items =
       activeTimelineCat === "all"
         ? ns.TIMELINE
-        : ns.TIMELINE.filter((x) => x.category === activeTimelineCat);
+        : activeTimelineCat === "key"
+          ? ns.TIMELINE.filter((x) => x.tier === "milestone" || x.tier === "impact")
+          : ns.TIMELINE.filter((x) => x.category === activeTimelineCat);
+
+    if (countEl) countEl.textContent = ns.t("tlCount", items.length);
 
     listEl.innerHTML = items
-      .map(
-        (item) => `
-      <article class="timeline-card">
+      .map((item) => {
+        const links = item.links || [];
+        const titleText = ns.pick(item.title);
+        const titleHtml =
+          links.length === 1
+            ? `<a class="timeline-title-link" href="${links[0].url}" target="_blank" rel="noopener noreferrer">${titleText}</a>`
+            : titleText;
+        const tierBadge =
+          item.tier === "milestone"
+            ? `<span class="tier-badge milestone">${ns.t("tierMilestone")}</span>`
+            : item.tier === "impact"
+              ? `<span class="tier-badge impact">${ns.t("tierImpact")}</span>`
+              : "";
+        const cardCls =
+          item.tier === "milestone"
+            ? "timeline-card is-milestone"
+            : item.tier === "impact"
+              ? "timeline-card is-impact"
+              : "timeline-card";
+        const linksHtml = links.length
+          ? `<div class="timeline-links">${links
+              .map(
+                (lk) =>
+                  `<a class="paper-link-pill" href="${lk.url}" target="_blank" rel="noopener noreferrer">${ns.pick(lk.label)} ↗</a>`
+              )
+              .join("")}</div>`
+          : "";
+
+        return `
+      <article class="${cardCls}">
         <div class="timeline-top">
-          <span class="timeline-year">${item.year}</span>
+          <div class="timeline-top-left">
+            <span class="timeline-year">${item.year}</span>
+            ${tierBadge}
+          </div>
           <span class="timeline-cat">${ns.pick(item.catLabel)}</span>
         </div>
-        <h4>${ns.pick(item.title)}</h4>
+        <h4>${titleHtml}</h4>
         <div class="timeline-authors">${item.authors}</div>
         <p class="timeline-desc">${ns.pick(item.desc)}</p>
+        ${linksHtml}
       </article>
-    `
-      )
+    `;
+      })
       .join("");
   }
 
@@ -265,7 +295,6 @@ window.RSITutorial = window.RSITutorial || {};
     });
 
     updateThemeButton();
-    updateProgressUI();
     renderParadigmExplorer();
     renderDirections();
     renderTimeline();
@@ -290,31 +319,9 @@ window.RSITutorial = window.RSITutorial || {};
       });
     });
 
-    const themeBtn = document.getElementById("theme-toggle");
-    if (themeBtn) {
-      themeBtn.addEventListener("click", () => {
-        applyTheme(state.theme === "dark" ? "light" : "dark");
-      });
-    }
-
-    const resetAllBtn = document.getElementById("reset-progress");
-    if (resetAllBtn) {
-      resetAllBtn.addEventListener("click", () => {
-        state.completed = [];
-        saveState(state);
-        updateProgressUI();
-      });
-    }
-
-    document.querySelectorAll(".done-toggle-btn[data-mod]").forEach((btn) => {
+    document.querySelectorAll("[data-theme-toggle]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const id = btn.getAttribute("data-mod");
-        const set = new Set(state.completed || []);
-        if (set.has(id)) set.delete(id);
-        else set.add(id);
-        state.completed = Array.from(set);
-        saveState(state);
-        updateProgressUI();
+        applyTheme(state.theme === "dark" ? "light" : "dark");
       });
     });
 
@@ -373,5 +380,10 @@ window.RSITutorial = window.RSITutorial || {};
     if (typeof ns.initVerifierSim === "function") ns.initVerifierSim();
     if (typeof ns.initArchiveSim === "function") ns.initArchiveSim();
     if (typeof ns.initCollapseSim === "function") ns.initCollapseSim();
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => {
+        if (typeof ns.redrawAllSims === "function") ns.redrawAllSims();
+      });
+    }
   });
 })(window.RSITutorial);

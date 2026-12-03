@@ -3,7 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Recursive Self-Improvement (RSI) 交互式学习指南</title>
+  <title>Recursive Self-Improvement (RSI)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400;1,700&family=Noto+Sans+SC:wght@400;500;700&display=swap" />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
@@ -12,12 +15,13 @@
   </div>
 
   <header class="mobile-topbar">
-    <div style="font-weight:700;font-size:0.95rem" data-i18n="mobileTitle">RSI 交互式学习指南</div>
+    <div style="font-weight:700;font-size:0.98rem;letter-spacing:0.04em">RSI</div>
     <div class="mobile-actions">
       <div class="lang-switch" role="group" aria-label="Language switch">
-        <button type="button" class="lang-btn active" data-lang-switch="zh" aria-pressed="true">中文</button>
+        <button type="button" class="lang-btn active" data-lang-switch="zh" aria-pressed="true">中</button>
         <button type="button" class="lang-btn" data-lang-switch="en" aria-pressed="false">EN</button>
       </div>
+      <button type="button" class="theme-square-btn" data-theme-toggle aria-label="Toggle theme"></button>
       <button type="button" class="btn" id="mobile-menu-btn" data-i18n="mobileMenu">☰ 目录</button>
     </div>
   </header>
@@ -26,123 +30,73 @@
     <!-- Left Navigation Sidebar -->
     <aside class="sidebar" id="sidebar" aria-label="Navigation">
       <div class="brand">
-        <div class="brand-mark">RSI</div>
-        <div>
-          <div class="brand-title" data-i18n="brandTitle">RSI 交互式教程</div>
-          <div class="brand-sub" data-i18n="brandSub">研究方向与核心范式导览</div>
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="32" height="32" fill="none">
+            <rect x="1.75" y="1.75" width="32.5" height="32.5" rx="8" stroke="var(--border-strong)" stroke-width="1.2" />
+            <path d="M 18 7.5 A 10.5 10.5 0 1 1 7.5 18 L 12.2 18 A 5.8 5.8 0 1 1 18 23.8 L 18 20.6" stroke="var(--ink)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="18" cy="18" r="2.3" fill="var(--brand-accent)" />
+          </svg>
         </div>
-      </div>
-
-      <div class="progress-card">
-        <div class="progress-header">
-          <span data-i18n="progressTitle">浏览进度</span>
-          <span id="progress-pct">0%</span>
-        </div>
-        <div class="progress-track">
-          <div class="progress-bar" id="progress-bar"></div>
-        </div>
-        <div class="progress-meta">
-          <span id="progress-modules">已浏览 0/6 模块</span>
-          <span id="progress-hint">按需探索，无考核压力</span>
-        </div>
+        <div class="brand-title">RSI</div>
       </div>
 
       <nav>
-        <div class="nav-section-label" data-i18n="navSection">核心学习模块</div>
         <ul class="nav-list">
           <li>
             <a class="nav-link active" href="#mod-1" data-mod="mod-1">
               <span class="nav-num">01</span>
               <span data-i18n="nav1">迭代优化 vs. 递归自改进</span>
-              <span class="nav-check">✓</span>
             </a>
           </li>
           <li>
             <a class="nav-link" href="#mod-2" data-mod="mod-2">
               <span class="nav-num">02</span>
               <span data-i18n="nav2">全景分类与闭环图谱</span>
-              <span class="nav-check">✓</span>
             </a>
           </li>
           <li>
             <a class="nav-link" href="#mod-3" data-mod="mod-3">
               <span class="nav-num">03</span>
               <span data-i18n="nav3">验证瓶颈与 Goodhart 漂移</span>
-              <span class="nav-check">✓</span>
             </a>
           </li>
           <li>
             <a class="nav-link" href="#mod-4" data-mod="mod-4">
               <span class="nav-num">04</span>
               <span data-i18n="nav4">从 Gödel Machine 到 DGM</span>
-              <span class="nav-check">✓</span>
             </a>
           </li>
           <li>
             <a class="nav-link" href="#mod-5" data-mod="mod-5">
               <span class="nav-num">05</span>
               <span data-i18n="nav5">模型坍塌与数据回环</span>
-              <span class="nav-check">✓</span>
             </a>
           </li>
           <li>
             <a class="nav-link" href="#mod-6" data-mod="mod-6">
               <span class="nav-num">06</span>
               <span data-i18n="nav6">研究方向与相关工作</span>
-              <span class="nav-check">✓</span>
             </a>
           </li>
         </ul>
       </nav>
 
-      <div class="sidebar-lang-row">
-        <span class="sidebar-lang-label">Language / 语言</span>
+      <div class="sidebar-controls">
         <div class="lang-switch" role="group" aria-label="Language switch">
-          <button type="button" class="lang-btn active" data-lang-switch="zh" aria-pressed="true">中文</button>
+          <button type="button" class="lang-btn active" data-lang-switch="zh" aria-pressed="true">中</button>
           <button type="button" class="lang-btn" data-lang-switch="en" aria-pressed="false">EN</button>
         </div>
-      </div>
-
-      <div class="sidebar-footer">
-        <button type="button" class="icon-btn" id="theme-toggle">☾ 深色</button>
-        <button type="button" class="icon-btn" id="reset-progress" data-i18n="resetProgress">↺ 重置</button>
+        <button type="button" class="theme-square-btn" id="theme-toggle" data-theme-toggle aria-label="Toggle theme"></button>
       </div>
     </aside>
 
     <!-- Main Content -->
     <main class="main-content">
       <section class="hero">
-        <div class="hero-top-row">
-          <div class="hero-eyebrow" data-i18n="heroEyebrow">INTERACTIVE RESEARCH GUIDE · ZERO DEPENDENCY</div>
-          <div class="lang-switch" role="group" aria-label="Language switch">
-            <button type="button" class="lang-btn active" data-lang-switch="zh" aria-pressed="true">中文版</button>
-            <button type="button" class="lang-btn" data-lang-switch="en" aria-pressed="false">English</button>
-          </div>
-        </div>
-
-        <h1 data-i18n="heroTitle">Recursive Self-Improvement (RSI) 交互式学习指南</h1>
+        <h1 data-i18n="heroTitle">Recursive Self-Improvement (RSI)</h1>
         <p class="hero-lead" data-i18n="heroLead">
-          面向希望快速建立 RSI 领域全局认知的学习者与研究者。本指南系统梳理递归自我改进的核心理论、主流技术路线、关键代表工作与现实瓶颈，并通过 5 个可调参的实时模拟器帮助你直观理解这一方向的底层动力学。
+          Recursive Self-Improvement (RSI) 研究人工智能系统如何修改自身的策略、算法或源代码，使「产生下一次改进的能力」随系统自身同步增强。
         </p>
-
-        <div class="hero-stats">
-          <div class="stat-chip">
-            <strong data-i18n="stat1Num">6 大专题</strong>
-            <span data-i18n="stat1Sub">从第一性原理到 2026 前沿</span>
-          </div>
-          <div class="stat-chip">
-            <strong data-i18n="stat2Num">5 个模拟器</strong>
-            <span data-i18n="stat2Sub">调参直觉理解核心机制</span>
-          </div>
-          <div class="stat-chip">
-            <strong data-i18n="stat3Num">5 条主线</strong>
-            <span data-i18n="stat3Sub">系统串联代表论文与工作</span>
-          </div>
-          <div class="stat-chip">
-            <strong data-i18n="stat4Num">中英双语</strong>
-            <span data-i18n="stat4Sub">一键切换阅读与对照术语</span>
-          </div>
-        </div>
       </section>
 
       <!-- =================================================================== -->
@@ -293,10 +247,6 @@
         <div class="insight-box" data-i18n-html="m1Insight">
           <strong>动手观察：</strong>试着把 <strong>α</strong> 缓慢拖过 <strong>β</strong>。当 α &lt; β 时，即便系统在做递归自改进，增长率 ΔC/C 依然随时间下降（现实中大多数工程化 RSI 处于这一「受限增长」区间）。只有当 α 显著超过 β 且验证保真度 γ 足够高时，才会出现加速起飞。再把 γ 降到 45% 以下，你会看到高 α 反而加速了系统的崩溃。
         </div>
-
-        <div class="module-done-row">
-          <button type="button" class="done-toggle-btn" data-mod="mod-1">○ 标记本模块已浏览</button>
-        </div>
       </section>
 
       <!-- =================================================================== -->
@@ -333,7 +283,6 @@
               <span class="sim-badge">SIM 02</span>
               <h3 class="sim-title" data-i18n="sim2Title">6 大经典与前沿 RSI 范式闭环透视</h3>
             </div>
-            <span style="font-size:0.78rem;color:var(--ink-muted)" data-i18n="sim2Sub">点击下方卡片，观察哪些模块被改写、哪条反馈回路真正闭合</span>
           </div>
 
           <div class="sim-body">
@@ -341,80 +290,76 @@
 
             <div class="paradigm-stage">
               <div class="loop-svg-wrap">
-                <svg viewBox="0 0 540 280" role="img" aria-label="RSI Loop Topology">
+                <svg viewBox="0 0 600 316" role="img" aria-label="RSI Loop Topology">
                   <defs>
-                    <marker id="arr-primary" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <marker id="arr-primary" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
                       <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="var(--primary)" />
                     </marker>
-                    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
                       <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="var(--teal)" />
                     </marker>
-                    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
                       <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="var(--amber)" />
                     </marker>
-                    <marker id="arr-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <marker id="arr-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
                       <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="var(--violet)" />
                     </marker>
                   </defs>
 
-                  <path id="edge-gen" d="M 184 64 L 340 64" fill="none" stroke="var(--primary)" stroke-width="2.2" marker-end="url(#arr-primary)" />
-                  <text x="262" y="54" text-anchor="middle" font-size="11" fill="var(--canvas-text)" data-i18n="svgGen">生成候选修改 / 轨迹</text>
+                  <path id="edge-gen" d="M 246 65 L 378 65" fill="none" stroke="var(--primary)" stroke-width="2.4" marker-end="url(#arr-primary)" />
+                  <text x="315" y="49" text-anchor="middle" font-size="13" font-weight="500" fill="var(--canvas-text)" data-i18n="svgGen">生成候选修改 / 轨迹</text>
 
-                  <path id="edge-eval" d="M 408 98 L 408 168" fill="none" stroke="var(--teal)" stroke-width="2.2" marker-end="url(#arr-teal)" />
-                  <text x="398" y="137" text-anchor="end" font-size="11" fill="var(--canvas-text)" data-i18n="svgEval">评测 / 执行</text>
+                  <path id="edge-eval" d="M 442 102 L 442 204" fill="none" stroke="var(--teal)" stroke-width="2.4" marker-end="url(#arr-teal)" />
+                  <text x="432" y="160" text-anchor="end" font-size="13" font-weight="500" fill="var(--canvas-text)" data-i18n="svgEval">评测 / 执行</text>
 
-                  <path id="edge-local" d="M 454 174 L 454 102" fill="none" stroke="var(--amber)" stroke-width="2.2" stroke-dasharray="4 3" marker-end="url(#arr-amber)" />
-                  <text x="462" y="137" text-anchor="start" font-size="10.5" fill="var(--amber)" data-i18n="svgLocal">局部反思</text>
+                  <path id="edge-local" d="M 498 210 L 498 108" fill="none" stroke="var(--amber)" stroke-width="2.4" stroke-dasharray="4 3" marker-end="url(#arr-amber)" />
+                  <text x="508" y="160" text-anchor="start" font-size="12.5" font-weight="500" fill="var(--amber)" data-i18n="svgLocal">局部反思</text>
 
-                  <path id="edge-artifact" d="M 346 204 L 222 204" fill="none" stroke="var(--amber)" stroke-width="2.2" marker-end="url(#arr-amber)" />
-                  <text x="284" y="222" text-anchor="middle" font-size="11" fill="var(--canvas-text)" data-i18n="svgArchive">筛选入库 / 记录轨迹</text>
+                  <path id="edge-artifact" d="M 384 247 L 252 247" fill="none" stroke="var(--amber)" stroke-width="2.4" marker-end="url(#arr-amber)" />
+                  <text x="315" y="272" text-anchor="middle" font-size="13" font-weight="500" fill="var(--canvas-text)" data-i18n="svgArchive">筛选入库 / 记录轨迹</text>
 
-                  <path id="edge-weights" d="M 152 174 L 152 102" fill="none" stroke="var(--primary)" stroke-width="2.2" stroke-dasharray="5 3" marker-end="url(#arr-primary)" />
-                  <text x="160" y="142" text-anchor="start" font-size="11" fill="var(--primary)" data-i18n="svgWeights">微调 / RL 更新权重</text>
+                  <path id="edge-weights" d="M 192 210 L 192 108" fill="none" stroke="var(--primary)" stroke-width="2.4" stroke-dasharray="5 3" marker-end="url(#arr-primary)" />
+                  <text x="202" y="160" text-anchor="start" font-size="12.5" font-weight="500" fill="var(--primary)" data-i18n="svgWeights">微调 / RL 更新权重</text>
 
-                  <path id="edge-meta" d="M 68 174 C 46 144, 46 116, 68 98" fill="none" stroke="var(--violet)" stroke-width="3" marker-end="url(#arr-violet)" />
-                  <text x="10" y="140" text-anchor="start" font-size="10.5" font-weight="700" fill="var(--violet)" data-i18n="svgMeta">自指改写</text>
+                  <path id="edge-meta" d="M 108 210 C 86 174, 86 138, 108 108" fill="none" stroke="var(--violet)" stroke-width="3" marker-end="url(#arr-violet)" />
+                  <text x="8" y="160" text-anchor="start" font-size="12.5" font-weight="700" fill="var(--violet)" data-i18n="svgMeta">自指改写</text>
 
                   <g id="node-proposer">
-                    <rect x="26" y="34" width="156" height="62" rx="11" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.8" />
-                    <text x="104" y="59" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">Proposer / Improver</text>
-                    <text x="104" y="79" text-anchor="middle" font-size="10.5" fill="var(--canvas-text)" data-i18n="svgNodeProposerSub">模型或代码改进器</text>
-                    <circle class="mod-badge" cx="171" cy="45" r="5" fill="var(--violet)" opacity="0" />
+                    <rect x="54" y="28" width="192" height="74" rx="12" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.8" />
+                    <text x="150" y="59" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">Proposer / Improver</text>
+                    <text x="150" y="83" text-anchor="middle" font-size="12.5" fill="var(--canvas-text)" data-i18n="svgNodeProposerSub">模型或代码改进器</text>
+                    <circle class="mod-badge" cx="234" cy="40" r="5.5" fill="var(--violet)" opacity="0" />
                   </g>
 
                   <g id="node-artifact">
-                    <rect x="346" y="34" width="168" height="62" rx="11" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.8" />
-                    <text x="430" y="59" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">Target Artifact</text>
-                    <text x="430" y="79" text-anchor="middle" font-size="10.5" fill="var(--canvas-text)" data-i18n="svgNodeArtifactSub">输出 / Agent 代码 / 算法</text>
-                    <circle class="mod-badge" cx="503" cy="45" r="5" fill="var(--primary)" opacity="0" />
+                    <rect x="384" y="28" width="192" height="74" rx="12" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.8" />
+                    <text x="480" y="59" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">Target Artifact</text>
+                    <text x="480" y="83" text-anchor="middle" font-size="12.5" fill="var(--canvas-text)" data-i18n="svgNodeArtifactSub">输出 / Agent 代码 / 算法</text>
+                    <circle class="mod-badge" cx="564" cy="40" r="5.5" fill="var(--primary)" opacity="0" />
                   </g>
 
                   <g id="node-verifier">
-                    <rect x="346" y="174" width="168" height="62" rx="11" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.8" />
-                    <text x="430" y="199" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">Sandbox &amp; Verifier</text>
-                    <text x="430" y="219" text-anchor="middle" font-size="10.5" fill="var(--canvas-text)" data-i18n="svgNodeVerifierSub">单测 / 基准 / 奖励模型</text>
-                    <circle class="mod-badge" cx="503" cy="185" r="5" fill="var(--teal)" opacity="0" />
+                    <rect x="384" y="210" width="192" height="74" rx="12" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.8" />
+                    <text x="480" y="241" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">Sandbox &amp; Verifier</text>
+                    <text x="480" y="265" text-anchor="middle" font-size="12.5" fill="var(--canvas-text)" data-i18n="svgNodeVerifierSub">单测 / 基准 / 奖励模型</text>
+                    <circle class="mod-badge" cx="564" cy="222" r="5.5" fill="var(--teal)" opacity="0" />
                   </g>
 
                   <g id="node-archive">
-                    <rect x="26" y="174" width="190" height="62" rx="11" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.8" />
-                    <text x="121" y="199" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">Archive / Updater</text>
-                    <text x="121" y="219" text-anchor="middle" font-size="10.5" fill="var(--canvas-text)" data-i18n="svgNodeArchiveSub">进化档案库 / 参数更新器</text>
-                    <circle class="mod-badge" cx="205" cy="185" r="5" fill="var(--amber)" opacity="0" />
+                    <rect x="54" y="210" width="192" height="74" rx="12" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.8" />
+                    <text x="150" y="241" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">Archive / Updater</text>
+                    <text x="150" y="265" text-anchor="middle" font-size="12.5" fill="var(--canvas-text)" data-i18n="svgNodeArchiveSub">进化档案库 / 参数更新器</text>
+                    <circle class="mod-badge" cx="234" cy="222" r="5.5" fill="var(--amber)" opacity="0" />
                   </g>
 
                   <g id="node-updater" opacity="0"></g>
                 </svg>
-                <div id="loop-caption" style="font-size:0.8rem;color:var(--ink-secondary);margin-top:10px;text-align:center"></div>
+                <div id="loop-caption" style="font-size:0.88rem;color:var(--ink-secondary);margin-top:12px;text-align:center"></div>
               </div>
 
               <div class="paradigm-detail" id="paradigm-detail"></div>
             </div>
           </div>
-        </div>
-
-        <div class="module-done-row">
-          <button type="button" class="done-toggle-btn" data-mod="mod-2">○ 标记本模块已浏览</button>
         </div>
       </section>
 
@@ -544,10 +489,6 @@
         <div class="warning-box" data-i18n-html="m3Warning">
           <strong>反直觉发现：</strong>先选中「L3 无锚定 LLM 自评」，再把采样数 <strong>K</strong> 从 4 逐步拉大到 64。你会看到虽然代理分数一路高歌猛进，但真实能力曲线反而掉头向下。随后切换到「L1 代码单测」再拉大 K，真实能力才会随着搜索预算稳健上升。这正是为什么高质量外部验证器是 RSI 的生命线。
         </div>
-
-        <div class="module-done-row">
-          <button type="button" class="done-toggle-btn" data-mod="mod-3">○ 标记本模块已浏览</button>
-        </div>
       </section>
 
       <!-- =================================================================== -->
@@ -669,10 +610,6 @@
 
         <div class="insight-box" data-i18n-html="m4Insight">
           <strong>对比实验：</strong>切换「贪心爬山」并点击「连续进化 25 代」，你会看到所有尝试都被死锁在左上方 67% 的局部陷阱里。随后切回「DGM 开放档案库」再点击进化，观察它如何借助中间低矮桥段的踩脚石分叉，最终跃迁到右下方 98% 的全局高峰。
-        </div>
-
-        <div class="module-done-row">
-          <button type="button" class="done-toggle-btn" data-mod="mod-4">○ 标记本模块已浏览</button>
         </div>
       </section>
 
@@ -808,10 +745,6 @@
         <div class="insight-box" data-i18n-html="m5Insight">
           <strong>动手观察：</strong>在默认「纯合成快速坍塌」下，左右两个紫色阴影长尾峰在不到 10 代内几乎被彻底抹平，全部概率坍缩进中间的单一尖峰。点击「保留 25% 真实锚点」或「外部验证过滤闭环」，立刻能观察到长尾与方差如何重新稳定下来。
         </div>
-
-        <div class="module-done-row">
-          <button type="button" class="done-toggle-btn" data-mod="mod-5">○ 标记本模块已浏览</button>
-        </div>
       </section>
 
       <!-- =================================================================== -->
@@ -826,31 +759,28 @@
           截至 2026 年，RSI 已经从早期理论构想分化出五条清晰的研究主线。下面的方向地图与里程碑文献库帮助你快速串联各派代表工作、定位核心问题与尚未解决的开放瓶颈。
         </p>
 
-        <h3 style="margin:24px 0 6px;font-size:1.05rem" data-i18n="m6DirHeading">五大核心研究方向与代表工作</h3>
-        <p style="margin:0 0 12px;font-size:0.88rem;color:var(--ink-secondary)" data-i18n="m6DirSub">
-          按研究切入点梳理当前 RSI 领域的核心问题、代表论文与开放挑战。
-        </p>
+        <h3 style="margin:24px 0 12px;font-size:1.05rem" data-i18n="m6DirHeading">五大核心研究方向与代表工作</h3>
         <div class="direction-grid" id="directions-grid"></div>
 
-        <h3 style="margin:30px 0 12px;font-size:1.05rem" data-i18n="m6TlHeading">RSI 领域关键里程碑与文献时间轴 (1965–2026)</h3>
-        <div class="timeline-filters">
-          <button type="button" class="preset-btn active" data-tl-filter="all" data-i18n="tlAll">全部里程碑</button>
-          <button type="button" class="preset-btn" data-tl-filter="theory" data-i18n="tlTheory">理论奠基</button>
-          <button type="button" class="preset-btn" data-tl-filter="selfplay" data-i18n="tlSelfplay">自博弈与权重</button>
-          <button type="button" class="preset-btn" data-tl-filter="evolution" data-i18n="tlEvolution">进化与脚手架</button>
-          <button type="button" class="preset-btn" data-tl-filter="limits" data-i18n="tlLimits">边界与评测</button>
+        <h3 style="margin:30px 0 12px;font-size:1.05rem" data-i18n="m6TlHeading">RSI 领域文献库与关键里程碑 (1965–2026)</h3>
+        <div class="timeline-toolbar">
+          <div class="timeline-filters">
+            <button type="button" class="preset-btn active" data-tl-filter="all" data-i18n="tlAll">全部文献</button>
+            <button type="button" class="preset-btn" data-tl-filter="key" data-i18n="tlKey">★ 仅看里程碑与重大工作</button>
+            <button type="button" class="preset-btn" data-tl-filter="theory" data-i18n="tlTheory">理论奠基</button>
+            <button type="button" class="preset-btn" data-tl-filter="selfplay" data-i18n="tlSelfplay">自博弈与权重</button>
+            <button type="button" class="preset-btn" data-tl-filter="evolution" data-i18n="tlEvolution">进化与脚手架</button>
+            <button type="button" class="preset-btn" data-tl-filter="limits" data-i18n="tlLimits">边界与评测</button>
+            <button type="button" class="preset-btn" data-tl-filter="survey" data-i18n="tlSurvey">领域综述</button>
+          </div>
+          <div class="timeline-legend">
+            <span class="tier-legend-item"><span class="tier-badge milestone" data-i18n="tierMilestone">★ 关键里程碑</span><span data-i18n="tlLegendMilestone">改变领域范式的转折点工作</span></span>
+            <span class="tier-legend-item"><span class="tier-badge impact" data-i18n="tierImpact">◆ 重大影响力</span><span data-i18n="tlLegendImpact">开创子方向或广泛引用的核心工作</span></span>
+            <span class="timeline-count" id="timeline-count"></span>
+          </div>
         </div>
         <div class="timeline-list" id="timeline-list"></div>
-
-        <div class="module-done-row">
-          <button type="button" class="done-toggle-btn" data-mod="mod-6">○ 标记本模块已浏览</button>
-        </div>
       </section>
-
-      <footer class="site-footer">
-        <span data-i18n="footerLeft">RSI-Tutorial · 纯前端零依赖交互式领域导览</span>
-        <span data-i18n="footerRight">专注快速理解 RSI 核心方向、机制与代表工作</span>
-      </footer>
     </main>
   </div>
 
