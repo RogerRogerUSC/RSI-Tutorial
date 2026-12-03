@@ -282,14 +282,6 @@ body {
   opacity: 1;
 }
 
-.sidebar-footer {
-  margin-top: auto;
-  padding-top: 16px;
-  border-top: 1px solid var(--border);
-  display: flex;
-  gap: 8px;
-}
-
 .icon-btn {
   flex: 1;
   display: inline-flex;
@@ -324,6 +316,83 @@ body {
   padding: 12px 16px;
   align-items: center;
   justify-content: space-between;
+  gap: 10px;
+}
+
+.mobile-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Bilingual Switch Pill */
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: 99px;
+  padding: 2px;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.lang-btn {
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 99px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.lang-btn:hover {
+  color: var(--ink);
+}
+
+.lang-btn.active {
+  background: var(--primary);
+  color: #ffffff;
+  box-shadow: 0 1px 4px rgba(37, 99, 235, 0.25);
+}
+
+.hero-top-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.hero-top-row .hero-eyebrow {
+  margin-bottom: 0;
+}
+
+.sidebar-lang-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  margin-top: auto;
+}
+
+.sidebar-lang-label {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.sidebar-footer {
+  padding-top: 10px;
+  display: flex;
+  gap: 8px;
 }
 
 /* Main Content */
@@ -1094,95 +1163,64 @@ input[type="range"]::-webkit-slider-thumb:hover {
   color: var(--ink-secondary);
 }
 
-/* Quiz Section */
-.quiz-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  margin-top: 20px;
+/* Research Directions Grid (Module 6) */
+.direction-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 14px 0 34px;
 }
 
-.quiz-card {
+.direction-card {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  padding: 20px 22px;
+  padding: 18px 20px;
   box-shadow: var(--shadow-sm);
-}
-
-.quiz-q {
-  font-weight: 700;
-  font-size: 0.95rem;
-  margin: 0 0 12px;
-}
-
-.quiz-options {
   display: flex;
   flex-direction: column;
+  gap: 9px;
+}
+
+.direction-head {
+  display: flex;
+  align-items: center;
   gap: 8px;
 }
 
-.quiz-opt {
-  text-align: left;
-  padding: 10px 14px;
-  border-radius: 9px;
-  border: 1px solid var(--border);
-  background: var(--bg-subtle);
-  color: var(--ink);
-  font-size: 0.87rem;
-  cursor: pointer;
-  transition: all 0.15s ease;
+.direction-tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  margin-left: auto;
 }
 
-.quiz-opt:hover:not(:disabled) {
-  border-color: var(--primary);
-  background: var(--primary-soft);
-}
-
-.quiz-opt.correct {
-  background: var(--teal-soft);
-  border-color: var(--teal);
-  color: var(--ink);
-  font-weight: 600;
-}
-
-.quiz-opt.wrong {
-  background: var(--crimson-soft);
-  border-color: var(--crimson);
+.direction-card h4 {
+  margin: 0;
+  font-size: 0.98rem;
   color: var(--ink);
 }
 
-.quiz-feedback {
-  margin-top: 12px;
-  padding: 12px 14px;
-  border-radius: 8px;
-  font-size: 0.85rem;
-  display: none;
-}
-
-.quiz-feedback.show {
-  display: block;
-}
-
-.quiz-feedback.ok {
-  background: var(--teal-soft);
-  border: 1px solid rgba(13, 148, 136, 0.3);
-}
-
-.quiz-feedback.err {
-  background: var(--crimson-soft);
-  border: 1px solid rgba(220, 38, 38, 0.3);
-}
-
-.quiz-score-bar {
+.direction-meta {
+  margin: 0;
+  padding: 0;
+  list-style: none;
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  padding: 14px 18px;
-  margin-top: 16px;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.85rem;
+  color: var(--ink-secondary);
+}
+
+.direction-meta strong {
+  color: var(--ink);
+}
+
+.direction-works {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--primary);
 }
 
 /* Section completion footer */
@@ -1265,6 +1303,7 @@ input[type="range"]::-webkit-slider-thumb:hover {
   .concept-grid,
   .concept-grid.cols-3,
   .paradigm-stage,
+  .direction-grid,
   .timeline-list {
     grid-template-columns: 1fr;
   }

@@ -3,6 +3,8 @@ window.RSITutorial = window.RSITutorial || {};
 (function (ns) {
   "use strict";
 
+  const tr = (key, ...args) => (typeof ns.t === "function" ? ns.t(key, ...args) : key);
+
   // Seeded PRNG (Mulberry32) + Box-Muller Gaussian for reproducible, authentic simulations
   function createRNG(seed) {
     let a = seed >>> 0;
@@ -215,24 +217,24 @@ window.RSITutorial = window.RSITutorial || {};
       const rMid = sim.rate[Math.max(1, Math.floor(visibleStep / 2))];
 
       if (sim.gamma < 0.5) {
-        return { label: "噪声退化 (Verification Collapse)", cls: "crimson" };
+        return { label: tr("s1RegCollapse"), cls: "crimson" };
       }
       if (Math.abs(sim.gamma - 0.5) < 0.02) {
-        return { label: "信号归零 (Stagnation)", cls: "amber" };
+        return { label: tr("s1RegStag"), cls: "amber" };
       }
       if (sim.cappedAt !== null && sim.cappedAt <= visibleStep) {
-        return { label: "超指数起飞 (Runaway Takeoff)", cls: "violet" };
+        return { label: tr("s1RegRunaway"), cls: "violet" };
       }
       if (sim.alpha > sim.beta + 0.15 && rEnd > rMid * 1.05 && last > sim.c0 * 3) {
-        return { label: "加速递归起飞 (Super-Linear RSI)", cls: "violet" };
+        return { label: tr("s1RegSuper"), cls: "violet" };
       }
       if (sim.alpha < 0.08) {
-        return { label: "纯迭代收敛 (Diminishing Returns)", cls: "amber" };
+        return { label: tr("s1RegIter"), cls: "amber" };
       }
       if (last > prev * 1.03) {
-        return { label: "受限递归增长 (Bounded RSI)", cls: "teal" };
+        return { label: tr("s1RegBounded"), cls: "teal" };
       }
-      return { label: "阻力主导饱和 (Friction-Bounded)", cls: "primary" };
+      return { label: tr("s1RegFric"), cls: "primary" };
     }
 
     function render() {
@@ -274,7 +276,7 @@ window.RSITutorial = window.RSITutorial || {};
           frac: f,
           label: (f * maxY).toFixed(maxY >= 15 ? 0 : 1)
         }));
-        drawAxes(ctx, pad, w, h, xTicks, yTicks, "世代 t (Generation)", "能力值 C(t)", C);
+        drawAxes(ctx, pad, w, h, xTicks, yTicks, tr("s1XAxis"), tr("s1YAxis1"), C);
 
         const toX = (t) => pad.l + (t / STEPS) * plotW;
         const toY = (v) => pad.t + plotH * (1 - Math.min(maxY, Math.max(0, v)) / maxY);
@@ -366,7 +368,7 @@ window.RSITutorial = window.RSITutorial || {};
           const val = minR + f * (maxR - minR);
           return { frac: f, label: val.toFixed(0) + "%" };
         });
-        drawAxes(ctx, pad, w, h, xTicks, yTicks, "世代 t (Generation)", "相对增速 ΔC/C", C);
+        drawAxes(ctx, pad, w, h, xTicks, yTicks, tr("s1XAxis"), tr("s1YAxis2"), C);
 
         const toX = (t) => pad.l + (t / STEPS) * plotW;
         const toY = (v) => pad.t + plotH * (1 - (Math.min(maxR, Math.max(minR, v)) - minR) / (maxR - minR));
@@ -409,7 +411,7 @@ window.RSITutorial = window.RSITutorial || {};
       if (timer) {
         clearInterval(timer);
         timer = null;
-        btnPlay.textContent = "▶ 播放演化";
+        btnPlay.textContent = tr("s1Play");
       }
     }
 
@@ -419,7 +421,7 @@ window.RSITutorial = window.RSITutorial || {};
         return;
       }
       if (visibleStep >= STEPS) visibleStep = 1;
-      btnPlay.textContent = "⏸ 暂停";
+      btnPlay.textContent = tr("s1Pause");
       timer = setInterval(() => {
         visibleStep++;
         render();
@@ -585,16 +587,16 @@ window.RSITutorial = window.RSITutorial || {};
       mHit.textContent = Math.round(res.positiveRate) + "%";
 
       if (finalTrue < 0 && gap > 4) {
-        elRegime.textContent = "严重 Goodhart 漂移 (Reward Hacking)";
+        elRegime.textContent = tr("s3RegHack");
         elRegime.className = "regime-pill crimson";
       } else if (gap > Math.max(3.5, finalTrue * 0.7)) {
-        elRegime.textContent = "评估剪刀差扩大 (Proxy Overfitting)";
+        elRegime.textContent = tr("s3RegOverfit");
         elRegime.className = "regime-pill amber";
       } else if (finalTrue > 4) {
-        elRegime.textContent = "强验证有效攀升 (Grounded Gains)";
+        elRegime.textContent = tr("s3RegGround");
         elRegime.className = "regime-pill teal";
       } else {
-        elRegime.textContent = "温和探索区间 (Moderate Signal)";
+        elRegime.textContent = tr("s3RegMod");
         elRegime.className = "regime-pill primary";
       }
 
@@ -619,7 +621,7 @@ window.RSITutorial = window.RSITutorial || {};
           frac: f,
           label: (-lim + f * 2 * lim).toFixed(1)
         }));
-        drawAxes(ctx, pad, w, h, ticks, ticks, "真实质量变化 ΔQ", "评估器代理分 ΔS", C);
+        drawAxes(ctx, pad, w, h, ticks, ticks, tr("s3XAxis1"), tr("s3YAxis1"), C);
 
         const toX = (v) => pad.l + ((v + lim) / (2 * lim)) * plotW;
         const toY = (v) => pad.t + plotH * (1 - (v + lim) / (2 * lim));
@@ -699,7 +701,7 @@ window.RSITutorial = window.RSITutorial || {};
           frac: f,
           label: (minY + f * (maxY - minY)).toFixed(0)
         }));
-        drawAxes(ctx, pad, w, h, xTicks, yTicks, "自改进轮次 (Rounds)", "累积增益", C);
+        drawAxes(ctx, pad, w, h, xTicks, yTicks, tr("s3XAxis2"), tr("s3YAxis2"), C);
 
         const toX = (t) => pad.l + (t / res.ROUNDS) * plotW;
         const toY = (v) => pad.t + plotH * (1 - (v - minY) / (maxY - minY));
@@ -857,7 +859,8 @@ window.RSITutorial = window.RSITutorial || {};
           score: fitness(startX, startY),
           children: 0,
           eff: 1.0,
-          note: "初始基线 Coding Agent v0 (手工基础工具集)",
+          noteKind: "root",
+          editIdx: 0,
           accepted: true
         }
       ];
@@ -933,12 +936,12 @@ window.RSITutorial = window.RSITutorial || {};
       if (accepted) {
         parent.children++;
         const id = nodes.length;
-        const editText =
+        const noteKind =
           nScore > parent.score + 0.02
-            ? CODE_EDITS[id % CODE_EDITS.length]
+            ? "edit"
             : nScore < parent.score - 0.04
-              ? "实验性架构分支（短期略降，作为跨峰踩脚石保留）"
-              : "微调工具调用提示与状态缓存策略";
+              ? "stepping"
+              : "tweak";
 
         const node = {
           id,
@@ -949,7 +952,8 @@ window.RSITutorial = window.RSITutorial || {};
           score: nScore,
           children: 0,
           eff: effBonus,
-          note: editText,
+          noteKind,
+          editIdx: id % CODE_EDITS.length,
           accepted: true
         };
         nodes.push(node);
@@ -957,13 +961,19 @@ window.RSITutorial = window.RSITutorial || {};
       }
     }
 
+    function formatNodeNote(n) {
+      if (n.noteKind === "root") return tr("s4RootNote");
+      if (n.noteKind === "stepping") return tr("s4StepNote");
+      if (n.noteKind === "tweak") return tr("s4TweakNote");
+      const edits = tr("s4CodeEdits");
+      return Array.isArray(edits) ? edits[n.editIdx % edits.length] : CODE_EDITS[n.editIdx % CODE_EDITS.length];
+    }
+
     function updateInspector() {
       const n = nodes.find((x) => x.id === selectedId) || nodes[nodes.length - 1];
       if (!n) return;
       const pText = n.parentId === null ? "Root" : "v" + n.parentId;
-      inspector.innerHTML =
-        `<div><strong>选中节点 <code>v${n.id}</code></strong> (父代: <code>${pText}</code>，第 ${n.gen} 代) · 基准得分 <strong>${(n.score * 100).toFixed(1)}</strong> · 自修改效能 <code>${n.eff.toFixed(2)}x</code></div>` +
-        `<div style="color:var(--ink-secondary)">源码改动记录：${n.note}</div>`;
+      inspector.innerHTML = tr("s4Inspector", n, pText, formatNodeNote(n));
     }
 
     function render() {
@@ -975,7 +985,7 @@ window.RSITutorial = window.RSITutorial || {};
       mBest.textContent = (bestNode.score * 100).toFixed(1) + "%";
       mArch.textContent = String(nodes.length);
       const escaped = bestNode.x > 0.62 && bestNode.score > 0.72;
-      mEsc.textContent = escaped ? "已跃迁至全局峰" : "仍在局部峰附近";
+      mEsc.textContent = escaped ? tr("s4Escaped") : tr("s4Trapped");
       mEsc.style.color = escaped ? "var(--teal)" : "var(--amber)";
 
       updateInspector();
@@ -1021,8 +1031,8 @@ window.RSITutorial = window.RSITutorial || {};
         ctx.font = "600 11px -apple-system, sans-serif";
         ctx.fillStyle = isDark ? "rgba(255,255,255,0.75)" : "rgba(22,25,34,0.72)";
         ctx.textAlign = "center";
-        ctx.fillText("局部最优陷阱 (67%)", toX(0.27), toY(0.66) - 12);
-        ctx.fillText("全局高峰 (98%)", toX(0.80), toY(0.28) - 12);
+        ctx.fillText(tr("s4LocalPeak"), toX(0.27), toY(0.66) - 12);
+        ctx.fillText(tr("s4GlobalPeak"), toX(0.80), toY(0.28) - 12);
 
         // Draw edges
         ctx.lineWidth = 1.6;
@@ -1387,16 +1397,16 @@ window.RSITutorial = window.RSITutorial || {};
       mKL.textContent = latest.kl.toFixed(2);
 
       if (latest.gen === 0) {
-        elRegime.textContent = "初始真实分布 (Baseline)";
+        elRegime.textContent = tr("s5RegBase");
         elRegime.className = "regime-pill primary";
       } else if (latest.tailPct < 25 || latest.kl > 0.9) {
-        elRegime.textContent = "严重模型坍塌 (Late Collapse)";
+        elRegime.textContent = tr("s5RegLate");
         elRegime.className = "regime-pill crimson";
       } else if (latest.tailPct < 65 || latest.kl > 0.3) {
-        elRegime.textContent = "早期长尾衰减 (Early Collapse)";
+        elRegime.textContent = tr("s5RegEarly");
         elRegime.className = "regime-pill amber";
       } else {
-        elRegime.textContent = "分布稳定锚定 (Distribution Preserved)";
+        elRegime.textContent = tr("s5RegGood");
         elRegime.className = "regime-pill teal";
       }
 
@@ -1424,7 +1434,7 @@ window.RSITutorial = window.RSITutorial || {};
           frac: f,
           label: (f * maxY).toFixed(2)
         }));
-        drawAxes(ctx, pad, w, h, xTicks, yTicks, "语义 / 风格特征空间 x", "概率密度 p(x)", C);
+        drawAxes(ctx, pad, w, h, xTicks, yTicks, tr("s5XAxis1"), tr("s5YAxis1"), C);
 
         const toX = (x) => pad.l + ((x - X_MIN) / (X_MAX - X_MIN)) * plotW;
         const toY = (v) => pad.t + plotH * (1 - Math.min(maxY, v) / maxY);
@@ -1516,7 +1526,7 @@ window.RSITutorial = window.RSITutorial || {};
           frac: f,
           label: Math.round(f * 120) + "%"
         }));
-        drawAxes(ctx, pad, w, h, xTicks, yTicks, "递归训练世代 g", "相对真值保留率", C);
+        drawAxes(ctx, pad, w, h, xTicks, yTicks, tr("s5XAxis2"), tr("s5YAxis2"), C);
 
         const toX = (g) => pad.l + (g / maxG) * plotW;
         const toY = (pct) => pad.t + plotH * (1 - Math.min(120, Math.max(0, pct)) / 120);
