@@ -290,7 +290,7 @@
 
             <div class="paradigm-stage">
               <div class="loop-svg-wrap">
-                <svg viewBox="0 0 600 316" role="img" aria-label="RSI Loop Topology">
+                <svg viewBox="0 0 760 350" role="img" aria-label="RSI Loop Topology">
                   <defs>
                     <marker id="arr-primary" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
                       <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="var(--primary)" />
@@ -306,55 +306,55 @@
                     </marker>
                   </defs>
 
-                  <path id="edge-gen" d="M 246 65 L 378 65" fill="none" stroke="var(--primary)" stroke-width="2.4" marker-end="url(#arr-primary)" />
-                  <text x="315" y="49" text-anchor="middle" font-size="13" font-weight="500" fill="var(--canvas-text)" data-i18n="svgGen">生成候选修改 / 轨迹</text>
+                  <path id="edge-gen" d="M 328 73 L 490 73" fill="none" stroke="var(--primary)" stroke-width="2.4" marker-end="url(#arr-primary)" />
+                  <text x="413" y="55" text-anchor="middle" font-size="15" font-weight="600" fill="var(--canvas-text)" data-i18n="svgGen">生成候选修改 / 轨迹</text>
 
-                  <path id="edge-eval" d="M 442 102 L 442 204" fill="none" stroke="var(--teal)" stroke-width="2.4" marker-end="url(#arr-teal)" />
-                  <text x="432" y="160" text-anchor="end" font-size="13" font-weight="500" fill="var(--canvas-text)" data-i18n="svgEval">评测 / 执行</text>
+                  <path id="edge-eval" d="M 574 114 L 574 224" fill="none" stroke="var(--teal)" stroke-width="2.4" marker-end="url(#arr-teal)" />
+                  <text x="562" y="178" text-anchor="end" font-size="14.5" font-weight="600" fill="var(--canvas-text)" data-i18n="svgEval">评测 / 执行</text>
 
-                  <path id="edge-local" d="M 498 210 L 498 108" fill="none" stroke="var(--amber)" stroke-width="2.4" stroke-dasharray="4 3" marker-end="url(#arr-amber)" />
-                  <text x="508" y="160" text-anchor="start" font-size="12.5" font-weight="500" fill="var(--amber)" data-i18n="svgLocal">局部反思</text>
+                  <path id="edge-local" d="M 642 232 L 642 122" fill="none" stroke="var(--amber)" stroke-width="2.4" stroke-dasharray="5 3" marker-end="url(#arr-amber)" />
+                  <text x="654" y="178" text-anchor="start" font-size="14.5" font-weight="600" fill="var(--amber)" data-i18n="svgLocal">局部反思</text>
 
-                  <path id="edge-artifact" d="M 384 247 L 252 247" fill="none" stroke="var(--amber)" stroke-width="2.4" marker-end="url(#arr-amber)" />
-                  <text x="315" y="272" text-anchor="middle" font-size="13" font-weight="500" fill="var(--canvas-text)" data-i18n="svgArchive">筛选入库 / 记录轨迹</text>
+                  <path id="edge-artifact" d="M 498 273 L 336 273" fill="none" stroke="var(--amber)" stroke-width="2.4" marker-end="url(#arr-amber)" />
+                  <text x="413" y="300" text-anchor="middle" font-size="15" font-weight="600" fill="var(--canvas-text)" data-i18n="svgArchive">筛选入库 / 记录轨迹</text>
 
-                  <path id="edge-weights" d="M 192 210 L 192 108" fill="none" stroke="var(--primary)" stroke-width="2.4" stroke-dasharray="5 3" marker-end="url(#arr-primary)" />
-                  <text x="202" y="160" text-anchor="start" font-size="12.5" font-weight="500" fill="var(--primary)" data-i18n="svgWeights">微调 / RL 更新权重</text>
+                  <path id="edge-weights" d="M 248 232 L 248 122" fill="none" stroke="var(--primary)" stroke-width="2.4" stroke-dasharray="5 3" marker-end="url(#arr-primary)" />
+                  <text x="260" y="178" text-anchor="start" font-size="14.5" font-weight="600" fill="var(--primary)" data-i18n="svgWeights">微调 / RL 更新权重</text>
 
-                  <path id="edge-meta" d="M 108 210 C 86 174, 86 138, 108 108" fill="none" stroke="var(--violet)" stroke-width="3" marker-end="url(#arr-violet)" />
-                  <text x="8" y="160" text-anchor="start" font-size="12.5" font-weight="700" fill="var(--violet)" data-i18n="svgMeta">自指改写</text>
+                  <path id="edge-meta" d="M 142 232 C 110 192, 110 154, 142 120" fill="none" stroke="var(--violet)" stroke-width="3" marker-end="url(#arr-violet)" />
+                  <text x="104" y="178" text-anchor="end" font-size="14.5" font-weight="700" fill="var(--violet)" data-i18n="svgMeta">自指改写</text>
 
                   <g id="node-proposer">
-                    <rect x="54" y="28" width="192" height="74" rx="12" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.8" />
-                    <text x="150" y="59" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">Proposer / Improver</text>
-                    <text x="150" y="83" text-anchor="middle" font-size="12.5" fill="var(--canvas-text)" data-i18n="svgNodeProposerSub">模型或代码改进器</text>
-                    <circle class="mod-badge" cx="234" cy="40" r="5.5" fill="var(--violet)" opacity="0" />
+                    <rect x="104" y="32" width="224" height="82" rx="10" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.8" />
+                    <text x="216" y="66" text-anchor="middle" font-size="17" font-weight="700" fill="var(--ink)">Proposer / Improver</text>
+                    <text x="216" y="93" text-anchor="middle" font-size="14.5" fill="var(--canvas-text)" data-i18n="svgNodeProposerSub">模型或代码改进器</text>
+                    <circle class="mod-badge" cx="314" cy="46" r="5.5" fill="var(--violet)" opacity="0" />
                   </g>
 
                   <g id="node-artifact">
-                    <rect x="384" y="28" width="192" height="74" rx="12" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.8" />
-                    <text x="480" y="59" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">Target Artifact</text>
-                    <text x="480" y="83" text-anchor="middle" font-size="12.5" fill="var(--canvas-text)" data-i18n="svgNodeArtifactSub">输出 / Agent 代码 / 算法</text>
-                    <circle class="mod-badge" cx="564" cy="40" r="5.5" fill="var(--primary)" opacity="0" />
+                    <rect x="498" y="32" width="224" height="82" rx="10" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.8" />
+                    <text x="610" y="66" text-anchor="middle" font-size="17" font-weight="700" fill="var(--ink)">Target Artifact</text>
+                    <text x="610" y="93" text-anchor="middle" font-size="14.5" fill="var(--canvas-text)" data-i18n="svgNodeArtifactSub">输出 / Agent 代码 / 算法</text>
+                    <circle class="mod-badge" cx="708" cy="46" r="5.5" fill="var(--primary)" opacity="0" />
                   </g>
 
                   <g id="node-verifier">
-                    <rect x="384" y="210" width="192" height="74" rx="12" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.8" />
-                    <text x="480" y="241" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">Sandbox &amp; Verifier</text>
-                    <text x="480" y="265" text-anchor="middle" font-size="12.5" fill="var(--canvas-text)" data-i18n="svgNodeVerifierSub">单测 / 基准 / 奖励模型</text>
-                    <circle class="mod-badge" cx="564" cy="222" r="5.5" fill="var(--teal)" opacity="0" />
+                    <rect x="498" y="232" width="224" height="82" rx="10" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.8" />
+                    <text x="610" y="266" text-anchor="middle" font-size="17" font-weight="700" fill="var(--ink)">Sandbox &amp; Verifier</text>
+                    <text x="610" y="293" text-anchor="middle" font-size="14.5" fill="var(--canvas-text)" data-i18n="svgNodeVerifierSub">单测 / 基准 / 奖励模型</text>
+                    <circle class="mod-badge" cx="708" cy="246" r="5.5" fill="var(--teal)" opacity="0" />
                   </g>
 
                   <g id="node-archive">
-                    <rect x="54" y="210" width="192" height="74" rx="12" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.8" />
-                    <text x="150" y="241" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">Archive / Updater</text>
-                    <text x="150" y="265" text-anchor="middle" font-size="12.5" fill="var(--canvas-text)" data-i18n="svgNodeArchiveSub">进化档案库 / 参数更新器</text>
-                    <circle class="mod-badge" cx="234" cy="222" r="5.5" fill="var(--amber)" opacity="0" />
+                    <rect x="104" y="232" width="224" height="82" rx="10" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.8" />
+                    <text x="216" y="266" text-anchor="middle" font-size="17" font-weight="700" fill="var(--ink)">Archive / Updater</text>
+                    <text x="216" y="293" text-anchor="middle" font-size="14.5" fill="var(--canvas-text)" data-i18n="svgNodeArchiveSub">进化档案库 / 参数更新器</text>
+                    <circle class="mod-badge" cx="314" cy="246" r="5.5" fill="var(--amber)" opacity="0" />
                   </g>
 
                   <g id="node-updater" opacity="0"></g>
                 </svg>
-                <div id="loop-caption" style="font-size:0.88rem;color:var(--ink-secondary);margin-top:12px;text-align:center"></div>
+                <div id="loop-caption" style="font-size:0.94rem;color:var(--ink-secondary);margin-top:12px;text-align:center"></div>
               </div>
 
               <div class="paradigm-detail" id="paradigm-detail"></div>

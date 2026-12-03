@@ -179,8 +179,8 @@ textarea {
   border-left: 2px solid transparent;
   color: var(--ink-muted);
   text-decoration: none;
-  font-size: 0.87rem;
-  line-height: 1.4;
+  font-size: 0.92rem;
+  line-height: 1.42;
   transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
 }
 
@@ -524,8 +524,8 @@ textarea {
 }
 
 .preset-btn {
-  padding: 5px 10px;
-  font-size: 0.79rem;
+  padding: 5px 11px;
+  font-size: 0.84rem;
   font-weight: 600;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border);
@@ -570,22 +570,22 @@ textarea {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 0.86rem;
+  font-size: 0.9rem;
   font-weight: 700;
   color: var(--ink);
 }
 
 .control-val {
   font-family: var(--font-mono);
-  font-size: 0.84rem;
+  font-size: 0.88rem;
   color: var(--primary);
   font-weight: 700;
 }
 
 .control-hint {
-  font-size: 0.79rem;
+  font-size: 0.84rem;
   color: var(--ink-muted);
-  line-height: 1.44;
+  line-height: 1.48;
 }
 
 input[type="range"] {
@@ -686,9 +686,9 @@ input[type="range"]::-webkit-slider-thumb:hover {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 4px 10px;
+  padding: 5px 11px;
   border-radius: var(--radius-sm);
-  font-size: 0.78rem;
+  font-size: 0.84rem;
   font-weight: 700;
   border: 1px solid transparent;
 }
@@ -720,7 +720,7 @@ input[type="range"]::-webkit-slider-thumb:hover {
   align-items: center;
   gap: 6px 10px;
   margin-bottom: 10px;
-  font-size: 0.88rem;
+  font-size: 0.93rem;
   font-weight: 700;
   color: var(--ink-secondary);
 }
@@ -729,7 +729,7 @@ input[type="range"]::-webkit-slider-thumb:hover {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  font-size: 0.82rem;
+  font-size: 0.86rem;
   font-weight: 500;
   color: var(--ink-muted);
 }
@@ -741,7 +741,7 @@ input[type="range"]::-webkit-slider-thumb:hover {
 }
 
 .legend-swatch {
-  width: 14px;
+  width: 15px;
   height: 3.5px;
   border-radius: 2px;
 }
@@ -749,11 +749,11 @@ input[type="range"]::-webkit-slider-thumb:hover {
 .sim-canvas {
   display: block;
   width: 100%;
-  height: 280px;
+  height: 300px;
 }
 
 .sim-canvas.tall {
-  height: 320px;
+  height: 345px;
 }
 
 /* Unboxed Telemetry Strip */
@@ -771,19 +771,19 @@ input[type="range"]::-webkit-slider-thumb:hover {
 }
 
 .metric-label {
-  font-size: 0.8rem;
+  font-size: 0.85rem;
   color: var(--ink-muted);
   margin-bottom: 3px;
 }
 
 .metric-val {
   font-family: var(--font-mono);
-  font-size: 1.1rem;
+  font-size: 1.18rem;
   font-weight: 700;
   color: var(--ink);
 }
 
-/* Paradigm Explorer (Module 2) */
+/* Paradigm Explorer (Module 2 — Full-Width Crisp SVG + Clean Spec Below) */
 .paradigm-tabs {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -793,7 +793,7 @@ input[type="range"]::-webkit-slider-thumb:hover {
 
 .paradigm-tab {
   text-align: left;
-  padding: 10px 12px;
+  padding: 11px 13px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border);
   background: transparent;
@@ -813,7 +813,7 @@ input[type="range"]::-webkit-slider-thumb:hover {
 
 .paradigm-tab-name {
   font-weight: 700;
-  font-size: 0.88rem;
+  font-size: 0.94rem;
   color: var(--ink);
   display: flex;
   justify-content: space-between;
@@ -822,42 +822,42 @@ input[type="range"]::-webkit-slider-thumb:hover {
 
 .paradigm-tab-year {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.8rem;
   color: var(--ink-muted);
 }
 
 .paradigm-tab-sub {
-  font-size: 0.76rem;
+  font-size: 0.84rem;
   color: var(--ink-muted);
   margin-top: 3px;
 }
 
 .paradigm-stage {
-  display: grid;
-  grid-template-columns: 1.38fr 1fr;
-  gap: 20px;
-  align-items: stretch;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
 }
 
 .loop-svg-wrap {
   background: var(--canvas-bg);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  padding: 14px;
+  padding: 18px 20px 16px;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  align-items: center;
 }
 
 .loop-svg-wrap svg {
   width: 100%;
+  max-width: 780px;
   height: auto;
   display: block;
 }
 
 .paradigm-detail {
-  padding: 4px 0 4px 20px;
-  border-left: 1px solid var(--border);
+  padding: 16px 0 0;
+  border-top: 1px solid var(--border);
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -865,19 +865,19 @@ input[type="range"]::-webkit-slider-thumb:hover {
 
 .paradigm-detail h4 {
   margin: 0;
-  font-size: 1.06rem;
+  font-size: 1.12rem;
 }
 
 .detail-badges {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 8px;
 }
 
 .mini-badge {
-  font-size: 0.74rem;
+  font-size: 0.8rem;
   font-weight: 600;
-  padding: 2px 8px;
+  padding: 3px 9px;
   border-radius: 4px;
   background: var(--bg-subtle);
   border: 1px solid var(--border);
@@ -900,11 +900,16 @@ input[type="range"]::-webkit-slider-thumb:hover {
   margin: 0;
   padding: 0;
   list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 9px;
-  font-size: 0.87rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 24px;
+  font-size: 0.93rem;
   color: var(--ink-secondary);
+  line-height: 1.62;
+}
+
+.detail-list li:last-child {
+  grid-column: 1 / -1;
 }
 
 .detail-list strong {
@@ -916,7 +921,7 @@ input[type="range"]::-webkit-slider-thumb:hover {
   margin-top: 16px;
   padding: 12px 0 0;
   border-top: 1px solid var(--border);
-  font-size: 0.86rem;
+  font-size: 0.91rem;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
@@ -926,7 +931,7 @@ input[type="range"]::-webkit-slider-thumb:hover {
 
 .node-inspector code {
   font-family: var(--font-mono);
-  font-size: 0.79rem;
+  font-size: 0.84rem;
   background: var(--bg-subtle);
   border: 1px solid var(--border);
   padding: 1px 6px;
@@ -977,7 +982,7 @@ input[type="range"]::-webkit-slider-thumb:hover {
   display: flex;
   flex-direction: column;
   gap: 7px;
-  font-size: 0.87rem;
+  font-size: 0.91rem;
   color: var(--ink-secondary);
 }
 
@@ -996,13 +1001,13 @@ input[type="range"]::-webkit-slider-thumb:hover {
   display: inline-flex;
   align-items: center;
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.8rem;
   font-weight: 600;
   color: var(--ink-secondary);
   background: var(--bg-subtle);
   border: 1px solid var(--border);
   border-radius: 4px;
-  padding: 2px 7px;
+  padding: 3px 8px;
   text-decoration: none;
   transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
 }
@@ -1090,9 +1095,9 @@ input[type="range"]::-webkit-slider-thumb:hover {
 .tier-badge {
   display: inline-flex;
   align-items: center;
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   font-weight: 700;
-  padding: 1px 7px;
+  padding: 2px 8px;
   border-radius: 4px;
   letter-spacing: 0.01em;
 }
@@ -1109,33 +1114,33 @@ input[type="range"]::-webkit-slider-thumb:hover {
 
 .timeline-year {
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.84rem;
   font-weight: 700;
   color: var(--ink);
 }
 
 .timeline-cat {
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   font-weight: 600;
   color: var(--ink-muted);
 }
 
 .timeline-card h4 {
   margin: 2px 0 0;
-  font-size: 0.96rem;
+  font-size: 1.02rem;
   line-height: 1.38;
 }
 
 .timeline-authors {
-  font-size: 0.78rem;
+  font-size: 0.84rem;
   color: var(--ink-muted);
 }
 
 .timeline-desc {
   margin: 2px 0 0;
-  font-size: 0.87rem;
+  font-size: 0.91rem;
   color: var(--ink-secondary);
-  line-height: 1.62;
+  line-height: 1.64;
 }
 
 .timeline-title-link {
@@ -1163,13 +1168,13 @@ input[type="range"]::-webkit-slider-thumb:hover {
   align-items: center;
   gap: 4px;
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: 0.8rem;
   font-weight: 600;
   color: var(--ink-secondary);
   background: var(--bg-subtle);
   border: 1px solid var(--border);
   border-radius: 4px;
-  padding: 3px 8px;
+  padding: 3px 9px;
   text-decoration: none;
   transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
 }
@@ -1209,15 +1214,10 @@ input[type="range"]::-webkit-slider-thumb:hover {
   .canvas-grid,
   .concept-grid,
   .concept-grid.cols-3,
-  .paradigm-stage,
+  .detail-list,
   .direction-grid,
   .timeline-list {
     grid-template-columns: 1fr;
-  }
-  .paradigm-detail {
-    padding: 16px 0 0;
-    border-left: none;
-    border-top: 1px solid var(--border);
   }
   .paradigm-tabs {
     grid-template-columns: repeat(2, minmax(0, 1fr));
