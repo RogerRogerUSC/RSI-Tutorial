@@ -99,6 +99,7 @@
           <button type="button" class="theme-square-btn" id="theme-toggle" data-theme-toggle aria-label="Toggle theme"></button>
         </div>
       </div>
+      <div class="sidebar-credit" data-i18n="siteMaintainer">Maintained &amp; updated by Zhe Li</div>
     </aside>
 
     <!-- Main Editorial Content -->
@@ -108,8 +109,8 @@
       <!-- =================================================================== -->
       <section class="hero" id="sec-0">
         <h1 data-i18n="heroTitle">Recursive Self-Improvement (RSI) Research Landscape</h1>
-        <p class="hero-lead" data-i18n="heroLead">
-          The core research question of Recursive Self-Improvement (RSI) is how an AI system can use its own capabilities to improve itself so that the upgraded system becomes even stronger at generating future improvements.
+        <p class="hero-lead" data-i18n-html="heroLead">
+          The core research question of Recursive Self-Improvement (RSI) is how an AI system can <span class="hl">use its own capabilities to improve itself</span> so that the upgraded system becomes <span class="hl-mark">even stronger at generating future improvements</span>.
         </p>
 
         <h3 class="sub-heading" data-i18n="s0TriHeading">Three Core Distinctions</h3>
@@ -132,7 +133,7 @@
               </svg>
             </div>
             <h3><span class="dot muted"></span><span data-i18n="s0c1Title">Self-Refinement</span></h3>
-            <p data-i18n="s0c1Body">Improves the output for the current task only. Gains stay within one inference context with no persistent upgrade.</p>
+            <p data-i18n-html="s0c1Body">Improves the output for the <span class="hl">current task only</span>. Gains stay within one inference context with no persistent upgrade.</p>
           </div>
 
           <div class="concept-card">
@@ -155,7 +156,7 @@
               </svg>
             </div>
             <h3><span class="dot primary"></span><span data-i18n="s0c2Title">Self-Improvement</span></h3>
-            <p data-i18n="s0c2Body">Improves capability on future tasks, while the optimization procedure generating updates remains fixed.</p>
+            <p data-i18n-html="s0c2Body">Improves capability on future tasks, while the <span class="hl">optimization procedure remains fixed</span>.</p>
           </div>
 
           <div class="concept-card">
@@ -179,12 +180,12 @@
               </svg>
             </div>
             <h3><span class="dot amber"></span><span data-i18n="s0c3Title">Recursive Self-Improvement</span></h3>
-            <p data-i18n="s0c3Body">Improves task capability while simultaneously upgrading the system's own capacity to improve itself across generations.</p>
+            <p data-i18n-html="s0c3Body">Improves task capability while simultaneously upgrading the <span class="hl">system's own capacity to improve itself</span> across generations.</p>
           </div>
         </div>
 
-        <div class="editorial-note" data-i18n-html="s0Caveat">
-          <strong>Current Reality:</strong> Most work labeled as RSI today is iterative Self-Improvement and has not yet established sustained, accelerating gains in the improvement capability itself.
+        <div class="editorial-note accent" data-i18n-html="s0Caveat">
+          <strong>Current Reality:</strong> Most work labeled as RSI today is <span class="hl">iterative Self-Improvement</span> and has not yet established sustained, accelerating gains in the <span class="hl">improvement capability itself</span>.
         </div>
 
         <h3 class="sub-heading" data-i18n="s0AxesHeading">Three Orthogonal Taxonomy Axes</h3>
@@ -202,17 +203,17 @@
             <tbody>
               <tr>
                 <td><strong data-i18n="ax1Name">Improvement Target</strong></td>
-                <td data-i18n="ax1Q">What component is the system improving?</td>
+                <td data-i18n-html="ax1Q"><span class="hl">What component</span> is the system improving?</td>
                 <td><a class="inline-jump" href="#sec-1" data-i18n="ax1Scope">Section 1: 7 Targets + Cross-Component Co-Evolution</a></td>
               </tr>
               <tr>
                 <td><strong data-i18n="ax2Name">Improvement Mechanism</strong></td>
-                <td data-i18n="ax2Q">By what mechanism does it update itself?</td>
+                <td data-i18n-html="ax2Q">By <span class="hl">what mechanism</span> does it update itself?</td>
                 <td><a class="inline-jump" href="#sec-2" data-i18n="ax2Scope">Section 2: 7 Solution Tracks + Optimization Theory View</a></td>
               </tr>
               <tr>
                 <td><strong data-i18n="ax3Name">Recursiveness</strong></td>
-                <td data-i18n="ax3Q">Is the improvement capability itself evolving?</td>
+                <td data-i18n-html="ax3Q">Is the <span class="hl">improvement capability itself</span> evolving?</td>
                 <td><a class="inline-jump" href="#sec-3" data-i18n="ax3Scope">Section 3: L0–L4 Recursiveness Ladder</a></td>
               </tr>
             </tbody>
@@ -235,8 +236,8 @@
           </div>
         </div>
 
-        <p class="module-intro" data-i18n="s1Intro">
-          This is the primary organizing axis of the RSI landscape. Subfields split into seven targets: 1.1 through 1.6 operate on concrete system components, 1.7 elevates the target to the update operator itself (aligning with L3), and Co-Evolution couples multiple components jointly.
+        <p class="module-intro" data-i18n-html="s1Intro">
+          This is the primary organizing axis of the RSI landscape. Subfields split into seven targets: 1.1 through 1.6 operate on <span class="hl">concrete system components</span>, 1.7 elevates the target to the <span class="hl">update operator itself</span> (aligning with L3), and <span class="hl">Co-Evolution</span> couples multiple components jointly.
         </p>
 
         <!-- Full-Width Interactive 7-Target System Anatomy SVG -->
@@ -332,8 +333,8 @@
           <span class="module-tag" data-i18n="s2Tag">SECTION 02 · IMPROVEMENT MECHANISM</span>
           <h2 data-i18n="s2Title">By Solution Mechanism: How to Improve?</h2>
         </div>
-        <p class="module-intro" data-i18n="s2Intro">
-          Existing RSI solutions rely on seven underlying optimization mechanisms. These routes are composable building blocks rather than mutually exclusive buckets.
+        <p class="module-intro" data-i18n-html="s2Intro">
+          Existing RSI solutions rely on seven underlying optimization mechanisms. These routes are <span class="hl">composable building blocks</span> rather than mutually exclusive buckets.
         </p>
 
         <!-- Interactive System Combinatorial Highlighter + Optimization Loop SVG -->
@@ -418,8 +419,8 @@
 
         <div class="mechanism-grid" id="mechanism-grid"></div>
 
-        <div class="editorial-note" data-i18n-html="s2OptTakeaway">
-          <strong>Unifying View:</strong> In evolutionary and program-rewriting RSI, the LLM serves as a proposal distribution endowed with a rich semantic prior, while the evaluator provides noisy observations of the objective function. This links agent-level RSI tightly to black-box optimization, meta-learning, and AutoML.
+        <div class="editorial-note accent" data-i18n-html="s2OptTakeaway">
+          <strong>Unifying View:</strong> In evolutionary and program-rewriting RSI, the LLM serves as a <span class="hl">proposal distribution</span> endowed with a rich semantic prior, while the evaluator provides <span class="hl">noisy observations</span> of the objective function. This links agent-level RSI tightly to black-box optimization, meta-learning, and AutoML.
         </div>
       </section>
 
@@ -438,7 +439,7 @@
         <div class="ladder-list" id="ladder-list" role="tablist"></div>
         <div class="ladder-detail" id="ladder-detail"></div>
 
-        <h3 class="sub-heading" data-i18n="s3AutoHeading">Key Distinction: Autonomy ≠ Recursiveness</h3>
+        <h3 class="sub-heading" data-i18n-html="s3AutoHeading">Key Distinction: <span class="hl">Autonomy ≠ Recursiveness</span></h3>
         <p class="sub-lead" data-i18n="s3QuadIntro">
           Operational autonomy and recursion depth are independent axes. Click any point on the map to inspect why it occupies that quadrant.
         </p>
@@ -458,8 +459,8 @@
         </div>
 
         <h3 class="sub-heading" style="margin-top:8px" data-i18n="s4ProbHeading">Ten Long-Horizon Scientific Problems</h3>
-        <p class="sub-lead" data-i18n="s4ProbIntro">
-          Beyond proposing yet another wrapper framework, these ten foundational questions define the durable research agenda. In 2026, momentum is expanding from single-component tuning toward whole-harness evolution, evaluator co-evolution, and joint co-optimization.
+        <p class="sub-lead" data-i18n-html="s4ProbIntro">
+          Beyond proposing yet another wrapper framework, these ten foundational questions define the durable research agenda. In 2026, momentum is expanding from single-component tuning toward <span class="hl">whole-harness evolution</span>, <span class="hl">evaluator co-evolution</span>, and <span class="hl">joint co-optimization</span>.
         </p>
 
         <div class="problem-pillars" id="problem-pillars"></div>
@@ -487,8 +488,34 @@
         </div>
         <div class="timeline-list" id="lit-list"></div>
       </section>
+
+      <footer class="site-footer">
+        <span data-i18n="siteMaintainer">Maintained &amp; updated by Zhe Li</span>
+        <a class="footer-link" href="https://github.com/RogerRogerUSC/RSI-Tutorial" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </footer>
     </main>
   </div>
+
+  <!-- Slide-Over Paper Discussion Drawer (Zero-Login Community Notes) -->
+  <div class="discuss-backdrop" id="discuss-backdrop" hidden></div>
+  <aside class="discuss-drawer" id="discuss-drawer" role="dialog" aria-modal="true" aria-labelledby="discuss-title" hidden>
+    <div class="discuss-head">
+      <div class="discuss-meta" id="discuss-meta"></div>
+      <button type="button" class="discuss-close" id="discuss-close" aria-label="Close discussion">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+    <div class="discuss-paper-info">
+      <h3 id="discuss-title"></h3>
+      <div class="discuss-authors" id="discuss-authors"></div>
+      <p class="discuss-desc" id="discuss-desc"></p>
+      <div class="discuss-links" id="discuss-links"></div>
+    </div>
+    <div class="discuss-body" id="discuss-mount"></div>
+  </aside>
 
   <script defer src="js/i18n.js"></script>
   <script defer src="js/data.js"></script>

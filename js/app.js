@@ -472,6 +472,64 @@ window.RSITutorial = window.RSITutorial || {};
     return `<a class="venue-icon-btn kind-${kind}" href="${u}" target="_blank" rel="noopener noreferrer" title="${lk.label}" aria-label="${lk.label}">${icon}</a>`;
   }
 
+  const ORG_RULES = [
+    [/Google DeepMind|Google Research|Google Cloud AI|\bGoogle\b|\bDeepMind\b/i, "Google/DM"],
+    [/\bMeta\b|Meta FAIR|Meta AI/i, "Meta"],
+    [/\bMIT\b|MIT CSAIL/i, "MIT"],
+    [/\bStanford\b/i, "Stanford"],
+    [/\bTsinghua\b/i, "Tsinghua"],
+    [/Sakana AI/i, "Sakana AI"],
+    [/\bUIUC\b/i, "UIUC"],
+    [/ETH Zurich/i, "ETH Zurich"],
+    [/\bCMU\b/i, "CMU"],
+    [/\bUBC\b/i, "UBC"],
+    [/Shanghai AI Lab/i, "Shanghai AI"],
+    [/\bSJTU\b/i, "SJTU"],
+    [/Uber AI/i, "Uber AI"],
+    [/\bAmazon\b/i, "Amazon"],
+    [/\bMicrosoft\b|\bMSRA\b/i, "Microsoft"],
+    [/\bKAUST\b/i, "KAUST"],
+    [/\bNUS\b|LV-NUS/i, "NUS"],
+    [/\bOxford\b/i, "Oxford"],
+    [/\bCambridge\b/i, "Cambridge"],
+    [/\bTencent\b/i, "Tencent"],
+    [/\bPrinceton\b/i, "Princeton"],
+    [/UC Berkeley/i, "Berkeley"],
+    [/\bOpenAI\b/i, "OpenAI"],
+    [/\bApple\b/i, "Apple"],
+    [/\bDeepSeek\b/i, "DeepSeek"],
+    [/\bNVIDIA\b/i, "NVIDIA"],
+    [/Weco AI/i, "Weco AI"],
+    [/Scale Labs/i, "Scale Labs"],
+    [/\bIDSIA\b/i, "IDSIA"],
+    [/Northeastern/i, "Northeastern"],
+    [/\bRutgers\b/i, "Rutgers"],
+    [/\bToronto\b/i, "Toronto"],
+    [/\bUCLA\b/i, "UCLA"],
+    [/\bPKU\b/i, "PKU"],
+    [/\bUW\b/i, "UW"],
+    [/\bHKUST-GZ\b/i, "HKUST-GZ"],
+    [/\bBristol\b/i, "Bristol"],
+    [/\bMonash\b/i, "Monash"],
+    [/LMU Munich/i, "LMU Munich"],
+    [/CityU HK/i, "CityU HK"],
+    [/\bZJU\b/i, "ZJU"],
+    [/\bNTU\b/i, "NTU"],
+    [/\bOSU\b/i, "OSU"],
+    [/\bUIC\b/i, "UIC"],
+    [/\bNJUST\b/i, "NJUST"],
+    [/\bUNT\b/i, "UNT"],
+    [/St Andrews/i, "St Andrews"]
+  ];
+
+  function extractPaperOrgs(authors) {
+    const found = [];
+    for (const [re, name] of ORG_RULES) {
+      if (re.test(authors || "") && !found.includes(name)) found.push(name);
+    }
+    return found;
+  }
+
   function getPaperEra(year) {
     if (year === "2022") return "2022";
     if (year === "2023") return "2023";
@@ -479,6 +537,72 @@ window.RSITutorial = window.RSITutorial || {};
     if (year === "2025") return "2025";
     if (year === "2026" || year === "2025/26") return "2026";
     return "early";
+  }
+
+  const ORG_LOGO_MAP = {
+    "Google/DM": { file: "assets/logos/google.svg", mode: "contain" },
+    Meta: { file: "assets/logos/meta.svg", mode: "contain" },
+    MIT: { file: "assets/logos/mit.svg", mode: "contain" },
+    Stanford: { file: "assets/logos/stanford.png", mode: "seal" },
+    Tsinghua: { file: "assets/logos/tsinghua.png", mode: "seal" },
+    "Sakana AI": { file: "assets/logos/sakana.png", mode: "cover" },
+    "Uber AI": { file: "assets/logos/uber.png", mode: "cover" },
+    Microsoft: { file: "assets/logos/microsoft.svg", mode: "contain" },
+    Amazon: { file: "assets/logos/amazon.svg", mode: "contain" },
+    NVIDIA: { file: "assets/logos/nvidia.png", mode: "contain" },
+    DeepSeek: { file: "assets/logos/deepseek.svg", mode: "contain" },
+    "Scale Labs": { file: "assets/logos/scale.svg", mode: "contain" },
+    CMU: { file: "assets/logos/cmu.png", mode: "seal" },
+    UIUC: { file: "assets/logos/uiuc.svg", mode: "contain" },
+    SJTU: { file: "assets/logos/sjtu.png", mode: "seal" },
+    "ETH Zurich": { file: "assets/logos/eth.svg", mode: "contain" },
+    Berkeley: { file: "assets/logos/berkeley.png", mode: "seal" },
+    Oxford: { file: "assets/logos/oxford.png", mode: "contain" },
+    Cambridge: { file: "assets/logos/cambridge.png", mode: "contain" },
+    Princeton: { file: "assets/logos/princeton.svg", mode: "contain" },
+    UBC: { file: "assets/logos/ubc.png", mode: "contain" },
+    NUS: { file: "assets/logos/nus.png", mode: "contain" },
+    Toronto: { file: "assets/logos/toronto.png", mode: "contain" },
+    UCLA: { file: "assets/logos/ucla.svg", mode: "contain" },
+    Northeastern: { file: "assets/logos/northeastern.png", mode: "seal" },
+    "LMU Munich": { file: "assets/logos/lmu.svg", mode: "contain" },
+    "St Andrews": { file: "assets/logos/st-andrews.png", mode: "contain" },
+    KAUST: { file: "assets/logos/kaust.svg", mode: "contain" },
+    "HKUST-GZ": { file: "assets/logos/hkust.png", mode: "contain" },
+    IDSIA: { file: "assets/logos/idsia.png", mode: "cover" }
+  };
+
+  function renderOrgLogoSvg(name, cx, cy, count, eraLabel, clipIdx) {
+    const tip = `${name} (${ns.t("litCount", count)}, ${eraLabel})`;
+    const spec = ORG_LOGO_MAP[name];
+    const r = 13;
+
+    if (!spec) {
+      const mono = name.slice(0, 2).toUpperCase();
+      return `
+        <g class="org-logo-badge">
+          <title>${tip}</title>
+          <circle cx="${cx}" cy="${cy}" r="${r}" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.1" />
+          <text x="${cx}" y="${+(cy + 3.5).toFixed(1)}" text-anchor="middle" font-family="var(--font-mono)" font-size="9" font-weight="700" fill="var(--ink-secondary)">${mono}</text>
+        </g>
+      `;
+    }
+
+    const clipId = `logo-clip-${clipIdx}`;
+    const size = spec.mode === "cover" ? r * 2 : spec.mode === "seal" ? r * 2 - 2 : r * 2 - 6;
+    const half = size / 2;
+    const ix = +(cx - half).toFixed(1);
+    const iy = +(cy - half).toFixed(1);
+    const ratio = spec.mode === "cover" ? "xMidYMid slice" : "xMidYMid meet";
+
+    return `
+      <g class="org-logo-badge">
+        <title>${tip}</title>
+        <defs><clipPath id="${clipId}"><circle cx="${cx}" cy="${cy}" r="${r - 0.5}" /></clipPath></defs>
+        <circle cx="${cx}" cy="${cy}" r="${r}" fill="#ffffff" stroke="var(--border-strong)" stroke-width="1.1" />
+        <image href="${spec.file}" x="${ix}" y="${iy}" width="${size}" height="${size}" preserveAspectRatio="${ratio}" clip-path="url(#${clipId})" />
+      </g>
+    `;
   }
 
   function renderYearChart(targetItems) {
@@ -496,58 +620,186 @@ window.RSITutorial = window.RSITutorial || {};
 
     const counts = {};
     const milestones = {};
+    const orgStats = {};
     eras.forEach((e) => {
       counts[e.id] = 0;
       milestones[e.id] = 0;
+      orgStats[e.id] = {};
     });
     targetItems.forEach((p) => {
       const era = getPaperEra(p.year);
       counts[era] = (counts[era] || 0) + 1;
-      if (p.tier === "milestone") milestones[era] = (milestones[era] || 0) + 1;
+      const isMile = p.tier === "milestone";
+      if (isMile) milestones[era] = (milestones[era] || 0) + 1;
+      extractPaperOrgs(p.authors).forEach((org) => {
+        if (!orgStats[era][org]) orgStats[era][org] = { c: 0, m: 0 };
+        orgStats[era][org].c += 1;
+        if (isMile) orgStats[era][org].m += 1;
+      });
     });
 
-    const maxCount = Math.max(1, ...eras.map((e) => counts[e.id]));
+    const topOrgsByEra = {};
+    eras.forEach((e) => {
+      topOrgsByEra[e.id] = Object.entries(orgStats[e.id])
+        .sort((a, b) => b[1].c - a[1].c || b[1].m - a[1].m || a[0].localeCompare(b[0]))
+        .slice(0, 3)
+        .map(([name, st]) => ({ name, c: st.c }));
+    });
+
+    const rawMax = Math.max(1, ...eras.map((e) => counts[e.id]));
+    let yMax;
+    let tickStep;
+    if (rawMax <= 4) {
+      yMax = 4;
+      tickStep = 1;
+    } else if (rawMax <= 8) {
+      yMax = 8;
+      tickStep = 2;
+    } else if (rawMax <= 12) {
+      yMax = 12;
+      tickStep = 3;
+    } else if (rawMax <= 20) {
+      yMax = 20;
+      tickStep = 5;
+    } else if (rawMax <= 30) {
+      yMax = 30;
+      tickStep = 10;
+    } else {
+      yMax = Math.ceil(rawMax / 10) * 10;
+      tickStep = Math.ceil(yMax / 4 / 5) * 5 || 10;
+    }
+
+    const left = 78;
+    const right = 778;
+    const top = 74;
+    const bottom = 210;
+    const plotW = right - left;
+    const plotH = bottom - top;
+    const stepX = plotW / (eras.length - 1);
+
+    const pts = eras.map((e, i) => {
+      const c = counts[e.id];
+      const m = milestones[e.id];
+      const x = +(left + i * stepX).toFixed(1);
+      const y = +(bottom - (c / yMax) * plotH).toFixed(1);
+      const ym = +(bottom - (m / yMax) * plotH).toFixed(1);
+      return { id: e.id, label: e.label, c, m, x, y, ym, topOrgs: topOrgsByEra[e.id] };
+    });
+
+    const totalLine = pts.map((p) => `${p.x},${p.y}`).join(" ");
+    const totalArea = `M ${pts[0].x} ${bottom} ` + pts.map((p) => `L ${p.x} ${p.y}`).join(" ") + ` L ${pts[pts.length - 1].x} ${bottom} Z`;
+    const mileLine = pts.map((p) => `${p.x},${p.ym}`).join(" ");
+
+    const ticks = [];
+    for (let v = 0; v <= yMax; v += tickStep) ticks.push(v);
+    if (ticks[ticks.length - 1] < yMax) ticks.push(yMax);
+
+    const gridHtml = ticks
+      .map((v) => {
+        const y = +(bottom - (v / yMax) * plotH).toFixed(1);
+        return `
+          <line x1="${left}" y1="${y}" x2="${right}" y2="${y}" stroke="var(--border)" stroke-width="${v === 0 ? 1.3 : 1}" ${v === 0 ? "" : 'stroke-dasharray="4 4"'} />
+          <text x="${left - 34}" y="${y + 4}" text-anchor="end" font-family="var(--font-mono)" font-size="11.5" fill="var(--ink-muted)">${v}</text>
+        `;
+      })
+      .join("");
+
+    let clipSeq = 0;
+    const nodesHtml = pts
+      .map((p) => {
+        const isAct = activeEraFilter === p.id;
+        const isDim = Boolean(activeEraFilter && !isAct);
+        const isEmpty = p.c === 0;
+        const hitW = 122;
+        const hitX = +(p.x - hitW / 2).toFixed(1);
+        const top2 = p.topOrgs.slice(0, 2);
+        const badgeY = +(p.y - 44).toFixed(1);
+        const badgesHtml =
+          top2.length === 2
+            ? renderOrgLogoSvg(top2[0].name, +(p.x - 16).toFixed(1), badgeY, top2[0].c, p.label, ++clipSeq) +
+              renderOrgLogoSvg(top2[1].name, +(p.x + 16).toFixed(1), badgeY, top2[1].c, p.label, ++clipSeq)
+            : top2.length === 1
+              ? renderOrgLogoSvg(top2[0].name, p.x, badgeY, top2[0].c, p.label, ++clipSeq)
+              : "";
+        const top3Text = p.topOrgs.map((o) => `${o.name} (${o.c})`).join(", ");
+        const tip = `${p.label}: ${ns.t("litCount", p.c)} (${ns.t("yearLegendMile")}: ${p.m})${top3Text ? ` | ${ns.t("yearTopOrgsTip")}${top3Text}` : ""}`;
+        return `
+          <g class="trend-col ${isAct ? "active" : ""} ${isDim ? "is-dim" : ""} ${isEmpty ? "is-empty" : ""}" data-era="${p.id}" ${isEmpty ? "" : 'tabindex="0" role="button"'} aria-label="${tip}">
+            <title>${tip}</title>
+            <line class="trend-guide" x1="${p.x}" y1="${top}" x2="${p.x}" y2="${bottom}" stroke="var(--border-strong)" stroke-width="1" stroke-dasharray="3 3" />
+            <rect x="${hitX}" y="4" width="${hitW}" height="244" fill="transparent" />
+            ${p.m > 0 ? `<circle cx="${p.x}" cy="${p.ym}" r="3.6" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.8" />` : ""}
+            ${isAct ? `<circle cx="${p.x}" cy="${p.y}" r="11" fill="var(--primary-soft)" stroke="var(--primary)" stroke-width="1.4" />` : ""}
+            <circle class="trend-dot" cx="${p.x}" cy="${p.y}" r="${isAct ? 5.8 : 4.8}" fill="${isAct ? "var(--primary)" : "var(--surface)"}" stroke="var(--primary)" stroke-width="2.4" />
+            <text class="trend-val" x="${p.x}" y="${p.y - 13}" text-anchor="middle" font-family="var(--font-mono)" font-size="13" font-weight="700" fill="${isAct ? "var(--primary)" : "var(--ink)"}">${p.c}</text>
+            ${badgesHtml}
+            <text class="trend-lbl" x="${p.x}" y="${bottom + 26}" text-anchor="middle" font-family="var(--font-mono)" font-size="12.5" font-weight="700" fill="${isAct ? "var(--ink)" : "var(--ink-secondary)"}">${p.label}</text>
+          </g>
+        `;
+      })
+      .join("");
+
+    const c25 = counts["2025"] || 0;
+    const c26 = counts["2026"] || 0;
+    let deltaHtml = "";
+    if (c25 > 0 && c26 > 0) {
+      const pct = Math.round(((c26 - c25) / c25) * 100);
+      const sign = pct >= 0 ? "+" : "";
+      deltaHtml = `<span class="trend-stat">2025: <strong>${c25}</strong> → 2026: <strong>${c26}</strong> (${sign}${pct}%)</span>`;
+    } else if (c25 > 0 || c26 > 0) {
+      deltaHtml = `<span class="trend-stat">2025: <strong>${c25}</strong> → 2026: <strong>${c26}</strong></span>`;
+    }
+
     const activeEraObj = activeEraFilter ? eras.find((e) => e.id === activeEraFilter) : null;
+    const activeEraOrgs = activeEraObj && topOrgsByEra[activeEraObj.id] && topOrgsByEra[activeEraObj.id].length
+      ? `<div class="trend-era-orgs"><strong>${activeEraObj.label} ${ns.t("yearTopOrgsTip")}</strong>${topOrgsByEra[activeEraObj.id].map((o) => `${o.name} (${o.c})`).join(" · ")}</div>`
+      : "";
 
     host.innerHTML = `
       <div class="year-chart-head">
-        <span class="year-chart-title">${ns.t("yearChartTitle")}</span>
-        ${
-          activeEraObj
-            ? `<button type="button" class="year-reset-btn" data-era-reset>${ns.t("yearActivePrefix")}${activeEraObj.label} ×</button>`
-            : ""
-        }
+        <div class="year-chart-title-wrap">
+          <span class="year-chart-title">${ns.t("yearChartTitle")}</span>
+          ${deltaHtml}
+        </div>
+        <div class="year-chart-right">
+          <span class="trend-legend-item"><span class="trend-swatch total"></span>${ns.t("yearLegendTotal")}</span>
+          <span class="trend-legend-item"><span class="trend-swatch mile"></span>${ns.t("yearLegendMile")}</span>
+          ${
+            activeEraObj
+              ? `<button type="button" class="year-reset-btn" data-era-reset>${ns.t("yearActivePrefix")}${activeEraObj.label} ×</button>`
+              : ""
+          }
+        </div>
       </div>
-      <div class="year-bars">
-        ${eras
-          .map((e) => {
-            const c = counts[e.id];
-            const m = milestones[e.id];
-            const hPct = c > 0 ? Math.max(14, Math.round((c / maxCount) * 100)) : 0;
-            const mPct = c > 0 ? Math.round((m / c) * 100) : 0;
-            const isAct = activeEraFilter === e.id;
-            const isDim = Boolean(activeEraFilter && !isAct);
-            return `
-              <button type="button" class="year-bar-btn ${isAct ? "active" : ""} ${isDim ? "is-dim" : ""} ${c === 0 ? "is-empty" : ""}" data-era="${e.id}" ${c === 0 ? "disabled" : ""}>
-                <span class="year-bar-count">${c}</span>
-                <span class="year-bar-track">
-                  <span class="year-bar-fill" style="height:${hPct}%">
-                    ${m > 0 ? `<span class="year-bar-mile" style="height:${mPct}%"></span>` : ""}
-                  </span>
-                </span>
-                <span class="year-bar-lbl">${e.label}</span>
-              </button>
-            `;
-          })
-          .join("")}
-      </div>
+      <svg viewBox="0 0 820 250" class="anatomy-svg trend-svg" role="img" aria-label="${ns.t("yearChartTitle")}">
+        <defs>
+          <linearGradient id="trend-area-grad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="var(--primary)" stop-opacity="0.18" />
+            <stop offset="100%" stop-color="var(--primary)" stop-opacity="0.01" />
+          </linearGradient>
+        </defs>
+        ${gridHtml}
+        <path d="${totalArea}" fill="url(#trend-area-grad)" />
+        <polyline points="${mileLine}" fill="none" stroke="var(--amber)" stroke-width="1.8" stroke-dasharray="5 4" stroke-linejoin="round" stroke-linecap="round" />
+        <polyline points="${totalLine}" fill="none" stroke="var(--primary)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+        ${nodesHtml}
+      </svg>
+      ${activeEraOrgs}
     `;
 
-    host.querySelectorAll("[data-era]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const eid = btn.getAttribute("data-era");
+    host.querySelectorAll("[data-era]").forEach((node) => {
+      if (node.classList.contains("is-empty")) return;
+      const toggle = () => {
+        const eid = node.getAttribute("data-era");
         activeEraFilter = activeEraFilter === eid ? null : eid;
         renderLiterature();
+      };
+      node.addEventListener("click", toggle);
+      node.addEventListener("keydown", (ev) => {
+        if (ev.key === "Enter" || ev.key === " ") {
+          ev.preventDefault();
+          toggle();
+        }
       });
     });
 
@@ -558,6 +810,374 @@ window.RSITutorial = window.RSITutorial || {};
         renderLiterature();
       });
     }
+  }
+
+  /* =========================================================================
+   * Per-Paper Zero-Login Community Comments (Supabase REST + Local Fallback)
+   * ========================================================================= */
+  const COMMENTS_CONFIG = {
+    supabaseUrl: "",     // e.g. "https://xxxxxxxxxxxx.supabase.co"
+    supabaseAnonKey: "", // Public anon key from Supabase Project Settings -> API
+    table: "paper_comments"
+  };
+
+  const ICON_DISCUSS =
+    '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>';
+
+  const LOCAL_COMMENTS_KEY = "rsi_local_comments_v1";
+  const AUTHOR_NAME_KEY = "rsi_comment_author_v1";
+  const POST_COOLDOWN_MS = 15000;
+
+  let discussionCounts = {};
+  let activeDiscussIdx = null;
+  let activeComments = [];
+  let isLoadingComments = false;
+  let lastPostTs = 0;
+
+  function hasRemoteComments() {
+    return Boolean(COMMENTS_CONFIG.supabaseUrl && COMMENTS_CONFIG.supabaseAnonKey);
+  }
+
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function getPaperDiscussKey(item) {
+    const first = (item.links && item.links[0]) || {};
+    const u = first.url || "";
+    const arx = u.match(/arxiv\.org\/abs\/([^?#]+)/);
+    if (arx) return `arxiv:${arx[1]}`;
+    if (u.includes("10.1038/")) return `nature:${item.year}:${item.title.en.slice(0, 24).toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+    if (u.includes("github.com/")) return `github:${item.year}:${item.title.en.slice(0, 24).toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+    if (u.includes("doi.org/")) return `doi:${item.year}:${item.title.en.slice(0, 24).toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+    return `paper:${item.year}:${item.title.en.slice(0, 28).toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+  }
+
+  function readLocalStore() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(LOCAL_COMMENTS_KEY) || "{}");
+      return raw && typeof raw === "object" ? raw : {};
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function writeLocalStore(store) {
+    try {
+      localStorage.setItem(LOCAL_COMMENTS_KEY, JSON.stringify(store));
+    } catch (e) {
+      // Ignore storage errors
+    }
+  }
+
+  function formatRelativeTime(iso) {
+    const ts = Date.parse(iso);
+    if (Number.isNaN(ts)) return "";
+    const diffSec = Math.max(0, Math.floor((Date.now() - ts) / 1000));
+    if (diffSec < 60) return ns.t("discussJustNow");
+    const mins = Math.floor(diffSec / 60);
+    if (mins < 60) return ns.t("discussMinsAgo", mins);
+    const hrs = Math.floor(mins / 60);
+    if (hrs < 24) return ns.t("discussHoursAgo", hrs);
+    const days = Math.floor(hrs / 24);
+    if (days < 30) return ns.t("discussDaysAgo", days);
+    const d = new Date(ts);
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  }
+
+  function supabaseHeaders(extra) {
+    return Object.assign(
+      {
+        apikey: COMMENTS_CONFIG.supabaseAnonKey,
+        Authorization: `Bearer ${COMMENTS_CONFIG.supabaseAnonKey}`,
+        "Content-Type": "application/json"
+      },
+      extra || {}
+    );
+  }
+
+  function loadDiscussionCounts() {
+    if (!hasRemoteComments()) {
+      const store = readLocalStore();
+      discussionCounts = {};
+      Object.keys(store).forEach((k) => {
+        if (Array.isArray(store[k]) && store[k].length > 0) {
+          discussionCounts[k] = store[k].length;
+        }
+      });
+      renderLiterature();
+      return;
+    }
+
+    if (typeof fetch !== "function") return;
+    const base = COMMENTS_CONFIG.supabaseUrl.replace(/\/+$/, "");
+    fetch(`${base}/rest/v1/${COMMENTS_CONFIG.table}?select=paper_key`, {
+      headers: supabaseHeaders()
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((rows) => {
+        if (!Array.isArray(rows)) return;
+        const next = {};
+        rows.forEach((r) => {
+          if (r && r.paper_key) next[r.paper_key] = (next[r.paper_key] || 0) + 1;
+        });
+        discussionCounts = next;
+        renderLiterature();
+      })
+      .catch(() => {
+        // Ignore network errors silently
+      });
+  }
+
+  function fetchCommentsForPaper(paperKey) {
+    if (!hasRemoteComments()) {
+      const store = readLocalStore();
+      return Promise.resolve(Array.isArray(store[paperKey]) ? store[paperKey].slice() : []);
+    }
+    const base = COMMENTS_CONFIG.supabaseUrl.replace(/\/+$/, "");
+    const url = `${base}/rest/v1/${COMMENTS_CONFIG.table}?select=id,author,body,created_at&paper_key=eq.${encodeURIComponent(paperKey)}&order=created_at.desc&limit=100`;
+    return fetch(url, { headers: supabaseHeaders() })
+      .then((res) => {
+        if (!res.ok) throw new Error("Failed to load");
+        return res.json();
+      })
+      .then((rows) => (Array.isArray(rows) ? rows : []));
+  }
+
+  function postCommentForPaper(paperKey, author, body) {
+    const cleanAuthor = author.trim().slice(0, 40) || "Anonymous";
+    const cleanBody = body.trim().slice(0, 1200);
+    if (!hasRemoteComments()) {
+      const entry = {
+        id: `local-${Date.now()}`,
+        author: cleanAuthor,
+        body: cleanBody,
+        created_at: new Date().toISOString()
+      };
+      const store = readLocalStore();
+      store[paperKey] = [entry].concat(Array.isArray(store[paperKey]) ? store[paperKey] : []);
+      writeLocalStore(store);
+      return Promise.resolve(entry);
+    }
+    const base = COMMENTS_CONFIG.supabaseUrl.replace(/\/+$/, "");
+    return fetch(`${base}/rest/v1/${COMMENTS_CONFIG.table}`, {
+      method: "POST",
+      headers: supabaseHeaders({ Prefer: "return=representation" }),
+      body: JSON.stringify({
+        paper_key: paperKey,
+        author: cleanAuthor,
+        body: cleanBody
+      })
+    })
+      .then((res) => {
+        if (!res.ok) throw new Error("Post failed");
+        return res.json();
+      })
+      .then((rows) => (Array.isArray(rows) && rows[0] ? rows[0] : { author: cleanAuthor, body: cleanBody, created_at: new Date().toISOString() }));
+  }
+
+  function renderDrawerFeed() {
+    const mountEl = document.getElementById("discuss-mount");
+    if (!mountEl || activeDiscussIdx === null || !ns.PAPERS[activeDiscussIdx]) return;
+
+    const item = ns.PAPERS[activeDiscussIdx];
+    const paperKey = getPaperDiscussKey(item);
+    let savedAuthor = "";
+    try {
+      savedAuthor = localStorage.getItem(AUTHOR_NAME_KEY) || "";
+    } catch (e) {
+      // Ignore
+    }
+
+    const listHtml = isLoadingComments
+      ? `<div class="discuss-empty">${ns.t("discussLoading")}</div>`
+      : activeComments.length === 0
+        ? `<div class="discuss-empty">${ns.t("discussEmpty")}</div>`
+        : `<div class="discuss-list">${activeComments
+            .map(
+              (c) => `
+            <article class="discuss-item">
+              <div class="discuss-item-head">
+                <span class="discuss-author">${escapeHtml(c.author || "Anonymous")}</span>
+                <span class="discuss-time">${escapeHtml(formatRelativeTime(c.created_at))}</span>
+              </div>
+              <p class="discuss-text">${escapeHtml(c.body)}</p>
+            </article>
+          `
+            )
+            .join("")}</div>`;
+
+    mountEl.innerHTML = `
+      ${!hasRemoteComments() ? `<div class="discuss-local-note">${ns.t("discussLocalBanner")}</div>` : ""}
+      <form class="discuss-form" id="discuss-form" novalidate>
+        <input type="text" class="discuss-input" id="discuss-author-input" maxlength="40" placeholder="${escapeHtml(ns.t("discussNamePlaceholder"))}" value="${escapeHtml(savedAuthor)}" />
+        <input type="text" class="discuss-hp" id="discuss-hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <textarea class="discuss-textarea" id="discuss-body-input" maxlength="1200" placeholder="${escapeHtml(ns.t("discussBodyPlaceholder"))}"></textarea>
+        <div class="discuss-form-foot">
+          <span class="discuss-hint">${ns.t("discussHint")}</span>
+          <button type="submit" class="discuss-submit" id="discuss-submit">${ns.t("discussPostBtn")}</button>
+        </div>
+        <div class="discuss-status" id="discuss-status" role="status" aria-live="polite"></div>
+      </form>
+      <div>
+        <div class="discuss-feed-head">${ns.t("discussSectionTitle", activeComments.length)}</div>
+        ${listHtml}
+      </div>
+    `;
+
+    const form = document.getElementById("discuss-form");
+    const authorInput = document.getElementById("discuss-author-input");
+    const bodyInput = document.getElementById("discuss-body-input");
+    const hpInput = document.getElementById("discuss-hp");
+    const submitBtn = document.getElementById("discuss-submit");
+    const statusEl = document.getElementById("discuss-status");
+
+    if (bodyInput && form) {
+      bodyInput.addEventListener("keydown", (ev) => {
+        if ((ev.metaKey || ev.ctrlKey) && ev.key === "Enter") {
+          ev.preventDefault();
+          form.dispatchEvent(new Event("submit", { cancelable: true }));
+        }
+      });
+    }
+
+    if (form) {
+      form.addEventListener("submit", (ev) => {
+        ev.preventDefault();
+        if (hpInput && hpInput.value) return; // Silently drop bot submissions
+        const bodyVal = bodyInput ? bodyInput.value.trim() : "";
+        const authorVal = authorInput ? authorInput.value.trim() : "";
+        if (bodyVal.length < 2) {
+          if (statusEl) statusEl.textContent = ns.t("discussErrShort");
+          return;
+        }
+        const elapsed = Date.now() - lastPostTs;
+        if (lastPostTs > 0 && elapsed < POST_COOLDOWN_MS) {
+          const waitSec = Math.ceil((POST_COOLDOWN_MS - elapsed) / 1000);
+          if (statusEl) statusEl.textContent = ns.t("discussErrWait", waitSec);
+          return;
+        }
+        try {
+          if (authorVal) localStorage.setItem(AUTHOR_NAME_KEY, authorVal);
+        } catch (e) {
+          // Ignore
+        }
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = ns.t("discussPosting");
+        }
+        if (statusEl) statusEl.textContent = "";
+
+        postCommentForPaper(paperKey, authorVal, bodyVal)
+          .then((created) => {
+            lastPostTs = Date.now();
+            activeComments = [created].concat(activeComments);
+            discussionCounts[paperKey] = activeComments.length;
+            renderLiterature();
+            renderDrawerFeed();
+          })
+          .catch(() => {
+            if (submitBtn) {
+              submitBtn.disabled = false;
+              submitBtn.textContent = ns.t("discussPostBtn");
+            }
+            if (statusEl) statusEl.textContent = ns.t("discussErrNet");
+          });
+      });
+    }
+  }
+
+  function renderDrawerContent() {
+    if (activeDiscussIdx === null || !ns.PAPERS[activeDiscussIdx]) return;
+    const item = ns.PAPERS[activeDiscussIdx];
+    const metaEl = document.getElementById("discuss-meta");
+    const titleEl = document.getElementById("discuss-title");
+    const authorsEl = document.getElementById("discuss-authors");
+    const descEl = document.getElementById("discuss-desc");
+    const linksEl = document.getElementById("discuss-links");
+    const closeBtn = document.getElementById("discuss-close");
+    const catText = ns.pick(TARGET_BADGE_MAP[item.target] || { zh: item.target, en: item.target });
+
+    if (metaEl) metaEl.textContent = `${item.year} · ${catText} · ${item.level}`;
+    if (titleEl) titleEl.textContent = ns.pick(item.title);
+    if (authorsEl) authorsEl.textContent = item.authors;
+    if (descEl) descEl.textContent = ns.pick(item.desc);
+    if (linksEl) linksEl.innerHTML = renderPaperChips(item.links || []);
+    if (closeBtn) closeBtn.setAttribute("aria-label", ns.t("discussClose"));
+  }
+
+  function openDiscussion(paperIdx) {
+    const drawer = document.getElementById("discuss-drawer");
+    const backdrop = document.getElementById("discuss-backdrop");
+    if (!drawer || !backdrop || !ns.PAPERS[paperIdx]) return;
+
+    activeDiscussIdx = paperIdx;
+    const paperKey = getPaperDiscussKey(ns.PAPERS[paperIdx]);
+    activeComments = [];
+    isLoadingComments = true;
+
+    renderDrawerContent();
+    renderDrawerFeed();
+
+    backdrop.hidden = false;
+    drawer.hidden = false;
+    document.body.style.overflow = "hidden";
+    if (typeof requestAnimationFrame === "function") {
+      requestAnimationFrame(() => {
+        backdrop.classList.add("open");
+        drawer.classList.add("open");
+      });
+    } else {
+      backdrop.classList.add("open");
+      drawer.classList.add("open");
+    }
+
+    fetchCommentsForPaper(paperKey)
+      .then((rows) => {
+        if (activeDiscussIdx !== paperIdx) return;
+        activeComments = rows;
+        isLoadingComments = false;
+        discussionCounts[paperKey] = rows.length;
+        renderLiterature();
+        renderDrawerFeed();
+      })
+      .catch(() => {
+        if (activeDiscussIdx !== paperIdx) return;
+        isLoadingComments = false;
+        renderDrawerFeed();
+      });
+  }
+
+  function closeDiscussion() {
+    const drawer = document.getElementById("discuss-drawer");
+    const backdrop = document.getElementById("discuss-backdrop");
+    if (!drawer || !backdrop) return;
+    backdrop.classList.remove("open");
+    drawer.classList.remove("open");
+    document.body.style.overflow = "";
+    activeDiscussIdx = null;
+    setTimeout(() => {
+      if (activeDiscussIdx === null) {
+        backdrop.hidden = true;
+        drawer.hidden = true;
+      }
+    }, 220);
+  }
+
+  function initDiscussionDrawer() {
+    const closeBtn = document.getElementById("discuss-close");
+    const backdrop = document.getElementById("discuss-backdrop");
+    if (closeBtn) closeBtn.addEventListener("click", closeDiscussion);
+    if (backdrop) backdrop.addEventListener("click", closeDiscussion);
+
+    document.addEventListener("keydown", (ev) => {
+      if (ev.key === "Escape" && activeDiscussIdx !== null) closeDiscussion();
+    });
   }
 
   function renderLiterature() {
@@ -587,6 +1207,7 @@ window.RSITutorial = window.RSITutorial || {};
 
     listEl.innerHTML = items
       .map((item) => {
+        const paperIdx = ns.PAPERS.indexOf(item);
         const links = item.links || [];
         const titleText = ns.pick(item.title);
         const titleHtml =
@@ -616,6 +1237,15 @@ window.RSITutorial = window.RSITutorial || {};
 
         const catText = ns.pick(TARGET_BADGE_MAP[item.target] || { zh: item.target, en: item.target });
         const iconsHtml = links.map(renderVenueIconLink).join("");
+        const paperKey = getPaperDiscussKey(item);
+        const cCount = discussionCounts[paperKey] || 0;
+        const discussTip = cCount > 0 ? ns.t("discussCountTip", cCount) : ns.t("discussOpen");
+        const discussBtnHtml = `
+          <button type="button" class="card-discuss-btn ${cCount > 0 ? "has-comments" : ""}" data-discuss-idx="${paperIdx}" title="${discussTip}" aria-label="${discussTip}">
+            ${ICON_DISCUSS}
+            ${cCount > 0 ? `<span class="discuss-count">${cCount}</span>` : ""}
+          </button>
+        `;
 
         return `
           <article class="${cardCls}">
@@ -628,7 +1258,7 @@ window.RSITutorial = window.RSITutorial || {};
                 <span class="level-tag" title="${levelTip}">${item.level}</span>
                 ${tierHtml}
               </div>
-              <div class="venue-icon-group">${iconsHtml}</div>
+              <div class="venue-icon-group">${discussBtnHtml}${iconsHtml}</div>
             </div>
             <h4>${titleHtml}</h4>
             <div class="timeline-authors">${item.authors}</div>
@@ -637,6 +1267,13 @@ window.RSITutorial = window.RSITutorial || {};
         `;
       })
       .join("");
+
+    listEl.querySelectorAll("[data-discuss-idx]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = parseInt(btn.getAttribute("data-discuss-idx"), 10);
+        if (!Number.isNaN(idx)) openDiscussion(idx);
+      });
+    });
   }
 
   function initLiteratureFilters() {
@@ -688,6 +1325,10 @@ window.RSITutorial = window.RSITutorial || {};
     renderQuadrant();
     renderProblems();
     renderLiterature();
+    if (activeDiscussIdx !== null) {
+      renderDrawerContent();
+      renderDrawerFeed();
+    }
   }
 
   /* =========================================================================
@@ -747,6 +1388,8 @@ window.RSITutorial = window.RSITutorial || {};
     initShell();
     initTargetInteractions();
     initLiteratureFilters();
+    initDiscussionDrawer();
     applyLanguage(ns.lang);
+    loadDiscussionCounts();
   });
 })(window.RSITutorial);

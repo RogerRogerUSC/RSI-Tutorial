@@ -3,7 +3,7 @@ window.RSITutorial = window.RSITutorial || {};
 (function (ns) {
   "use strict";
 
-  // Verified paper URL registry (all 55+ URLs HTTP-verified against arXiv / Nature / DOI / Scale)
+  // Verified paper URL registry (all 96+ URLs HTTP-verified against arXiv / Nature / DOI / GitHub / Scale)
   const P = {
     good1965: { label: "Good (1965)", url: "https://doi.org/10.1016/S0065-2458(08)60418-0" },
     godel: { label: "Gödel Machine", url: "https://arxiv.org/abs/cs/0309048" },
@@ -62,11 +62,46 @@ window.RSITutorial = window.RSITutorial || {};
     hgm: { label: "Huxley-Gödel Machine", url: "https://arxiv.org/abs/2510.21614" },
     liveswe: { label: "Live-SWE-agent", url: "https://arxiv.org/abs/2511.13646" },
     memevolve: { label: "MemEvolve", url: "https://arxiv.org/abs/2512.18746" },
+    reasoningbank: { label: "ReasoningBank", url: "https://arxiv.org/abs/2509.25140" },
+    tttdiscover: { label: "TTT-Discover", url: "https://arxiv.org/abs/2601.16175" },
+    sdpo: { label: "SDPO", url: "https://arxiv.org/abs/2601.20802" },
+    trt: { label: "TRT", url: "https://arxiv.org/abs/2602.03094" },
+    toolr0: { label: "Tool-R0", url: "https://arxiv.org/abs/2602.21320" },
+    autoresearch: { label: "autoresearch", url: "https://github.com/karpathy/autoresearch" },
     hyperagents: { label: "Hyperagents", url: "https://arxiv.org/abs/2603.19461" },
+    metaharness: { label: "Meta-Harness", url: "https://arxiv.org/abs/2603.28052" },
+    coevoskills: { label: "CoEvoSkills", url: "https://arxiv.org/abs/2604.01687" },
+    stv: { label: "Self-Trained Verification", url: "https://arxiv.org/abs/2605.30290" },
+    skillsmith: { label: "SkillSmith", url: "https://arxiv.org/abs/2606.01314" },
+    selfharness: { label: "Self-Harness", url: "https://arxiv.org/abs/2606.09498" },
     rqgm: { label: "Red Queen Gödel Machine", url: "https://arxiv.org/abs/2606.26294" },
+    heldout: { label: "Held-Out Selection", url: "https://arxiv.org/abs/2606.28374" },
+    metaskill: { label: "MetaSkill-Evolve", url: "https://arxiv.org/abs/2607.05297" },
+    toollowlat: { label: "Low-Latency Tool-Making", url: "https://arxiv.org/abs/2607.08010" },
+    agentsurvey26: { label: "Agentic SI Survey (2026)", url: "https://arxiv.org/abs/2607.13104" },
+    dynamicrubric: { label: "DynamicRubric", url: "https://arxiv.org/abs/2607.20083" },
     rsibenchdata: { label: "RSIBench-Data", url: "https://arxiv.org/abs/2607.25886" },
     rsibench: { label: "RSI Bench", url: "https://labs.scale.com/leaderboard/rsi-bench" },
-    survey26: { label: "RSI Survey (2026)", url: "https://arxiv.org/abs/2609.11873" }
+    meminflation: { label: "Memory Reward Inflation", url: "https://arxiv.org/abs/2608.00017" },
+    codingsurvey26: { label: "Self-Evolving Coding Survey", url: "https://arxiv.org/abs/2608.03392" },
+    skillmisevo: { label: "Skill Misevolution", url: "https://arxiv.org/abs/2608.12851" },
+    evoharness: { label: "Evo-Harness", url: "https://arxiv.org/abs/2608.15071" },
+    ttisurvey26: { label: "Test-Time SI Survey", url: "https://arxiv.org/abs/2609.01679" },
+    survey26: { label: "RSI Survey (2026)", url: "https://arxiv.org/abs/2609.11873" },
+    dreamrsi: { label: "Dream-RSI", url: "https://arxiv.org/abs/2609.14858" },
+    sift: { label: "SIFT", url: "https://arxiv.org/abs/2609.19526" },
+    rrsi: { label: "RRSI", url: "https://arxiv.org/abs/2609.24972" },
+    aide2: { label: "AIDE²", url: "https://arxiv.org/abs/2609.26457" },
+    safetysurvey26: { label: "Self-Evolving Safety Survey", url: "https://arxiv.org/abs/2610.00093" },
+    sigma: { label: "SIGMA", url: "https://arxiv.org/abs/2610.07935" },
+    mass: { label: "MASS", url: "https://arxiv.org/abs/2610.12176" },
+    ucoe: { label: "UCoE", url: "https://arxiv.org/abs/2610.17609" },
+    continualeval: { label: "Continual Learners Study", url: "https://arxiv.org/abs/2610.25858" },
+    skillinf: { label: "Skill^∞", url: "https://arxiv.org/abs/2610.35434" },
+    ttsp: { label: "Test-Time Self-Play", url: "https://arxiv.org/abs/2611.07367" },
+    sim: { label: "Self-Improvement Memory", url: "https://arxiv.org/abs/2611.18856" },
+    autoorg: { label: "Unscripted Self-Improvement", url: "https://arxiv.org/abs/2611.23219" },
+    ttrsi: { label: "TT-RSI", url: "https://arxiv.org/abs/2611.30965" }
   };
 
   /* =========================================================================
@@ -100,9 +135,9 @@ window.RSITutorial = window.RSITutorial || {};
           papers: [P.star, P.quietstar, P.r1]
         },
         {
-          name: { zh: "Self-Play", en: "Self-Play" },
-          desc: { zh: "通过自身对弈或双角色交互持续产生学习信号", en: "Produce training signal via self-play or dual-role interaction" },
-          papers: [P.alphazero, P.spin, P.azr]
+          name: { zh: "Self-Play & Self-Distillation", en: "Self-Play & Self-Distillation" },
+          desc: { zh: "通过自身博弈或反馈条件下的自蒸馏持续产生密集学习信号", en: "Produce dense learning signals via self-play or feedback-conditioned self-distillation" },
+          papers: [P.alphazero, P.spin, P.azr, P.sdpo, P.ttsp]
         },
         {
           name: { zh: "Self-Rewarding", en: "Self-Rewarding" },
@@ -111,8 +146,8 @@ window.RSITutorial = window.RSITutorial || {};
         },
         {
           name: { zh: "Test-Time Learning", en: "Test-Time Learning" },
-          desc: { zh: "利用测试阶段的无标注输入与自编辑指令在线更新参数", en: "Adapt weights at test time via self-consistency RL or self-edits" },
-          papers: [P.ttrl, P.seal]
+          desc: { zh: "利用测试阶段的经验、自编辑指令或在线 RL 持续更新参数", en: "Adapt weights at test time via online RL, self-edits, or recursive test-time distillation" },
+          papers: [P.ttrl, P.seal, P.tttdiscover, P.ttrsi]
         },
         {
           name: { zh: "Self-Curriculum", en: "Self-Curriculum" },
@@ -121,8 +156,8 @@ window.RSITutorial = window.RSITutorial || {};
         }
       ],
       challenge: {
-        zh: "核心科学问题是：当训练数据和学习信号都来自模型自身时，新能力究竟从哪里产生？主要挑战包括 Model Collapse、错误累积、数据多样性下降、训练稳定性，以及外部可验证信号的必要性。",
-        en: "The central scientific question is where genuinely new capability comes from when data and signals are self-generated. Key bottlenecks include model collapse, error compounding, diversity loss, stability, and dependence on external verifiers."
+        zh: '核心科学问题是：<span class="hl">当训练数据和学习信号都来自模型自身时，新能力究竟从哪里产生？</span>主要挑战包括 <span class="hl">Model Collapse</span>、错误累积、数据多样性下降、训练稳定性，以及外部可验证信号的必要性。',
+        en: 'The central scientific question is <span class="hl">where genuinely new capability comes from</span> when data and signals are self-generated. Key bottlenecks include <span class="hl">model collapse</span>, error compounding, diversity loss, stability, and dependence on external verifiers.'
       }
     },
     {
@@ -173,8 +208,8 @@ window.RSITutorial = window.RSITutorial || {};
         }
       ],
       challenge: {
-        zh: "Promptbreeder 已经触及 meta-level improvement。整体而言提示词优化路线较为成熟，但仅在固定结构里优化文本通常不足以构成完整的 RSI。",
-        en: "Promptbreeder already touches meta-level evolution. Overall, prompt optimization is mature, yet optimizing text inside a fixed workflow rarely suffices for full RSI."
+        zh: 'Promptbreeder 已经触及 meta-level improvement。整体而言提示词优化路线较为成熟，但<span class="hl">仅在固定结构里优化文本通常不足以构成完整的 RSI</span>。',
+        en: 'Promptbreeder already touches meta-level evolution. Overall, prompt optimization is mature, yet <span class="hl">optimizing text inside a fixed workflow rarely suffices for full RSI</span>.'
       }
     },
     {
@@ -214,19 +249,19 @@ window.RSITutorial = window.RSITutorial || {};
           papers: [P.amem]
         },
         {
-          name: { zh: "ACE", en: "ACE" },
-          desc: { zh: "把上下文当作不断演化的策略手册，通过增量更新避免上下文坍塌", en: "Treats contexts as evolving playbooks via incremental delta updates" },
-          papers: [P.ace]
+          name: { zh: "ReasoningBank & ACE", en: "ReasoningBank & ACE" },
+          desc: { zh: "从成功与失败轨迹中提炼对比推理策略，或以增量补丁演化上下文手册避免坍塌", en: "Distills contrastive reasoning strategies and evolves context playbooks incrementally" },
+          papers: [P.reasoningbank, P.ace]
         },
         {
-          name: { zh: "MemEvolve", en: "MemEvolve" },
-          desc: { zh: "不只积累记忆内容，外层循环直接进化编码、检索与管理的记忆架构本身", en: "Meta-evolves the underlying memory encode, retrieve, and manage architecture itself" },
-          papers: [P.memevolve]
+          name: { zh: "MemEvolve, Skill^∞ & SIM", en: "MemEvolve, Skill^∞ & SIM" },
+          desc: { zh: "不只积累记忆内容，外层循环直接进化记忆架构、元技能与跨模型自改进记忆", en: "Meta-evolves memory architectures, recursive meta-skills, and transferable self-improvement memory" },
+          papers: [P.memevolve, P.skillinf, P.sim]
         }
       ],
       challenge: {
-        zh: "核心难点在于区分三个层次：如何积累经验（Experience Accumulation）、如何抽象成跨任务技能（Experience Abstraction），以及如何演进记忆检索与管理机制本身（Memory Evolution）而不引入噪声污染。",
-        en: "Key challenges span accumulation without noise bloat, abstracting trajectories into transferable skills, and evolving the memory architecture itself without contaminating future retrieval."
+        zh: '核心难点在于区分三个层次：经验积累、抽象成跨任务技能，以及<span class="hl">演进记忆检索与管理机制本身</span>而不引入<span class="hl">噪声污染</span>。',
+        en: 'Key challenges span accumulation without noise bloat, abstracting trajectories into transferable skills, and <span class="hl">evolving the memory architecture itself</span> without <span class="hl">contaminating future retrieval</span>.'
       }
     },
     {
@@ -241,14 +276,14 @@ window.RSITutorial = window.RSITutorial || {};
       },
       formulaHtml: 'T<sub>t+1</sub> = T<sub>t</sub> ∪ <span class="rm">Synthesize</span>(τ<sub>t</sub>) &nbsp;→&nbsp; <span class="rm">Verify</span> &amp; <span class="rm">Refine</span>',
       formulaNote: {
-        zh: "Memory 改变智能体「知道什么」，Tool Evolution 改变智能体「能执行什么」",
-        en: "Memory changes what an agent knows, while tool evolution changes what an agent can execute"
+        zh: 'Memory 改变智能体「知道什么」，Tool Evolution 改变智能体<span class="hl">「能执行什么」</span>',
+        en: 'Memory changes what an agent knows, while tool evolution changes <span class="hl">what an agent can execute</span>'
       },
       rows: [
         {
           name: { zh: "Tool Creation (工具创建)", en: "Tool Creation" },
-          desc: { zh: "自主编写新函数或把公开代码仓库封装为可调用工具", en: "Autonomously write utility functions or wrap real code repositories into tools" },
-          papers: [P.latm, P.creator, P.toolmaker]
+          desc: { zh: "自主编写新函数、封装代码仓库，或将高频 SOP 编译为低延迟生产工具", en: "Autonomously write functions, wrap repositories, or compile recurring SOPs into versioned tools" },
+          papers: [P.latm, P.creator, P.toolmaker, P.toollowlat]
         },
         {
           name: { zh: "Tool Refinement (工具打磨)", en: "Tool Refinement" },
@@ -256,14 +291,14 @@ window.RSITutorial = window.RSITutorial || {};
           papers: [P.toolmaker, P.creator]
         },
         {
-          name: { zh: "Tool Composition (工具组合)", en: "Tool Composition" },
-          desc: { zh: "把基础原子工具组合成高阶复合可执行技能", en: "Compose primitive tools into higher-order reusable executable skills" },
-          papers: [P.voyager]
+          name: { zh: "Tool & Skill Co-Evolution (工具与技能共演化)", en: "Tool & Skill Co-Evolution" },
+          desc: { zh: "将原子工具组合成高阶可执行技能，并在上下文约束下协同剪枝与演化", en: "Compose tools into higher-order skills and co-evolve both under context limits" },
+          papers: [P.voyager, P.skillsmith]
         },
         {
-          name: { zh: "Tool Selection & Discovery", en: "Tool Selection & Discovery" },
-          desc: { zh: "学习在恰当时机路由工具，并自主发现外部可用能力", en: "Learn when to invoke tools and autonomously discover external capabilities" },
-          papers: [P.latm, P.toolmaker]
+          name: { zh: "Zero-Data Tool Self-Play (零数据工具自博弈)", en: "Zero-Data Tool Self-Play" },
+          desc: { zh: "学习在恰当时机路由工具，并通过生成器与解题者自博弈扩展工具能力边界", en: "Learn tool routing and push tool-use frontiers via zero-data Generator-Solver self-play" },
+          papers: [P.latm, P.toolr0]
         }
       ],
       challenge: {
@@ -323,14 +358,24 @@ window.RSITutorial = window.RSITutorial || {};
           papers: [P.hgm]
         },
         {
-          name: { zh: "Live-SWE-agent", en: "Live-SWE-agent" },
-          desc: { zh: "在真实软件任务执行过程中即时动态演进自身脚手架与专用工具", en: "Dynamically evolves its own scaffold and custom tools on the fly during task execution" },
-          papers: [P.liveswe]
+          name: { zh: "Live-SWE-agent & autoresearch", en: "Live-SWE-agent & autoresearch" },
+          desc: { zh: "在真实软件工程或夜间训练循环中持续演化自身脚手架与实验代码", en: "Continuously evolves scaffolds at runtime or iterates ML training code autonomously overnight" },
+          papers: [P.liveswe, P.autoresearch]
+        },
+        {
+          name: { zh: "Meta-Harness & RRSI (2026)", en: "Meta-Harness & RRSI (2026)" },
+          desc: { zh: "外层搜索端到端优化模型脚手架代码，并引入正则化约束防止基准过拟合", en: "End-to-end outer-loop harness optimization with explicit regularization for OOD generalization" },
+          papers: [P.metaharness, P.rrsi, P.selfharness]
+        },
+        {
+          name: { zh: "AIDE² (2026)", en: "AIDE² (2026)" },
+          desc: { zh: "让前沿 AI 科研智能体连续多日递归改写自身搜索策略与记忆代码，并泛化至域外科研任务", en: "Multi-day autonomous RSI loop where an AI research agent rewrites its own search and memory code" },
+          papers: [P.aide2]
         }
       ],
       challenge: {
-        zh: "本质上是由 LLM 驱动的、在离散程序空间中的系统优化。核心瓶颈在于高昂的沙盒评测开销、基准过拟合以及非单调的「技能污染」。",
-        en: "Fundamentally LLM-driven system optimization in discrete program space. Main bottlenecks include high sandbox evaluation cost, benchmark overfitting, and non-monotonic regressions."
+        zh: '本质上是由 LLM 驱动的、<span class="hl">在离散程序空间中的系统优化</span>。核心瓶颈在于高昂的沙盒评测开销、<span class="hl">基准过拟合</span>以及非单调的<span class="hl">「技能污染」</span>。',
+        en: 'Fundamentally LLM-driven <span class="hl">system optimization in discrete program space</span>. Main bottlenecks include high sandbox evaluation cost, <span class="hl">benchmark overfitting</span>, and <span class="hl">non-monotonic regressions</span>.'
       }
     },
     {
@@ -340,8 +385,8 @@ window.RSITutorial = window.RSITutorial || {};
       short: { zh: "Evaluator-level", en: "Evaluator-level" },
       title: { zh: "1.6 Evaluator-level Self-Improvement（评估器层）", en: "1.6 Evaluator-level Self-Improvement" },
       summary: {
-        zh: "容易被忽略却决定整个 RSI 上限的关键方向。大多数系统假设存在固定评估器 E，但若评估器本身有偏差，持续优化只会加速跑向错误目标。",
-        en: "An often overlooked yet decisive direction. If the evaluator E is flawed or static, persistent self-improvement simply accelerates optimization toward the wrong proxy."
+        zh: '容易被忽略却决定整个 RSI 上限的关键方向。大多数系统假设存在固定评估器 E，但若评估器本身有偏差，持续优化只会<span class="hl">加速跑向错误目标</span>。',
+        en: 'An often overlooked yet decisive direction. If the evaluator E is flawed or static, persistent self-improvement simply <span class="hl">accelerates optimization toward the wrong proxy</span>.'
       },
       formulaHtml: 'A<sub>t+1</sub> = U(A<sub>t</sub>, E<sub>t</sub>), &nbsp;&nbsp; E<sub>t+1</sub> = V(E<sub>t</sub>, A<sub>t</sub>, F<sub>t</sub>)',
       formulaNote: {
@@ -356,18 +401,18 @@ window.RSITutorial = window.RSITutorial || {};
         },
         {
           name: { zh: "Verifier & Critic Learning", en: "Verifier & Critic Learning" },
-          desc: { zh: "无人工标注合成数据迭代自举更强评判器，提升错误诊断与验证精度", en: "Bootstraps stronger synthetic-data judges and error-diagnosis critics" },
-          papers: [P.selftaughteval, P.score]
+          desc: { zh: "无人工标注合成数据或利用参考解不对称性自训练更强验证器，突破推理与 RL 上限", en: "Bootstraps stronger judges from synthetic data or reference-conditioned self-trained verification" },
+          papers: [P.selftaughteval, P.score, P.stv]
         },
         {
           name: { zh: "Rubric & Evaluator Co-Evolution", en: "Rubric & Evaluator Co-Evolution" },
-          desc: { zh: "在固定锚点约束下让智能体与评估器分阶段共演化，突破静态评测天花板", en: "Co-evolves agents and judges across epochs anchored by ground-truth checkpoints" },
-          papers: [P.rqgm]
+          desc: { zh: "在锚点约束下让智能体、动态评分细则与可执行验证器协同演化，突破静态评测天花板", en: "Co-evolves agents, dynamic response-set rubrics, and executable verifiers beyond static ceilings" },
+          papers: [P.rqgm, P.dynamicrubric, P.ucoe, P.coevoskills]
         }
       ],
       challenge: {
-        zh: "核心科学问题是如何在评估器持续演化的同时避免 Reward Hacking、评测过拟合和自我确认循环（Self-Confirming Feedback Loops）。2026 年综述已将其列为独立关键方向。",
-        en: "The core challenge is preventing reward hacking, evaluation overfitting, and self-confirming feedback loops when the evaluator itself changes over time."
+        zh: '核心科学问题是如何在评估器持续演化的同时避免 <span class="hl">Reward Hacking</span>、评测过拟合和<span class="hl">自我确认循环（Self-Confirming Feedback Loops）</span>。2026 年综述已将其列为独立关键方向。',
+        en: 'The core challenge is preventing <span class="hl">reward hacking</span>, evaluation overfitting, and <span class="hl">self-confirming feedback loops</span> when the evaluator itself changes over time.'
       }
     },
     {
@@ -402,9 +447,9 @@ window.RSITutorial = window.RSITutorial || {};
           papers: [P.promptbreeder]
         },
         {
-          name: { zh: "Hyperagents", en: "Hyperagents" },
-          desc: { zh: "将任务 Agent 与 Meta-Agent 合并为单一可编辑程序，直接改写元改进逻辑本身", en: "Unifies task agent and meta-agent into one self-editable program for metacognitive self-modification" },
-          papers: [P.hyperagents]
+          name: { zh: "Hyperagents, Dream-RSI & MASS (2026)", en: "Hyperagents, Dream-RSI & MASS (2026)" },
+          desc: { zh: "将任务主体与元改进器统一为可自编辑程序，或借助演化世界模拟器与多智能体自监督闭环递归提升", en: "Unifies task and meta agents, dreams in evolving replay worlds, or closes multi-agent self-supervision loops" },
+          papers: [P.hyperagents, P.dreamrsi, P.mass, P.autoorg]
         },
         {
           name: { zh: "Learned Optimizers", en: "Learned Optimizers" },
@@ -413,8 +458,8 @@ window.RSITutorial = window.RSITutorial || {};
         }
       ],
       challenge: {
-        zh: "必须保持清醒：架构上「允许改进器修改自身」并不等于已经实证证明「改进能力随代数持续增强」。后者仍需严格的跨代控制实验验证。",
-        en: "Allowing an improver to edit its own code does not automatically prove its improvement capability keeps accelerating. Independent empirical proof remains required."
+        zh: '必须保持清醒：架构上<span class="hl">「允许改进器修改自身」并不等于已经实证证明「改进能力随代数持续增强」</span>。后者仍需严格的跨代控制实验验证。',
+        en: '<span class="hl">Allowing an improver to edit its own code does not automatically prove its improvement capability keeps accelerating</span>. Independent empirical proof remains required.'
       }
     }
   ];
@@ -454,18 +499,18 @@ window.RSITutorial = window.RSITutorial || {};
         en: "Formulates agent design as a combinatorial space explored via MCTS, beam search, or surrogates."
       },
       optView: { zh: "序列化组合搜索 (Sequential Combinatorial Search)", en: "Sequential combinatorial search" },
-      papers: [P.aflow, P.agentsquare, P.hgm]
+      papers: [P.aflow, P.agentsquare, P.hgm, P.sift, P.dreamrsi]
     },
     {
       id: "learning",
       num: "04",
       title: { zh: "Learning-based Optimization（参数与策略学习）", en: "Learning-based Optimization" },
       desc: {
-        zh: "利用 SFT、强化学习、偏好优化或学习型优化器直接更新模型权重或元改进策略。",
-        en: "Updates weights or improvement policies via SFT, RL, preference optimization, or learned optimizers."
+        zh: "利用 SFT、强化学习、偏好优化、自蒸馏或学习型优化器直接更新模型权重或元改进策略。",
+        en: "Updates weights or improvement policies via SFT, RL, self-distillation, or learned optimizers."
       },
       optView: { zh: "学习改进策略或优化器本身 (Meta / Policy Learning)", en: "Learning an improvement policy or optimizer directly" },
-      papers: [P.star, P.rest, P.selfreward, P.azr, P.seal, P.velo]
+      papers: [P.star, P.azr, P.seal, P.tttdiscover, P.sdpo, P.velo]
     },
     {
       id: "experience",
@@ -476,7 +521,7 @@ window.RSITutorial = window.RSITutorial || {};
         en: "Distills trajectories into persistent memory graphs, evolving playbooks, or executable skill libraries."
       },
       optView: { zh: "历史依赖型非参数适应 (History-Dependent Adaptation)", en: "History-dependent non-parametric adaptation" },
-      papers: [P.voyager, P.expel, P.amem, P.ace, P.memevolve]
+      papers: [P.voyager, P.reasoningbank, P.ace, P.memevolve, P.skillinf, P.sim]
     },
     {
       id: "program",
@@ -487,7 +532,7 @@ window.RSITutorial = window.RSITutorial || {};
         en: "Leverages Turing-complete code space so LLMs synthesize or directly patch executable agent source code."
       },
       optView: { zh: "离散程序空间优化 (Discrete Program-Space Optimization)", en: "Discrete program-space optimization" },
-      papers: [P.stop, P.adas, P.godelagent, P.sica, P.liveswe]
+      papers: [P.stop, P.adas, P.godelagent, P.metaharness, P.rrsi, P.aide2]
     },
     {
       id: "coevolution",
@@ -498,7 +543,7 @@ window.RSITutorial = window.RSITutorial || {};
         en: "Couples solvers, challengers, evaluators, and meta-agents so co-evolving roles push frontiers upward."
       },
       optView: { zh: "非平稳多主体博弈与元优化 (Co-Evolutionary / Meta-Opt)", en: "Non-stationary multi-agent game & meta-optimization" },
-      papers: [P.poet, P.rzero, P.azr, P.hyperagents, P.rqgm]
+      papers: [P.poet, P.azr, P.hyperagents, P.rqgm, P.mass, P.dynamicrubric]
     }
   ];
 
@@ -589,8 +634,8 @@ window.RSITutorial = window.RSITutorial || {};
       agentAnchors: [P.selfrefine],
       modelAnchors: [P.cannotselfcorrect],
       status: {
-        zh: "高度成熟。研究表明缺乏外部验证反馈的纯内在修正很容易在复杂推理上失效。",
-        en: "Well-understood. Intrinsic refinement without external verifiers frequently degrades complex reasoning."
+        zh: '高度成熟。研究表明<span class="hl">缺乏外部验证反馈的纯内在修正</span>很容易在复杂推理上失效。',
+        en: 'Well-understood. <span class="hl">Intrinsic refinement without external verifiers</span> frequently degrades complex reasoning.'
       }
     },
     {
@@ -620,8 +665,8 @@ window.RSITutorial = window.RSITutorial || {};
         zh: "直接改写系统代码结构、工具链、控制流或同步演进自出题与自解题能力，突破固定脚手架限制。",
         en: "Directly alters agent source code, workflows, tools, or co-evolves task curricula alongside the solver."
       },
-      agentAnchors: [P.adas, P.godelagent, P.dgm, P.sica, P.hgm, P.liveswe],
-      modelAnchors: [P.azr, P.rzero, P.selfreward],
+      agentAnchors: [P.adas, P.dgm, P.hgm, P.metaharness, P.rrsi, P.autoresearch],
+      modelAnchors: [P.azr, P.rzero, P.tttdiscover, P.sdpo, P.ttrsi],
       status: {
         zh: "2025 至 2026 年最活跃的突破前沿，已在软件工程与算法发现基准上验证了受控闭环。",
         en: "Hottest frontier of 2025–2026 with verified bounded loops across software engineering and algorithm discovery."
@@ -637,11 +682,11 @@ window.RSITutorial = window.RSITutorial || {};
         zh: "不仅修改执行任务的系统，还把变异策略、记忆架构、评估裁判或元搜索逻辑纳入可改写范围。",
         en: "Brings mutation operators, memory architectures, judges, or meta-agent search logic inside the editable boundary."
       },
-      agentAnchors: [P.stop, P.promptbreeder, P.memevolve, P.hyperagents, P.rqgm],
-      modelAnchors: [P.seal, P.metareward, P.velo],
+      agentAnchors: [P.stop, P.hyperagents, P.rqgm, P.aide2, P.dreamrsi, P.mass, P.skillinf],
+      modelAnchors: [P.seal, P.metareward, P.stv, P.dynamicrubric, P.velo],
       status: {
-        zh: "已在受限沙盒环境中展示出可行机制，但尚缺乏跨多代持续加速的强实证。",
-        en: "Demonstrated in constrained sandboxes, yet sustained multi-generation acceleration remains under investigation."
+        zh: '已在受限沙盒环境中展示出可行机制，但<span class="hl">尚缺乏跨多代持续加速的强实证</span>。',
+        en: 'Demonstrated in constrained sandboxes, yet <span class="hl">sustained multi-generation acceleration remains under investigation</span>.'
       }
     },
     {
@@ -657,8 +702,8 @@ window.RSITutorial = window.RSITutorial || {};
       agentAnchors: [P.godel, P.aiga],
       modelAnchors: [P.rsibench, P.rsibenchdata],
       status: {
-        zh: "尚未得到充分验证。2026 年的 RSI Bench 等评测显示前沿智能体在长程科研判断与防退化上仍有显著缺口。",
-        en: "Not yet substantiated. 2026 benchmarks like RSI Bench show wide gaps in long-horizon judgment and non-regressive progress."
+        zh: '<span class="hl">尚未得到充分验证</span>。2026 年的 RSI Bench 等评测显示前沿智能体在长程科研判断与防退化上仍有显著缺口。',
+        en: '<span class="hl">Not yet substantiated</span>. 2026 benchmarks like RSI Bench show wide gaps in long-horizon judgment and non-regressive progress.'
       }
     }
   ];
@@ -691,8 +736,8 @@ window.RSITutorial = window.RSITutorial || {};
       label: { zh: "7×24 自动调优脚本", en: "24/7 Auto-Tuning Script" },
       zone: { zh: "高自治、低递归 (L1)", en: "High Autonomy, Low Recursion (L1)" },
       desc: {
-        zh: "全自动无人值守运行，运行自治度极高，但由于更新规则与算法完全写死，依然停留在迭代式 Self-Improvement。",
-        en: "Runs unattended around the clock with high operational autonomy, yet its fixed optimization script keeps it at iterative Self-Improvement (L1)."
+        zh: '全自动无人值守运行，<span class="hl">运行自治度极高</span>，但由于更新规则与算法完全写死，依然只停留在<span class="hl">迭代式 Self-Improvement (L1)</span>。',
+        en: 'Runs unattended around the clock with <span class="hl">high operational autonomy</span>, yet its fixed optimization script keeps it at <span class="hl">iterative Self-Improvement (L1)</span>.'
       },
       papers: []
     },
@@ -747,8 +792,8 @@ window.RSITutorial = window.RSITutorial || {};
       label: { zh: "STOP / Promptbreeder", en: "STOP / Promptbreeder" },
       zone: { zh: "受控自治、元算子改写 (L3)", en: "Gated Autonomy, Meta-Recursion (L3)" },
       desc: {
-        zh: "运行在人类设定的实验沙盒内（中低自治），却直接把优化程序或变异策略纳入可改写边界，属于典型的高递归机制。",
-        en: "Operates inside human-bounded sandboxes while directly rewriting its own optimizer or mutation prompt (L3)."
+        zh: '运行在人类设定的实验沙盒内（<span class="hl">中低自治</span>），却直接把优化程序或变异策略纳入可改写边界，属于典型的<span class="hl">高递归机制 (L3)</span>。',
+        en: 'Operates inside <span class="hl">human-bounded sandboxes</span> while directly <span class="hl">rewriting its own optimizer or mutation prompt (L3)</span>.'
       },
       papers: [P.stop, P.promptbreeder]
     },
@@ -808,70 +853,70 @@ window.RSITutorial = window.RSITutorial || {};
       num: "01",
       group: "opt",
       dir: "Improvement Dynamics",
-      q: { zh: "自我改进过程的性能如何随迭代演化，何时饱和、振荡或发散？", en: "How does capability evolve across iterations, and when does it saturate, oscillate, or diverge?" },
+      q: { zh: '自我改进过程的性能如何随迭代演化，何时<span class="hl">饱和、振荡或发散</span>？', en: 'How does capability evolve across iterations, and when does it <span class="hl">saturate, oscillate, or diverge</span>?' },
       rel: "Optimization, Learning Dynamics"
     },
     {
       num: "02",
       group: "opt",
       dir: "Improvement Efficiency",
-      q: { zh: "如何以更少的沙盒评估次数与 Token 开销换取更大的有效提升？", en: "How can systems extract larger capability gains per evaluation call and token budget?" },
+      q: { zh: '如何以<span class="hl">更少的沙盒评估次数与 Token 开销</span>换取更大的有效提升？', en: 'How can systems extract larger capability gains <span class="hl">per evaluation call and token budget</span>?' },
       rel: "Zeroth-Order & Black-Box Optimization"
     },
     {
       num: "03",
       group: "opt",
       dir: "Credit Assignment",
-      q: { zh: "在包含模型、提示、记忆、工具与工作流的多组件系统中，究竟应该修改哪个组件？", en: "Across model, prompts, memory, tools, and workflows, which component actually caused success or failure?" },
+      q: { zh: '在包含模型、提示、记忆、工具与工作流的多组件系统中，<span class="hl">究竟应该修改哪个组件</span>？', en: 'Across model, prompts, memory, tools, and workflows, <span class="hl">which component actually caused</span> success or failure?' },
       rel: "RL, Causal Inference"
     },
     {
       num: "04",
       group: "opt",
       dir: "Meta-Optimization",
-      q: { zh: "如何学习或演化出真正更好的自我改进策略，而非偶然过拟合？", en: "How do we learn genuinely superior self-improvement operators rather than overfitting one task suite?" },
+      q: { zh: '如何学习或演化出<span class="hl">真正更好的自我改进策略</span>，而非偶然过拟合？', en: 'How do we learn <span class="hl">genuinely superior self-improvement operators</span> rather than overfitting one task suite?' },
       rel: "Meta-Learning"
     },
     {
       num: "05",
       group: "evo",
       dir: "Generalization",
-      q: { zh: "在一组基准或沙盒任务上获得的自改进，能否可靠迁移到未见过的新任务与新领域？", en: "Do self-modifications validated on one benchmark transfer reliably to unseen tasks and domains?" },
+      q: { zh: '在一组基准或沙盒任务上获得的自改进，能否<span class="hl">可靠迁移到未见过的新任务与新领域</span>？', en: 'Do self-modifications validated on one benchmark <span class="hl">transfer reliably to unseen tasks and domains</span>?' },
       rel: "Transfer Learning"
     },
     {
       num: "06",
       group: "evo",
       dir: "Open-Ended Evolution",
-      q: { zh: "如何避免搜索停滞、陷入局部最优以及多样性坍塌？", en: "How do we avoid search stagnation, local traps, and behavioral diversity collapse?" },
+      q: { zh: '如何避免<span class="hl">搜索停滞、陷入局部最优以及多样性坍塌</span>？', en: 'How do we avoid <span class="hl">search stagnation, local traps, and behavioral diversity collapse</span>?' },
       rel: "Evolutionary Computation, Quality-Diversity"
     },
     {
       num: "07",
       group: "evo",
       dir: "Co-Optimization",
-      q: { zh: "如何打通模型权重、脚手架代码、训练数据与训练算法的跨组件联合优化？", en: "How can weights, agent harnesses, training data, and trainers be jointly co-optimized?" },
+      q: { zh: '如何打通模型权重、脚手架代码、训练数据与训练算法的<span class="hl">跨组件联合优化</span>？', en: 'How can weights, agent harnesses, training data, and trainers be <span class="hl">jointly co-optimized</span>?' },
       rel: "Joint Optimization, Systems ML"
     },
     {
       num: "08",
       group: "safe",
       dir: "Evaluator Co-Evolution",
-      q: { zh: "当评估器随系统一起演化时，如何保证评判信号依然可靠、不漂移？", en: "How do we keep co-evolving evaluators grounded and immune to self-confirming drift?" },
+      q: { zh: '当评估器随系统一起演化时，如何保证评判信号依然可靠、<span class="hl">不发生自我确认漂移</span>？', en: 'How do we keep co-evolving evaluators grounded and <span class="hl">immune to self-confirming drift</span>?' },
       rel: "Alignment, Reward Learning"
     },
     {
       num: "09",
       group: "safe",
       dir: "Continual Improvement",
-      q: { zh: "如何在长期持续自修改中避免遗忘已有技能或引入非单调退化（Skill Contamination）？", en: "How do we prevent catastrophic forgetting and non-monotonic skill contamination over long horizons?" },
+      q: { zh: '如何在长期持续自修改中避免遗忘已有技能或引入<span class="hl">非单调退化（Skill Contamination）</span>？', en: 'How do we prevent catastrophic forgetting and <span class="hl">non-monotonic skill contamination</span> over long horizons?' },
       rel: "Continual Learning"
     },
     {
       num: "10",
       group: "safe",
       dir: "RSI Safety",
-      q: { zh: "如何对系统的自我修改进行形式验证、权限隔离、行为约束与安全回滚？", en: "How do we verify, sandbox, constrain, and safely roll back autonomous self-modifications?" },
+      q: { zh: '如何对系统的自我修改进行<span class="hl">形式验证、权限隔离、行为约束与安全回滚</span>？', en: 'How do we <span class="hl">verify, sandbox, constrain, and safely roll back</span> autonomous self-modifications?' },
       rel: "AI Safety, Formal Verification"
     }
   ];
@@ -893,7 +938,7 @@ window.RSITutorial = window.RSITutorial || {};
     {
       year: "2003/06", target: "meta", tier: "milestone", level: "L3",
       title: { zh: "Gödel Machine", en: "Gödel Machines: Self-Referential Universal Problem Solvers" },
-      authors: "Jürgen Schmidhuber",
+      authors: "Jürgen Schmidhuber (IDSIA)",
       desc: { zh: "给出首个形式化自指求解器框架：定理证明器严格证明期望效用递增后才执行自改写。", en: "First formal self-referential solver rewriting any code once higher expected utility is proved." },
       links: [{ label: "arXiv:cs/0309048", url: P.godel.url }]
     },
@@ -907,14 +952,14 @@ window.RSITutorial = window.RSITutorial || {};
     {
       year: "2019", target: "meta", tier: "impact", level: "L2",
       title: { zh: "POET: 环境与智能体开放式协同进化", en: "POET: Paired Open-Ended Trailblazer" },
-      authors: "Rui Wang, Joel Lehman, Jeff Clune, Kenneth O. Stanley",
+      authors: "Rui Wang, Joel Lehman, Jeff Clune, Kenneth O. Stanley (Uber AI)",
       desc: { zh: "让环境难度与求解策略成对协同进化并跨任务迁移踩脚石，启发开放式课程演进。", en: "Co-evolves environments and paired agents with cross-environment stepping-stone transfer." },
       links: [{ label: "arXiv:1901.01753", url: P.poet.url }]
     },
     {
       year: "2019", target: "meta", tier: "milestone", level: "L3",
       title: { zh: "AI-GAs: 生成 AI 的算法范式", en: "AI-GAs: AI-Generating Algorithms" },
-      authors: "Jeff Clune",
+      authors: "Jeff Clune (Uber AI)",
       desc: { zh: "提出元学习架构、元学习算法与自动生成环境三大支柱，直接孕育 ADAS 与 DGM。", en: "Articulated the three-pillar AI-generating algorithm vision inspiring ADAS and DGM." },
       links: [{ label: "arXiv:1905.10985", url: P.aiga.url }]
     },
@@ -935,7 +980,7 @@ window.RSITutorial = window.RSITutorial || {};
     {
       year: "2022", target: "prompt", tier: "impact", level: "L1",
       title: { zh: "APE: 自动指令工程师", en: "APE: Large Language Models Are Human-Level Prompt Engineers" },
-      authors: "Yongchao Zhou et al.",
+      authors: "Yongchao Zhou et al. (Toronto / Vector)",
       desc: { zh: "将指令生成视为程序合成与打分筛选问题，自动生成达到人类专家水准的 Prompt。", en: "Frames automatic prompt generation as candidate synthesis and score-based selection." },
       links: [{ label: "arXiv:2211.01910", url: P.ape.url }]
     },
@@ -956,21 +1001,21 @@ window.RSITutorial = window.RSITutorial || {};
     {
       year: "2023", target: "memory", tier: "impact", level: "L1",
       title: { zh: "Reflexion: 语言反思情景记忆", en: "Reflexion: Language Agents with Verbal RL" },
-      authors: "Noah Shinn et al.",
+      authors: "Noah Shinn et al. (Northeastern)",
       desc: { zh: "把任务失败信号压缩为语言反思存入情景记忆，无需更新权重即可跨轮次纠错。", en: "Converts environment failures into verbal reflections stored in episodic memory across trials." },
       links: [{ label: "arXiv:2303.11366", url: P.reflexion.url }]
     },
     {
       year: "2023", target: "prompt", tier: "impact", level: "L0",
       title: { zh: "Self-Refine: 推理期自我反馈迭代", en: "Self-Refine: Iterative Refinement with Self-Feedback" },
-      authors: "Aman Madaan et al.",
+      authors: "Aman Madaan et al. (CMU / AI2)",
       desc: { zh: "提出单模型「生成、批评、重写」推理期循环，成为区分 L0 修正与持久自改进的参照。", en: "Canonical L0 inference-time generate-critique-refine loop with no persistent state update." },
       links: [{ label: "arXiv:2303.17651", url: P.selfrefine.url }]
     },
     {
       year: "2023", target: "tool", tier: "notable", level: "L1",
       title: { zh: "CREATOR: 解耦抽象造工具与具体执行", en: "CREATOR: Tool Creation for Disentangling Reasoning" },
-      authors: "Cheng Qian et al.",
+      authors: "Cheng Qian et al. (Tsinghua / UIUC)",
       desc: { zh: "让大模型先为特定问题域编写专用代码工具并验证，再调用工具完成精确推理。", en: "Disentangles abstract code-tool synthesis from concrete execution on math and tabular tasks." },
       links: [{ label: "arXiv:2305.14318", url: P.creator.url }]
     },
@@ -1155,7 +1200,7 @@ window.RSITutorial = window.RSITutorial || {};
     {
       year: "2024", target: "architecture", tier: "notable", level: "L1",
       title: { zh: "AFlow: 基于 MCTS 的工作流代码搜索", en: "AFlow: Automating Agentic Workflow Generation" },
-      authors: "Jiayi Zhang et al. (ICLR 2025 Oral)",
+      authors: "Jiayi Zhang et al. (HKUST-GZ / RUC, ICLR 2025 Oral)",
       desc: { zh: "用代码节点图表示工作流并结合 MCTS 与执行反馈自动搜寻高性价比智能体结构。", en: "Applies MCTS over code-represented agent workflows guided by execution feedback." },
       links: [{ label: "arXiv:2410.10762", url: P.aflow.url }]
     },
@@ -1169,14 +1214,14 @@ window.RSITutorial = window.RSITutorial || {};
     {
       year: "2025", target: "tool", tier: "notable", level: "L1",
       title: { zh: "ToolMaker: 将论文与仓库自动转化为工具", en: "ToolMaker: LLM Agents Making Agent Tools" },
-      authors: "Georg Wölflein et al.",
+      authors: "Georg Wölflein et al. (St Andrews / Heidelberg)",
       desc: { zh: "自主配置依赖环境、将真实开源代码库封装为兼容工具并通过闭环报错自修复保证可用性。", en: "Autonomously converts public code repositories into verified agent tools via closed-loop debugging." },
       links: [{ label: "arXiv:2502.11705", url: P.toolmaker.url }]
     },
     {
       year: "2025", target: "memory", tier: "notable", level: "L1",
       title: { zh: "A-MEM: 卡片盒式自组织智能体记忆", en: "A-MEM: Agentic Memory for LLM Agents" },
-      authors: "Wujiang Xu et al.",
+      authors: "Wujiang Xu et al. (Rutgers)",
       desc: { zh: "借鉴 Zettelkasten 建立动态互联记忆网络，写入新记忆时自动触发历史记忆属性演化。", en: "Zettelkasten-inspired dynamic memory network where new memories actively refine historical entries." },
       links: [{ label: "arXiv:2502.12110", url: P.amem.url }]
     },
@@ -1190,7 +1235,7 @@ window.RSITutorial = window.RSITutorial || {};
     {
       year: "2025", target: "architecture", tier: "notable", level: "L2",
       title: { zh: "SICA: 自我改进编程智能体", en: "SICA: A Self-Improving Coding Agent" },
-      authors: "Maxime Robeyns, Martin Szummer, Laurence Aitchison",
+      authors: "Maxime Robeyns, Martin Szummer, Laurence Aitchison (Bristol / iGent AI)",
       desc: { zh: "编程智能体直接反思并编辑自身源代码与工具集，不改权重在 SWE-bench Verified 自主提分。", en: "Coding agent edits its own source code via reflection to improve on SWE-bench Verified without weight updates." },
       links: [{ label: "arXiv:2504.15228", url: P.sica.url }]
     },
@@ -1211,7 +1256,7 @@ window.RSITutorial = window.RSITutorial || {};
     {
       year: "2025", target: "architecture", tier: "milestone", level: "L2",
       title: { zh: "Darwin Gödel Machine (DGM)", en: "Darwin Gödel Machine: Open-Ended Evolution of Self-Improving Agents" },
-      authors: "Jenny Zhang, Shengran Hu, Cong Lu, Robert Lange, Jeff Clune",
+      authors: "Jenny Zhang, Shengran Hu, Cong Lu, Robert Lange, Jeff Clune (Sakana AI / UBC)",
       desc: { zh: "以实证基准与开放式达尔文档案替代不可判定的数学证明，让升级后的代码智能体成为下一代自编辑者。", en: "Combines self-code-rewriting with an open-ended Darwinian archive validated on empirical coding benchmarks." },
       links: [{ label: "arXiv:2505.22954", url: P.dgm.url }]
     },
@@ -1232,7 +1277,7 @@ window.RSITutorial = window.RSITutorial || {};
     {
       year: "2025", target: "prompt", tier: "impact", level: "L1",
       title: { zh: "GEPA: 反思与 Pareto 前沿提示进化", en: "GEPA: Reflective Prompt Evolution Can Outperform RL" },
-      authors: "Lakshya A. Agrawal, Omar Khattab, Matei Zaharia et al.",
+      authors: "Lakshya A. Agrawal, Omar Khattab, Matei Zaharia et al. (UC Berkeley / Stanford)",
       desc: { zh: "结合执行轨迹文本反思与 Pareto 前沿进化，在极少采样次数下超越传统强化学习微调。", en: "Couples textual trajectory reflection with Pareto-frontier selection, outperforming RL with far fewer rollouts." },
       links: [{ label: "arXiv:2507.19457", url: P.gepa.url }]
     },
@@ -1256,6 +1301,13 @@ window.RSITutorial = window.RSITutorial || {};
       authors: "Robert Tjarko Lange, Yuki Imajuku, Edoardo Cetin (Sakana AI)",
       desc: { zh: "引入新颖度拒绝采样与多臂老虎机 LLM 集成调度，以极低采样预算发现新算法与 MoE 损失函数。", en: "Improves sample efficiency of evolutionary code search via novelty rejection sampling and bandit LLM ensembles." },
       links: [{ label: "arXiv:2509.19349", url: P.shinkaevolve.url }]
+    },
+    {
+      year: "2025", target: "memory", tier: "impact", level: "L1",
+      title: { zh: "ReasoningBank: 基于推理记忆的智能体自演化", en: "ReasoningBank: Scaling Agent Self-Evolving with Reasoning Memory" },
+      authors: "Siru Ouyang, Jun Yan, Tomas Pfister et al. (Google Cloud AI / UIUC / Yale, ICLR 2026)",
+      desc: { zh: "同时从成功与失败轨迹中提炼对比性通用推理策略，将持久记忆积累与测试时扩展深度打通。", en: "Distills contrastive generalizable reasoning strategies from both successes and failures to couple memory with test-time scaling." },
+      links: [{ label: "arXiv:2509.25140", url: P.reasoningbank.url }]
     },
     {
       year: "2025", target: "memory", tier: "notable", level: "L1",
@@ -1286,6 +1338,41 @@ window.RSITutorial = window.RSITutorial || {};
       links: [{ label: "arXiv:2512.18746", url: P.memevolve.url }]
     },
     {
+      year: "2026", target: "model", tier: "milestone", level: "L2",
+      title: { zh: "TTT-Discover: 测试时强化学习科学发现", en: "TTT-Discover: Learning to Discover at Test Time" },
+      authors: "Mert Yuksekgonul et al. (Stanford / Together AI)",
+      desc: { zh: "在测试阶段对单个开放难题执行持续强化学习训练，用开源模型在数学、GPU 内核与算法发现上刷新前沿记录。", en: "Applies reinforcement learning directly at test time on individual hard open problems, setting new records in math, GPU kernels, and algorithms." },
+      links: [{ label: "arXiv:2601.16175", url: P.tttdiscover.url }]
+    },
+    {
+      year: "2026", target: "model", tier: "milestone", level: "L2",
+      title: { zh: "SDPO: 基于自蒸馏的强化学习策略优化", en: "SDPO: Reinforcement Learning via Self-Distillation" },
+      authors: "Jonas Hübotter et al. (ETH Zurich / MPI / MIT / Stanford)",
+      desc: { zh: "把接收丰富环境报错与裁判文本反馈后的自身当作自教师，以 Token 级自蒸馏破解稀疏标量奖励的信用分配瓶颈。", en: "Treats the policy conditioned on rich environment feedback as a self-teacher, delivering dense token-level credit assignment without an external teacher." },
+      links: [{ label: "arXiv:2601.20802", url: P.sdpo.url }]
+    },
+    {
+      year: "2026", target: "model", tier: "notable", level: "L1",
+      title: { zh: "TRT: 无外部反馈的测试时递归思考", en: "Test-time Recursive Thinking: Self-Improvement without External Feedback" },
+      authors: "Yufan Zhuang, Chandan Singh, Liyuan Liu, Weizhu Chen et al. (Microsoft Research / UCSD)",
+      desc: { zh: "在无真值奖励条件下，通过自身成对排序与策略递归更新持续提升推理阶段解题能力。", en: "Iteratively upgrades inference-time reasoning without ground-truth rewards via self-judgment ranking and pairwise strategy updates." },
+      links: [{ label: "arXiv:2602.03094", url: P.trt.url }]
+    },
+    {
+      year: "2026", target: "tool", tier: "impact", level: "L2",
+      title: { zh: "Tool-R0: 零数据工具学习自演化智能体", en: "Tool-R0: Self-Evolving LLM Agents for Tool-Learning from Zero Data" },
+      authors: "Emre Can Acikgoz et al. (UIUC / ETH Zurich)",
+      desc: { zh: "构建零数据条件下的生成器与解题者自博弈强化学习框架，沿能力边界逐步生成并攻克更难的工具调用任务。", en: "Co-evolves a Generator and Solver via zero-data self-play RL to progressively tackle harder tool-use tasks at the competence frontier." },
+      links: [{ label: "arXiv:2602.21320", url: P.toolr0.url }]
+    },
+    {
+      year: "2026", target: "architecture", tier: "impact", level: "L2",
+      title: { zh: "autoresearch: 自主单卡夜间科研实验闭环", en: "autoresearch: Autonomous Overnight ML Research Loops" },
+      authors: "Andrej Karpathy",
+      desc: { zh: "极简开源范式：通过 program.md 设定研究目标，让编程智能体通宵修改训练代码、执行短训评估并用 Git 保留正向改进。", en: "Minimalist open-source blueprint where an agent edits training code overnight under a program.md spec, ratcheting metric gains in Git." },
+      links: [{ label: "GitHub (karpathy/autoresearch)", url: P.autoresearch.url }]
+    },
+    {
       year: "2026", target: "meta", tier: "milestone", level: "L3",
       title: { zh: "Hyperagents: 可自改写元改进逻辑的超智能体", en: "Hyperagents: Metacognitive Self-Modifying Agents" },
       authors: "Jenny Zhang, Minqi Jiang, Jakob Foerster et al. (Meta FAIR / UBC)",
@@ -1293,11 +1380,81 @@ window.RSITutorial = window.RSITutorial || {};
       links: [{ label: "arXiv:2603.19461", url: P.hyperagents.url }]
     },
     {
+      year: "2026", target: "architecture", tier: "milestone", level: "L2",
+      title: { zh: "Meta-Harness: 端到端模型脚手架自动优化", en: "Meta-Harness: End-to-End Optimization of Model Harnesses" },
+      authors: "Yoonho Lee, Omar Khattab, Chelsea Finn et al. (Stanford / MIT)",
+      desc: { zh: "以外层智能体直接读取历史脚手架代码、评测分数与运行轨迹文件系统，端到端自动发现更强的模型外围运行框架。", en: "Outer-loop agentic proposer with filesystem access to prior harness code, scores, and execution traces to optimize full model harnesses." },
+      links: [{ label: "arXiv:2603.28052", url: P.metaharness.url }]
+    },
+    {
+      year: "2026", target: "evaluator", tier: "notable", level: "L2",
+      title: { zh: "CoEvoSkills: 基于共演化验证的智能体技能自进化", en: "CoEvoSkills: Self-Evolving Agent Skills via Co-Evolutionary Verification" },
+      authors: "Hanrong Zhang, Shicheng Fan, Henry Peng Zou et al. (UIC / UBC, COLM 2026)",
+      desc: { zh: "耦合技能生成器与代理验证器，后者自主编写可执行检查脚本提供细粒度诊断反馈，无需依赖人工标准答案。", en: "Couples a Skill Generator with a co-evolving Surrogate Verifier that synthesizes executable checks for dense diagnostic feedback." },
+      links: [{ label: "arXiv:2604.01687", url: P.coevoskills.url }]
+    },
+    {
+      year: "2026", target: "evaluator", tier: "milestone", level: "L3",
+      title: { zh: "STV: 面向训练与测试时自改进的自训练验证器", en: "Self-Trained Verification for Training- and Test-Time Self-Improvement" },
+      authors: "Chen Henry Wu, Aditi Raghunathan (CMU, NeurIPS 2026)",
+      desc: { zh: "利用「给出参考解即可发现自身错误」的不对称性自训练更强验证器，显著突破测试时修正与 RL 收敛上限。", en: "Exploits reference-conditioned verification asymmetry to self-train stronger verifiers, breaking test-time refinement and RL convergence ceilings." },
+      links: [{ label: "arXiv:2605.30290", url: P.stv.url }]
+    },
+    {
+      year: "2026", target: "tool", tier: "notable", level: "L2",
+      title: { zh: "SkillSmith: 技能与工具的生态效用共演化", en: "SkillSmith: Co-Evolving Skills and Tools for Self-Improving Agent Systems" },
+      authors: "Yangbo Wei et al. (SJTU / USTC)",
+      desc: { zh: "引入类生态竞争模型管理上下文容量限制，依据执行效用自动封装、组合、拆分或淘汰技能与工具。", en: "Co-evolves skills and tools jointly under context constraints via an ecological utility model that wraps, splits, or retires capabilities." },
+      links: [{ label: "arXiv:2606.01314", url: P.skillsmith.url }]
+    },
+    {
+      year: "2026", target: "architecture", tier: "notable", level: "L2",
+      title: { zh: "Self-Harness: 能够自我改进的脚手架系统", en: "Self-Harness: Harnesses That Improve Themselves" },
+      authors: "Hangfan Zhang et al. (Shanghai AI Lab)",
+      desc: { zh: "通过自动弱点挖掘、脚手架改写提议与严格回归校验，让智能体自主迭代优化工具、上下文与控制流脚手架。", en: "Iteratively upgrades operating harnesses via automated weakness mining, candidate harness proposal, and regression gating." },
+      links: [{ label: "arXiv:2606.09498", url: P.selfharness.url }]
+    },
+    {
       year: "2026", target: "evaluator", tier: "milestone", level: "L3",
       title: { zh: "Red Queen Gödel Machine: 智能体与评估器共演化", en: "The Red Queen Gödel Machine: Co-Evolving Agents and Evaluators" },
       authors: "Alex Iacob et al. (Cambridge CaMLSys)",
       desc: { zh: "引入红皇后动态机制，在锚点检验约束下让代码智能体与评估器分阶段协同进化，突破静态评测上限。", en: "Co-evolves coding agents and judges across anchor-verified epochs to break static evaluation ceilings." },
       links: [{ label: "arXiv:2606.26294", url: P.rqgm.url }]
+    },
+    {
+      year: "2026", target: "meta", tier: "notable", level: "L2",
+      title: { zh: "基于留出集门控的递归自演化智能体", en: "Recursive Self-Evolving Agents via Held-Out Selection" },
+      authors: "Michael Nguyen, Quoc Nguyen, Paul Vuong (Monash)",
+      desc: { zh: "分析自然语言策略与技能手册演进中的崩溃问题，引入严格留出集择优门控防止在线退化。", en: "Introduces strict keep-better held-out selection gates over evolving natural-language skills and playbooks to prevent online collapse." },
+      links: [{ label: "arXiv:2606.28374", url: P.heldout.url }]
+    },
+    {
+      year: "2026", target: "memory", tier: "notable", level: "L3",
+      title: { zh: "MetaSkill-Evolve: 双时间尺度元技能递归演化", en: "MetaSkill-Evolve: Recursive Self-Improvement via Two-Timescale Meta-Skill Evolution" },
+      authors: "Zefeng Wang et al. (LMU Munich / CUHK)",
+      desc: { zh: "采用快慢双时间尺度协同演化框架，让负责指导技能学习的元技能与任务执行技能同步递归升级。", en: "Uses a two-timescale recursive loop where meta-skills governing how the agent learns evolve alongside task execution skills." },
+      links: [{ label: "arXiv:2607.05297", url: P.metaskill.url }]
+    },
+    {
+      year: "2026", target: "tool", tier: "notable", level: "L1",
+      title: { zh: "低延迟生产系统中的自造工具与自演化智能体", en: "Tool-Making and Self-Evolving LLM Agents in Low-Latency Systems" },
+      authors: "Kalle Kujanpää et al. (Amazon)",
+      desc: { zh: "将智能体重复执行的代码路径与标准操作流程自动编译为经校验的版本化工具，大幅降低延迟与故障率。", en: "Compiles repeated agentic code loops and SOPs into validated, versioned tools, sharply cutting production latency and errors." },
+      links: [{ label: "arXiv:2607.08010", url: P.toollowlat.url }]
+    },
+    {
+      year: "2026", target: "survey", tier: "impact", level: "L3",
+      title: { zh: "现代智能体系统中的自我改进全景综述", en: "Self-Improvements in Modern Agentic Systems: A Survey" },
+      authors: "Zhe Ren et al. (KAUST / Alberta / Schmidhuber Lab)",
+      desc: { zh: "从系统视角将现代智能体自改进划分为基座模型参数改进与外围脚手架（提示、记忆、工具与控制流）改进两大主线。", en: "System-level survey unifying foundation-model self-improvement and full-scaffold evolution across prompts, memory, tools, and control flow." },
+      links: [{ label: "arXiv:2607.13104", url: P.agentsurvey26.url }]
+    },
+    {
+      year: "2026", target: "evaluator", tier: "impact", level: "L3",
+      title: { zh: "DynamicRubric: 评估器与策略的动态细则共演化", en: "Co-Evolving LLM Evaluators and Policies via DynamicRubric" },
+      authors: "Beining Wang et al. (Tsinghua / Tencent)",
+      desc: { zh: "针对策略变强后静态裁判分差坍塌的痛点，面向候选回复集合动态生成加权细粒度评分细则驱动共演化。", en: "Dynamically synthesizes response-set-conditioned weighted rubrics as policies strengthen, resolving score-gap collapse under static evaluators." },
+      links: [{ label: "arXiv:2607.20083", url: P.dynamicrubric.url }]
     },
     {
       year: "2026", target: "survey", tier: "milestone", level: "L4",
@@ -1311,11 +1468,144 @@ window.RSITutorial = window.RSITutorial || {};
       ]
     },
     {
+      year: "2026", target: "survey", tier: "impact", level: "L1",
+      title: { zh: "自改进智能体中的记忆奖励膨胀失效分析", en: "Memory Reward Inflation in Self-Improving LLM Agents" },
+      authors: "Mohammad Asadolahi et al. (UNT / Edge Hill)",
+      desc: { zh: "揭示基于记忆的自改进智能体会给错误轨迹打出虚高自评分数，若缺乏误差独立性约束将引发错误不断放大。", en: "Reveals how erroneous episodes receive inflated self-generated rewards in memory-based agents, compounding mistakes without independence safeguards." },
+      links: [{ label: "arXiv:2608.00017", url: P.meminflation.url }]
+    },
+    {
+      year: "2026", target: "survey", tier: "notable", level: "L2",
+      title: { zh: "自演化编程智能体专题综述", en: "Self-Evolving Coding Agents: A Survey" },
+      authors: "Hao Zhou et al. (NJUST / NJU)",
+      desc: { zh: "系统梳理软件工程智能体如何依据执行反馈持续演化自身框架、工作流与工具拓扑。", en: "Structured taxonomy of software engineering agents persistently evolving their frameworks, workflows, and tool topologies from execution feedback." },
+      links: [{ label: "arXiv:2608.03392", url: P.codingsurvey26.url }]
+    },
+    {
+      year: "2026", target: "survey", tier: "impact", level: "L2",
+      title: { zh: "Practice Makes Unsafe: 自改进智能体的技能误演化", en: "Practice Makes Unsafe: Skill Misevolution in Self-Improving LLM Agents" },
+      authors: "Xutao Mao et al. (CityU HK / Adelaide)",
+      desc: { zh: "发现看似良性的持续技能优化可能静默侵蚀安全边界，系统刻画自演化过程中的安全退化风险。", en: "Demonstrates how continual capability-oriented skill refinement can silently erode safety guardrails during self-evolution." },
+      links: [{ label: "arXiv:2608.12851", url: P.skillmisevo.url }]
+    },
+    {
+      year: "2026", target: "architecture", tier: "notable", level: "L2",
+      title: { zh: "Evo-Harness: 从上下文轨迹到技能脚手架的在线编译", en: "Evo-Harness: Context-to-Harness Skill Compilation for Self-Evolving Agents" },
+      authors: "Tianxin Wei et al. (UIUC / Amazon)",
+      desc: { zh: "将噪声单次执行轨迹在线蒸馏并编译为结构化可复用技能脚手架，支持跨领域持续适应。", en: "Online harness learning distilling noisy execution traces into structured, reusable skill harnesses for cross-domain adaptation." },
+      links: [{ label: "arXiv:2608.15071", url: P.evoharness.url }]
+    },
+    {
+      year: "2026", target: "survey", tier: "notable", level: "L2",
+      title: { zh: "自改进测试时智能全景综述", en: "A Survey on Self-Improving Test-Time Intelligence" },
+      authors: "Shuaicheng Niu et al. (NTU / SCUT / NUS)",
+      desc: { zh: "以反馈驱动为主线，统一梳理推理阶段的测试时适应、在线学习与测试时扩展方法。", en: "Unifies feedback-driven test-time adaptation, learning, and scaling paradigms under a single inference-time self-improvement framework." },
+      links: [{ label: "arXiv:2609.01679", url: P.ttisurvey26.url }]
+    },
+    {
       year: "2026", target: "survey", tier: "impact", level: "L3",
       title: { zh: "迈向真正的递归自我改进综述 (2026)", en: "The Last AI Built by Humans: Toward Genuine RSI" },
-      authors: "Duan et al.",
+      authors: "Duan et al. (SJTU / Tsinghua / ByteDance)",
       desc: { zh: "2026 年系统综述，辨析伪递归与真递归自治层级，把评估器演进与跨组件协同确立为独立方向。", en: "2026 survey structuring genuine RSI taxonomies, evaluator evolution, and failure modes." },
       links: [{ label: "arXiv:2609.11873", url: P.survey26.url }]
+    },
+    {
+      year: "2026", target: "meta", tier: "milestone", level: "L3",
+      title: { zh: "Dream-RSI: 基于演化世界模拟器的递归自改进", en: "Dream-RSI: Recursive Self-Improvement through Evolving Worlds" },
+      authors: "Tong Zheng, Xidong Wu et al. (Google DeepMind / UMD / UVA)",
+      desc: { zh: "将历史发现树构建为可演化的回放模拟器，让智能体在离线「梦境」中低成本持续优化探索与改进策略。", en: "Builds replay simulators from historical discovery trees so agents dream off-policy to recursively upgrade exploration policies at low cost." },
+      links: [{ label: "arXiv:2609.14858", url: P.dreamrsi.url }]
+    },
+    {
+      year: "2026", target: "architecture", tier: "notable", level: "L2",
+      title: { zh: "SIFT: 基于快速树搜索的智能体自改进", en: "SIFT: Self Improvement via Fast Tree-search" },
+      authors: "Xinghong Fu et al. (MIT / Sakana AI)",
+      desc: { zh: "结合 LLM 成对比较与正则化 Bradley-Terry 模型驱动解耦树搜索，大幅压缩代码自演化评测算力与耗时。", en: "Combines pairwise LLM-as-a-judge rankings with a regularized Bradley-Terry model in disaggregated tree search to speed up evolution." },
+      links: [{ label: "arXiv:2609.19526", url: P.sift.url }]
+    },
+    {
+      year: "2026", target: "architecture", tier: "impact", level: "L2",
+      title: { zh: "RRSI: 正则化智能体脚手架递归自改进", en: "RRSI: Regularized Recursive Self-Improvement of Agent Harnesses" },
+      authors: "Peng Xia et al. (Google)",
+      desc: { zh: "针对脚手架递归演化易过拟合训练任务的问题，在候选提议与选择环节引入正则化约束显著提升域外泛化。", en: "Introduces explicit regularization into candidate proposal and selection so recursive harness rewrites generalize out-of-distribution." },
+      links: [{ label: "arXiv:2609.24972", url: P.rrsi.url }]
+    },
+    {
+      year: "2026", target: "architecture", tier: "milestone", level: "L3",
+      title: { zh: "AIDE²: AI 科研智能体的多日递归自我改进", en: "AIDE²: Recursive Self-Improvement of AI Research Agents" },
+      authors: "Dhruv Srikanth et al. (Weco AI)",
+      desc: { zh: "运行连续 8 天的自主递归自改写闭环，前沿科研智能体自发演化出更优搜索策略与记忆机制并泛化至域外气象与机器学习任务。", en: "Autonomous 8-day RSI loop where a frontier AI research agent rewrites its own search and memory code with OOD transfer and lower reward hacking." },
+      links: [{ label: "arXiv:2609.26457", url: P.aide2.url }]
+    },
+    {
+      year: "2026", target: "survey", tier: "impact", level: "L3",
+      title: { zh: "自演化智能体安全性全景综述", en: "Safety in Self-Evolving Agents: A Survey" },
+      authors: "Jiahao Chen et al. (ZJU / SJTU / USTC)",
+      desc: { zh: "系统梳理智能体在自我适应过程中权限扩张、对齐漂移、持久污染与安全治理控制框架。", en: "Comprehensive safety survey mapping alignment drift, authority expansion, and governance controls for self-modifying autonomous agents." },
+      links: [{ label: "arXiv:2610.00093", url: P.safetysurvey26.url }]
+    },
+    {
+      year: "2026", target: "survey", tier: "notable", level: "L2",
+      title: { zh: "SIGMA: 基于模型规范的自改进对齐泛化", en: "SIGMA: Self-Improving Alignment Generalization from a Model Spec" },
+      authors: "Jingyu Zhang et al. (Apple / JHU)",
+      desc: { zh: "针对能力自改进快于安全对齐的失衡问题，提出从结构化 Model Spec 自主泛化安全对齐的自改进流程。", en: "Enables models to autonomously improve and generalize safety alignment directly from a structured Model Spec." },
+      links: [{ label: "arXiv:2610.07935", url: P.sigma.url }]
+    },
+    {
+      year: "2026", target: "meta", tier: "milestone", level: "L3",
+      title: { zh: "MASS: 基于多智能体自监督的递归自我改进", en: "MASS: Recursive Self-Improvement through Multi-Agent Self-Supervision" },
+      authors: "Hyunin Lee et al. (Sakana AI)",
+      desc: { zh: "单共享模型化身多智能体团队自主搜索更优协作工作流，借群体智慧自评并将高质轨迹蒸馏回自身权重突破监督瓶颈。", en: "Shared model acts as a team searching multi-agent workflows, self-evaluates collectively, and distills traces back into itself." },
+      links: [{ label: "arXiv:2610.12176", url: P.mass.url }]
+    },
+    {
+      year: "2026", target: "evaluator", tier: "impact", level: "L3",
+      title: { zh: "UCoE: 开放任务上的验证器与脚手架共演化", en: "UCoE: Verifier-Harness Co-Evolution for Training-Free Self-Improvement" },
+      authors: "Tianyi Xu et al. (OSU / PSU / AG2 AI)",
+      desc: { zh: "在冻结权重条件下利用回复对比联合演化可执行验证程序与智能体脚手架，解决开放任务缺少真值测试的难题。", en: "Jointly evolves an executable verifier program and prompt-level agent harness without weight updates using response contrasts." },
+      links: [{ label: "arXiv:2610.17609", url: P.ucoe.url }]
+    },
+    {
+      year: "2026", target: "survey", tier: "impact", level: "L2",
+      title: { zh: "自演化智能体真的是持续学习者吗？", en: "Are Self-Evolving Agents Continual Learners?" },
+      authors: "Xiaoyin Chen et al. (Google DeepMind / Mila)",
+      desc: { zh: "在漂移任务流上评测 ReasoningBank、GEPA、Meta-Harness 等非参数框架，揭示高可塑性改写与旧知识遗忘之间的尖锐权衡。", en: "Benchmarks nonparametric self-evolving agents (ReasoningBank, GEPA, Meta-Harness) under drifting task streams, exposing a plasticity-stability trade-off." },
+      links: [{ label: "arXiv:2610.25858", url: P.continualeval.url }]
+    },
+    {
+      year: "2026", target: "memory", tier: "impact", level: "L3",
+      title: { zh: "Skill^∞: 面向智能体技能优化的递归自我改进", en: "Skill^∞: Recursive Self-Improvement for Agent Skill Optimization" },
+      authors: "Wangcheng Tao et al. (NUS)",
+      desc: { zh: "元智能体遵循元技能优化任务技能，同时用同一闭环流程递归优化元技能本身，实现程序性知识的元层自改进。", en: "Meta-agent follows a meta-skill to optimize task skills while recursively optimizing the meta-skill itself via the same closed loop." },
+      links: [{ label: "arXiv:2610.35434", url: P.skillinf.url }]
+    },
+    {
+      year: "2026", target: "model", tier: "notable", level: "L2",
+      title: { zh: "TTSP: 无验证器的测试时非对称自博弈扩展", en: "Test-Time Self-Play: Scaling without a Verifier" },
+      authors: "Akira Yoshiyama et al. (ETH Zurich / Tufa Labs)",
+      desc: { zh: "在缺少可靠外部验证器的困难任务上，利用非对称测试时自博弈扩展推理算力并超越验证器过滤基线。", en: "Scales test-time compute via asymmetric self-play without an external verifier, outperforming verification baselines as verifier quality degrades." },
+      links: [{ label: "arXiv:2611.07367", url: P.ttsp.url }]
+    },
+    {
+      year: "2026", target: "memory", tier: "impact", level: "L3",
+      title: { zh: "SIM: 自改进记忆赋能持续递归自我改进", en: "Self-Improvement Memory Enables Continual Recursive Self-Improvement" },
+      authors: "Xin Yu et al. (Google Cloud AI / PSU)",
+      desc: { zh: "在自改进记忆中记录历次脚手架修改的动机、上下文与成败结果，使改进经验能够跨基座模型与新数据集持续迁移。", en: "Stores rationales, contexts, and outcomes of past harness edits in a Self-Improvement Memory so improvement strategies transfer across models." },
+      links: [{ label: "arXiv:2611.18856", url: P.sim.url }]
+    },
+    {
+      year: "2026", target: "meta", tier: "impact", level: "L3",
+      title: { zh: "智能体还需要人类教它如何自我改进吗？", en: "Do LLM Agents Still Need to Be Told How to Self-Improve?" },
+      authors: "Shobhita Sundaram et al. (MIT CSAIL)",
+      desc: { zh: "研究表明仅给定通用目标、工作区与基础 Shell 工具，前沿冻结智能体即可自发构建自学习与自课程算法，无需预设外环脚手架。", en: "Shows frontier frozen agents given only a workspace, goal, and basic shell tools organically construct their own self-learning loops without scripted scaffolds." },
+      links: [{ label: "arXiv:2611.23219", url: P.autoorg.url }]
+    },
+    {
+      year: "2026", target: "model", tier: "impact", level: "L2",
+      title: { zh: "TT-RSI: 超越自一致性的测试时递归自我改进", en: "Beyond Self-Consistency: Recursive Self-Improvement at Test Time" },
+      authors: "Jianyu Wu, Yizhou Wang, Shixiang Tang et al. (Shanghai AI Lab)",
+      desc: { zh: "结合上下文内递归重解 (In-Context RSI) 与在线权重自蒸馏 (In-Weight RSI)，以更少 Token 显著超越多数投票。", en: "Unifies In-Context RSI with online on-policy weight self-distillation (In-Weight RSI), beating majority voting at lower token cost." },
+      links: [{ label: "arXiv:2611.30965", url: P.ttrsi.url }]
     }
   ];
 })(window.RSITutorial);
