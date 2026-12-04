@@ -1719,13 +1719,131 @@ textarea {
   line-height: 1.5;
 }
 
+.discuss-auth-box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-elevated);
+}
+
+.discuss-auth-prompt {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--ink-secondary);
+  line-height: 1.5;
+}
+
+.discuss-auth-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.auth-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.auth-btn:hover {
+  border-color: var(--ink);
+  background: var(--bg-subtle);
+}
+
+.auth-btn.demo {
+  border-style: dashed;
+  color: var(--ink-secondary);
+  font-weight: 600;
+}
+
+.discuss-user-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.discuss-user-info {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.discuss-avatar {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.discuss-avatar-fallback {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-strong);
+  color: var(--ink-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.discuss-user-name {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.discuss-text-btn {
+  border: none;
+  background: transparent;
+  padding: 2px 4px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.discuss-text-btn:hover {
+  color: var(--ink);
+}
+
+.discuss-text-btn.danger:hover,
+.discuss-text-btn.danger.confirming {
+  color: var(--hl-crimson);
+  font-weight: 700;
+}
+
 .discuss-form {
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
 
-.discuss-input,
 .discuss-textarea {
   width: 100%;
   border: 1px solid var(--border);
@@ -1735,28 +1853,15 @@ textarea {
   font-size: 0.9rem;
   padding: 9px 12px;
   outline: none;
+  min-height: 86px;
+  resize: vertical;
+  line-height: 1.55;
   transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 
-.discuss-input:focus,
 .discuss-textarea:focus {
   border-color: var(--ink);
   background: var(--surface);
-}
-
-.discuss-textarea {
-  min-height: 88px;
-  resize: vertical;
-  line-height: 1.55;
-}
-
-.discuss-hp {
-  position: absolute;
-  left: -9999px;
-  width: 1px;
-  height: 1px;
-  opacity: 0;
-  pointer-events: none;
 }
 
 .discuss-form-foot {
@@ -1767,7 +1872,7 @@ textarea {
 }
 
 .discuss-hint {
-  font-size: 0.78rem;
+  font-size: 0.77rem;
   color: var(--ink-muted);
 }
 
@@ -1782,6 +1887,11 @@ textarea {
   cursor: pointer;
   flex-shrink: 0;
   transition: opacity 0.15s ease;
+}
+
+.discuss-submit.sm {
+  padding: 5px 12px;
+  font-size: 0.78rem;
 }
 
 .discuss-submit:hover:not(:disabled) {
@@ -1823,9 +1933,23 @@ textarea {
 
 .discuss-item-head {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 10px;
+}
+
+.discuss-item-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.discuss-item-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
 }
 
 .discuss-author {
@@ -1836,9 +1960,15 @@ textarea {
 
 .discuss-time {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   color: var(--ink-muted);
   flex-shrink: 0;
+}
+
+.discuss-edited {
+  font-size: 0.73rem;
+  color: var(--ink-muted);
+  font-style: italic;
 }
 
 .discuss-text {
@@ -1848,6 +1978,20 @@ textarea {
   line-height: 1.62;
   white-space: pre-wrap;
   word-break: break-word;
+}
+
+.discuss-edit-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.discuss-edit-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
 }
 
 .discuss-empty {

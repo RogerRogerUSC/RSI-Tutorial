@@ -813,7 +813,7 @@ window.RSITutorial = window.RSITutorial || {};
   }
 
   /* =========================================================================
-   * Per-Paper Zero-Login Community Comments (Supabase REST + Local Fallback)
+   * Per-Paper Authenticated Comments (Supabase Auth GitHub/Google + RLS CRUD)
    * ========================================================================= */
   const COMMENTS_CONFIG = {
     supabaseUrl: "",     // e.g. "https://xxxxxxxxxxxx.supabase.co"
@@ -824,14 +824,23 @@ window.RSITutorial = window.RSITutorial || {};
   const ICON_DISCUSS =
     '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>';
 
-  const LOCAL_COMMENTS_KEY = "rsi_local_comments_v1";
-  const AUTHOR_NAME_KEY = "rsi_comment_author_v1";
-  const POST_COOLDOWN_MS = 15000;
+  const ICON_GOOGLE_SM =
+    '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09a6.97 6.97 0 0 1 0-4.18V7.07H2.18A11 11 0 0 0 1 12c0 1.78.43 3.45 1.18 4.93l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>';
 
+  const LOCAL_COMMENTS_KEY = "rsi_local_comments_v2";
+  const LOCAL_DEMO_USER_KEY = "rsi_demo_user_v1";
+  const REOPEN_PAPER_KEY = "rsi_reopen_paper_idx";
+  const POST_COOLDOWN_MS = 10000;
+
+  let sbClient = null;
+  let sbLoadPromise = null;
+  let currentUser = null; // { id, name, avatar }
   let discussionCounts = {};
   let activeDiscussIdx = null;
   let activeComments = [];
   let isLoadingComments = false;
+  let editingCommentId = null;
+  let confirmDeleteId = null;
   let lastPostTs = 0;
 
   function hasRemoteComments() {
@@ -847,6 +856,10 @@ window.RSITutorial = window.RSITutorial || {};
       .replace(/'/g, "&#39;");
   }
 
+  function safeHttpsUrl(url) {
+    return typeof url === "string" && /^https:\/\/[^\s"'<>]+$/i.test(url) ? url : "";
+  }
+
   function getPaperDiscussKey(item) {
     const first = (item.links && item.links[0]) || {};
     const u = first.url || "";
@@ -856,6 +869,136 @@ window.RSITutorial = window.RSITutorial || {};
     if (u.includes("github.com/")) return `github:${item.year}:${item.title.en.slice(0, 24).toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
     if (u.includes("doi.org/")) return `doi:${item.year}:${item.title.en.slice(0, 24).toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
     return `paper:${item.year}:${item.title.en.slice(0, 28).toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+  }
+
+  function mapSupabaseUser(user) {
+    if (!user) return null;
+    const meta = user.user_metadata || {};
+    const name = meta.full_name || meta.name || meta.user_name || (user.email ? user.email.split("@")[0] : "Researcher");
+    const avatar = safeHttpsUrl(meta.avatar_url || meta.picture || "");
+    return { id: String(user.id), name: String(name).slice(0, 40), avatar };
+  }
+
+  function ensureSupabase() {
+    if (!hasRemoteComments()) return Promise.resolve(null);
+    if (sbClient) return Promise.resolve(sbClient);
+    if (sbLoadPromise) return sbLoadPromise;
+
+    sbLoadPromise = new Promise((resolve, reject) => {
+      const initClient = () => {
+        if (!window.supabase || typeof window.supabase.createClient !== "function") {
+          reject(new Error("Supabase SDK unavailable"));
+          return;
+        }
+        sbClient = window.supabase.createClient(COMMENTS_CONFIG.supabaseUrl, COMMENTS_CONFIG.supabaseAnonKey, {
+          auth: { flowType: "pkce", persistSession: true, detectSessionInUrl: true }
+        });
+        sbClient.auth.onAuthStateChange((_event, session) => {
+          currentUser = mapSupabaseUser(session && session.user);
+          if (activeDiscussIdx !== null) renderDrawerFeed();
+        });
+        resolve(sbClient);
+      };
+
+      if (window.supabase && typeof window.supabase.createClient === "function") {
+        initClient();
+        return;
+      }
+      const script = document.createElement("script");
+      script.src = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js";
+      script.async = true;
+      script.onload = initClient;
+      script.onerror = () => reject(new Error("Failed to load Supabase SDK"));
+      document.head.appendChild(script);
+    });
+    return sbLoadPromise;
+  }
+
+  function initAuthSession() {
+    if (!hasRemoteComments()) {
+      try {
+        const saved = JSON.parse(localStorage.getItem(LOCAL_DEMO_USER_KEY) || "null");
+        if (saved && saved.id) currentUser = saved;
+      } catch (e) {
+        // Ignore storage errors
+      }
+      return;
+    }
+
+    ensureSupabase()
+      .then((client) => (client ? client.auth.getSession() : null))
+      .then((res) => {
+        if (res && res.data && res.data.session) {
+          currentUser = mapSupabaseUser(res.data.session.user);
+        }
+        // Reopen the paper drawer if returning from GitHub/Google OAuth redirect
+        try {
+          const idxRaw = sessionStorage.getItem(REOPEN_PAPER_KEY);
+          if (idxRaw !== null) {
+            sessionStorage.removeItem(REOPEN_PAPER_KEY);
+            const idx = parseInt(idxRaw, 10);
+            if (!Number.isNaN(idx) && ns.PAPERS[idx]) openDiscussion(idx);
+          }
+        } catch (e) {
+          // Ignore storage errors
+        }
+      })
+      .catch(() => {
+        // Ignore init errors gracefully
+      });
+  }
+
+  function signInWithProvider(provider) {
+    if (!hasRemoteComments()) return;
+    try {
+      if (activeDiscussIdx !== null) sessionStorage.setItem(REOPEN_PAPER_KEY, String(activeDiscussIdx));
+    } catch (e) {
+      // Ignore
+    }
+    const redirectTo = window.location.origin + window.location.pathname;
+    ensureSupabase()
+      .then((client) => {
+        if (!client) return;
+        return client.auth.signInWithOAuth({ provider, options: { redirectTo } });
+      })
+      .catch(() => {
+        const st = document.getElementById("discuss-status");
+        if (st) st.textContent = ns.t("discussErrNet");
+      });
+  }
+
+  function signInDemoLocal() {
+    currentUser = { id: "demo-user-local", name: "Demo Reader", avatar: "" };
+    try {
+      localStorage.setItem(LOCAL_DEMO_USER_KEY, JSON.stringify(currentUser));
+    } catch (e) {
+      // Ignore
+    }
+    renderDrawerFeed();
+  }
+
+  function signOutUser() {
+    editingCommentId = null;
+    confirmDeleteId = null;
+    if (!hasRemoteComments()) {
+      currentUser = null;
+      try {
+        localStorage.removeItem(LOCAL_DEMO_USER_KEY);
+      } catch (e) {
+        // Ignore
+      }
+      renderDrawerFeed();
+      return;
+    }
+    ensureSupabase()
+      .then((client) => (client ? client.auth.signOut() : null))
+      .then(() => {
+        currentUser = null;
+        renderDrawerFeed();
+      })
+      .catch(() => {
+        // Ignore
+      });
   }
 
   function readLocalStore() {
@@ -890,40 +1033,23 @@ window.RSITutorial = window.RSITutorial || {};
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
   }
 
-  function supabaseHeaders(extra) {
-    return Object.assign(
-      {
-        apikey: COMMENTS_CONFIG.supabaseAnonKey,
-        Authorization: `Bearer ${COMMENTS_CONFIG.supabaseAnonKey}`,
-        "Content-Type": "application/json"
-      },
-      extra || {}
-    );
-  }
-
   function loadDiscussionCounts() {
     if (!hasRemoteComments()) {
       const store = readLocalStore();
       discussionCounts = {};
       Object.keys(store).forEach((k) => {
-        if (Array.isArray(store[k]) && store[k].length > 0) {
-          discussionCounts[k] = store[k].length;
-        }
+        if (Array.isArray(store[k]) && store[k].length > 0) discussionCounts[k] = store[k].length;
       });
       renderLiterature();
       return;
     }
 
-    if (typeof fetch !== "function") return;
-    const base = COMMENTS_CONFIG.supabaseUrl.replace(/\/+$/, "");
-    fetch(`${base}/rest/v1/${COMMENTS_CONFIG.table}?select=paper_key`, {
-      headers: supabaseHeaders()
-    })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((rows) => {
-        if (!Array.isArray(rows)) return;
+    ensureSupabase()
+      .then((client) => (client ? client.from(COMMENTS_CONFIG.table).select("paper_key") : null))
+      .then((res) => {
+        if (!res || res.error || !Array.isArray(res.data)) return;
         const next = {};
-        rows.forEach((r) => {
+        res.data.forEach((r) => {
           if (r && r.paper_key) next[r.paper_key] = (next[r.paper_key] || 0) + 1;
         });
         discussionCounts = next;
@@ -939,46 +1065,126 @@ window.RSITutorial = window.RSITutorial || {};
       const store = readLocalStore();
       return Promise.resolve(Array.isArray(store[paperKey]) ? store[paperKey].slice() : []);
     }
-    const base = COMMENTS_CONFIG.supabaseUrl.replace(/\/+$/, "");
-    const url = `${base}/rest/v1/${COMMENTS_CONFIG.table}?select=id,author,body,created_at&paper_key=eq.${encodeURIComponent(paperKey)}&order=created_at.desc&limit=100`;
-    return fetch(url, { headers: supabaseHeaders() })
-      .then((res) => {
-        if (!res.ok) throw new Error("Failed to load");
-        return res.json();
-      })
-      .then((rows) => (Array.isArray(rows) ? rows : []));
+    return ensureSupabase()
+      .then((client) => {
+        if (!client) return [];
+        return client
+          .from(COMMENTS_CONFIG.table)
+          .select("id,user_id,author,avatar_url,body,created_at,updated_at")
+          .eq("paper_key", paperKey)
+          .order("created_at", { ascending: false })
+          .limit(100)
+          .then((res) => {
+            if (res.error) throw res.error;
+            return Array.isArray(res.data) ? res.data : [];
+          });
+      });
   }
 
-  function postCommentForPaper(paperKey, author, body) {
-    const cleanAuthor = author.trim().slice(0, 40) || "Anonymous";
+  function postCommentForPaper(paperKey, body) {
+    if (!currentUser) return Promise.reject(new Error("Sign in required"));
     const cleanBody = body.trim().slice(0, 1200);
     if (!hasRemoteComments()) {
+      const now = new Date().toISOString();
       const entry = {
         id: `local-${Date.now()}`,
-        author: cleanAuthor,
+        user_id: currentUser.id,
+        author: currentUser.name,
+        avatar_url: currentUser.avatar || "",
         body: cleanBody,
-        created_at: new Date().toISOString()
+        created_at: now,
+        updated_at: null
       };
       const store = readLocalStore();
       store[paperKey] = [entry].concat(Array.isArray(store[paperKey]) ? store[paperKey] : []);
       writeLocalStore(store);
       return Promise.resolve(entry);
     }
-    const base = COMMENTS_CONFIG.supabaseUrl.replace(/\/+$/, "");
-    return fetch(`${base}/rest/v1/${COMMENTS_CONFIG.table}`, {
-      method: "POST",
-      headers: supabaseHeaders({ Prefer: "return=representation" }),
-      body: JSON.stringify({
-        paper_key: paperKey,
-        author: cleanAuthor,
-        body: cleanBody
-      })
-    })
-      .then((res) => {
-        if (!res.ok) throw new Error("Post failed");
-        return res.json();
-      })
-      .then((rows) => (Array.isArray(rows) && rows[0] ? rows[0] : { author: cleanAuthor, body: cleanBody, created_at: new Date().toISOString() }));
+    return ensureSupabase().then((client) =>
+      client
+        .from(COMMENTS_CONFIG.table)
+        .insert({
+          paper_key: paperKey,
+          user_id: currentUser.id,
+          author: currentUser.name,
+          avatar_url: currentUser.avatar || null,
+          body: cleanBody
+        })
+        .select("id,user_id,author,avatar_url,body,created_at,updated_at")
+        .single()
+        .then((res) => {
+          if (res.error) throw res.error;
+          return res.data;
+        })
+    );
+  }
+
+  function updateCommentForPaper(paperKey, commentId, newBody) {
+    if (!currentUser) return Promise.reject(new Error("Sign in required"));
+    const cleanBody = newBody.trim().slice(0, 1200);
+    const now = new Date().toISOString();
+    if (!hasRemoteComments()) {
+      const store = readLocalStore();
+      const list = Array.isArray(store[paperKey]) ? store[paperKey] : [];
+      let updated = null;
+      store[paperKey] = list.map((c) => {
+        if (String(c.id) === String(commentId) && String(c.user_id) === String(currentUser.id)) {
+          updated = Object.assign({}, c, { body: cleanBody, updated_at: now });
+          return updated;
+        }
+        return c;
+      });
+      if (!updated) return Promise.reject(new Error("Not authorized"));
+      writeLocalStore(store);
+      return Promise.resolve(updated);
+    }
+    return ensureSupabase().then((client) =>
+      client
+        .from(COMMENTS_CONFIG.table)
+        .update({ body: cleanBody, updated_at: now })
+        .eq("id", commentId)
+        .eq("user_id", currentUser.id)
+        .select("id,user_id,author,avatar_url,body,created_at,updated_at")
+        .single()
+        .then((res) => {
+          if (res.error) throw res.error;
+          return res.data;
+        })
+    );
+  }
+
+  function deleteCommentForPaper(paperKey, commentId) {
+    if (!currentUser) return Promise.reject(new Error("Sign in required"));
+    if (!hasRemoteComments()) {
+      const store = readLocalStore();
+      const list = Array.isArray(store[paperKey]) ? store[paperKey] : [];
+      const next = list.filter(
+        (c) => !(String(c.id) === String(commentId) && String(c.user_id) === String(currentUser.id))
+      );
+      if (next.length === list.length) return Promise.reject(new Error("Not authorized"));
+      store[paperKey] = next;
+      writeLocalStore(store);
+      return Promise.resolve();
+    }
+    return ensureSupabase().then((client) =>
+      client
+        .from(COMMENTS_CONFIG.table)
+        .delete()
+        .eq("id", commentId)
+        .eq("user_id", currentUser.id)
+        .then((res) => {
+          if (res.error) throw res.error;
+        })
+    );
+  }
+
+  function renderAvatarHtml(name, avatarUrl) {
+    const safeUrl = safeHttpsUrl(avatarUrl);
+    if (safeUrl) {
+      return `<img class="discuss-avatar" src="${escapeHtml(safeUrl)}" alt="" loading="lazy" />`;
+    }
+    const ch = (name || "?").trim().slice(0, 1).toUpperCase();
+    return `<span class="discuss-avatar-fallback" aria-hidden="true">${escapeHtml(ch)}</span>`;
   }
 
   function renderDrawerFeed() {
@@ -987,53 +1193,116 @@ window.RSITutorial = window.RSITutorial || {};
 
     const item = ns.PAPERS[activeDiscussIdx];
     const paperKey = getPaperDiscussKey(item);
-    let savedAuthor = "";
-    try {
-      savedAuthor = localStorage.getItem(AUTHOR_NAME_KEY) || "";
-    } catch (e) {
-      // Ignore
-    }
+    const isRemote = hasRemoteComments();
+
+    const composerHtml = currentUser
+      ? `
+        <div class="discuss-user-bar">
+          <div class="discuss-user-info">
+            ${renderAvatarHtml(currentUser.name, currentUser.avatar)}
+            <span class="discuss-user-name">${escapeHtml(currentUser.name)}</span>
+          </div>
+          <button type="button" class="discuss-text-btn" id="discuss-signout">${ns.t("discussSignOut")}</button>
+        </div>
+        <form class="discuss-form" id="discuss-form" novalidate>
+          <textarea class="discuss-textarea" id="discuss-body-input" maxlength="1200" placeholder="${escapeHtml(ns.t("discussBodyPlaceholder"))}"></textarea>
+          <div class="discuss-form-foot">
+            <span class="discuss-hint">${ns.t("discussHint")}</span>
+            <button type="submit" class="discuss-submit" id="discuss-submit">${ns.t("discussPostBtn")}</button>
+          </div>
+          <div class="discuss-status" id="discuss-status" role="status" aria-live="polite"></div>
+        </form>
+      `
+      : `
+        <div class="discuss-auth-box">
+          <p class="discuss-auth-prompt">${ns.t("discussSignInPrompt")}</p>
+          <div class="discuss-auth-btns">
+            <button type="button" class="auth-btn" data-oauth="github" ${isRemote ? "" : "disabled"}>
+              ${ICON_GITHUB}
+              <span>${ns.t("discussSignInGithub")}</span>
+            </button>
+            <button type="button" class="auth-btn" data-oauth="google" ${isRemote ? "" : "disabled"}>
+              ${ICON_GOOGLE_SM}
+              <span>${ns.t("discussSignInGoogle")}</span>
+            </button>
+            ${!isRemote ? `<button type="button" class="auth-btn demo" id="discuss-demo-login">${ns.t("discussDemoSignIn")}</button>` : ""}
+          </div>
+          <div class="discuss-status" id="discuss-status" role="status" aria-live="polite"></div>
+        </div>
+      `;
 
     const listHtml = isLoadingComments
       ? `<div class="discuss-empty">${ns.t("discussLoading")}</div>`
       : activeComments.length === 0
         ? `<div class="discuss-empty">${ns.t("discussEmpty")}</div>`
         : `<div class="discuss-list">${activeComments
-            .map(
-              (c) => `
-            <article class="discuss-item">
-              <div class="discuss-item-head">
-                <span class="discuss-author">${escapeHtml(c.author || "Anonymous")}</span>
-                <span class="discuss-time">${escapeHtml(formatRelativeTime(c.created_at))}</span>
-              </div>
-              <p class="discuss-text">${escapeHtml(c.body)}</p>
-            </article>
-          `
-            )
+            .map((c) => {
+              const cid = String(c.id);
+              const isOwner = Boolean(currentUser && c.user_id && String(c.user_id) === String(currentUser.id));
+              const isEditing = isOwner && editingCommentId === cid;
+              const isConfirming = isOwner && confirmDeleteId === cid;
+              const editedHtml = c.updated_at ? `<span class="discuss-edited">(${ns.t("discussEdited")})</span>` : "";
+
+              const actionsHtml =
+                isOwner && !isEditing
+                  ? `
+                    <button type="button" class="discuss-text-btn" data-edit-id="${escapeHtml(cid)}">${ns.t("discussEdit")}</button>
+                    <button type="button" class="discuss-text-btn danger ${isConfirming ? "confirming" : ""}" data-delete-id="${escapeHtml(cid)}">${isConfirming ? ns.t("discussConfirmDelete") : ns.t("discussDelete")}</button>
+                  `
+                  : "";
+
+              const bodyHtml = isEditing
+                ? `
+                  <div class="discuss-edit-box">
+                    <textarea class="discuss-textarea" id="discuss-edit-textarea" maxlength="1200">${escapeHtml(c.body)}</textarea>
+                    <div class="discuss-edit-actions">
+                      <button type="button" class="discuss-text-btn" data-cancel-edit>${ns.t("discussCancel")}</button>
+                      <button type="button" class="discuss-submit sm" data-save-edit="${escapeHtml(cid)}">${ns.t("discussSave")}</button>
+                    </div>
+                  </div>
+                `
+                : `<p class="discuss-text">${escapeHtml(c.body)}</p>`;
+
+              return `
+                <article class="discuss-item">
+                  <div class="discuss-item-head">
+                    <div class="discuss-item-meta">
+                      ${renderAvatarHtml(c.author, c.avatar_url)}
+                      <span class="discuss-author">${escapeHtml(c.author || "Researcher")}</span>
+                      ${editedHtml}
+                    </div>
+                    <div class="discuss-item-right">
+                      ${actionsHtml}
+                      <span class="discuss-time">${escapeHtml(formatRelativeTime(c.created_at))}</span>
+                    </div>
+                  </div>
+                  ${bodyHtml}
+                </article>
+              `;
+            })
             .join("")}</div>`;
 
     mountEl.innerHTML = `
-      ${!hasRemoteComments() ? `<div class="discuss-local-note">${ns.t("discussLocalBanner")}</div>` : ""}
-      <form class="discuss-form" id="discuss-form" novalidate>
-        <input type="text" class="discuss-input" id="discuss-author-input" maxlength="40" placeholder="${escapeHtml(ns.t("discussNamePlaceholder"))}" value="${escapeHtml(savedAuthor)}" />
-        <input type="text" class="discuss-hp" id="discuss-hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
-        <textarea class="discuss-textarea" id="discuss-body-input" maxlength="1200" placeholder="${escapeHtml(ns.t("discussBodyPlaceholder"))}"></textarea>
-        <div class="discuss-form-foot">
-          <span class="discuss-hint">${ns.t("discussHint")}</span>
-          <button type="submit" class="discuss-submit" id="discuss-submit">${ns.t("discussPostBtn")}</button>
-        </div>
-        <div class="discuss-status" id="discuss-status" role="status" aria-live="polite"></div>
-      </form>
+      ${!isRemote ? `<div class="discuss-local-note">${ns.t("discussLocalBanner")}</div>` : ""}
+      ${composerHtml}
       <div>
         <div class="discuss-feed-head">${ns.t("discussSectionTitle", activeComments.length)}</div>
         ${listHtml}
       </div>
     `;
 
+    // Auth buttons
+    mountEl.querySelectorAll("[data-oauth]").forEach((btn) => {
+      btn.addEventListener("click", () => signInWithProvider(btn.getAttribute("data-oauth")));
+    });
+    const demoBtn = document.getElementById("discuss-demo-login");
+    if (demoBtn) demoBtn.addEventListener("click", signInDemoLocal);
+    const signOutBtn = document.getElementById("discuss-signout");
+    if (signOutBtn) signOutBtn.addEventListener("click", signOutUser);
+
+    // Post form
     const form = document.getElementById("discuss-form");
-    const authorInput = document.getElementById("discuss-author-input");
     const bodyInput = document.getElementById("discuss-body-input");
-    const hpInput = document.getElementById("discuss-hp");
     const submitBtn = document.getElementById("discuss-submit");
     const statusEl = document.getElementById("discuss-status");
 
@@ -1049,9 +1318,7 @@ window.RSITutorial = window.RSITutorial || {};
     if (form) {
       form.addEventListener("submit", (ev) => {
         ev.preventDefault();
-        if (hpInput && hpInput.value) return; // Silently drop bot submissions
         const bodyVal = bodyInput ? bodyInput.value.trim() : "";
-        const authorVal = authorInput ? authorInput.value.trim() : "";
         if (bodyVal.length < 2) {
           if (statusEl) statusEl.textContent = ns.t("discussErrShort");
           return;
@@ -1062,18 +1329,13 @@ window.RSITutorial = window.RSITutorial || {};
           if (statusEl) statusEl.textContent = ns.t("discussErrWait", waitSec);
           return;
         }
-        try {
-          if (authorVal) localStorage.setItem(AUTHOR_NAME_KEY, authorVal);
-        } catch (e) {
-          // Ignore
-        }
         if (submitBtn) {
           submitBtn.disabled = true;
           submitBtn.textContent = ns.t("discussPosting");
         }
         if (statusEl) statusEl.textContent = "";
 
-        postCommentForPaper(paperKey, authorVal, bodyVal)
+        postCommentForPaper(paperKey, bodyVal)
           .then((created) => {
             lastPostTs = Date.now();
             activeComments = [created].concat(activeComments);
@@ -1090,6 +1352,73 @@ window.RSITutorial = window.RSITutorial || {};
           });
       });
     }
+
+    // Edit & Delete handlers (strictly bound to current user's own items)
+    mountEl.querySelectorAll("[data-edit-id]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        editingCommentId = btn.getAttribute("data-edit-id");
+        confirmDeleteId = null;
+        renderDrawerFeed();
+      });
+    });
+
+    const cancelEditBtn = mountEl.querySelector("[data-cancel-edit]");
+    if (cancelEditBtn) {
+      cancelEditBtn.addEventListener("click", () => {
+        editingCommentId = null;
+        renderDrawerFeed();
+      });
+    }
+
+    const saveEditBtn = mountEl.querySelector("[data-save-edit]");
+    if (saveEditBtn) {
+      saveEditBtn.addEventListener("click", () => {
+        const cid = saveEditBtn.getAttribute("data-save-edit");
+        const editArea = document.getElementById("discuss-edit-textarea");
+        const nextBody = editArea ? editArea.value.trim() : "";
+        if (nextBody.length < 2) {
+          if (statusEl) statusEl.textContent = ns.t("discussErrShort");
+          return;
+        }
+        saveEditBtn.disabled = true;
+        updateCommentForPaper(paperKey, cid, nextBody)
+          .then((updated) => {
+            activeComments = activeComments.map((c) => (String(c.id) === String(cid) ? updated : c));
+            editingCommentId = null;
+            renderDrawerFeed();
+          })
+          .catch(() => {
+            saveEditBtn.disabled = false;
+            if (statusEl) statusEl.textContent = ns.t("discussErrNet");
+          });
+      });
+    }
+
+    mountEl.querySelectorAll("[data-delete-id]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const cid = btn.getAttribute("data-delete-id");
+        if (confirmDeleteId !== cid) {
+          confirmDeleteId = cid;
+          editingCommentId = null;
+          renderDrawerFeed();
+          return;
+        }
+        btn.disabled = true;
+        deleteCommentForPaper(paperKey, cid)
+          .then(() => {
+            activeComments = activeComments.filter((c) => String(c.id) !== String(cid));
+            confirmDeleteId = null;
+            discussionCounts[paperKey] = activeComments.length;
+            if (activeComments.length === 0) delete discussionCounts[paperKey];
+            renderLiterature();
+            renderDrawerFeed();
+          })
+          .catch(() => {
+            btn.disabled = false;
+            if (statusEl) statusEl.textContent = ns.t("discussErrNet");
+          });
+      });
+    });
   }
 
   function renderDrawerContent() {
@@ -1117,6 +1446,8 @@ window.RSITutorial = window.RSITutorial || {};
     if (!drawer || !backdrop || !ns.PAPERS[paperIdx]) return;
 
     activeDiscussIdx = paperIdx;
+    editingCommentId = null;
+    confirmDeleteId = null;
     const paperKey = getPaperDiscussKey(ns.PAPERS[paperIdx]);
     activeComments = [];
     isLoadingComments = true;
@@ -1161,6 +1492,8 @@ window.RSITutorial = window.RSITutorial || {};
     drawer.classList.remove("open");
     document.body.style.overflow = "";
     activeDiscussIdx = null;
+    editingCommentId = null;
+    confirmDeleteId = null;
     setTimeout(() => {
       if (activeDiscussIdx === null) {
         backdrop.hidden = true;
@@ -1178,6 +1511,8 @@ window.RSITutorial = window.RSITutorial || {};
     document.addEventListener("keydown", (ev) => {
       if (ev.key === "Escape" && activeDiscussIdx !== null) closeDiscussion();
     });
+
+    initAuthSession();
   }
 
   function renderLiterature() {
